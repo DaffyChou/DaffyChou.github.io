@@ -957,7 +957,7 @@
                         <td class="text-gray-400">${row.id}</td>
                         <td>${row.imo}</td>
                         <td>
-                            <a href="CSE-BunkerTracking-RecordsSingle-demo.html?vesselId=${row.imo}&from=records" class="text-blue-400 hover:text-blue-300 underline underline-offset-4 decoration-blue-800 hover:decoration-blue-400 transition">
+                            <a href="CSE-BunkerTracking-RecordsSingle-demo_internal.html?vesselId=${row.imo}&from=records" class="text-blue-400 hover:text-blue-300 underline underline-offset-4 decoration-blue-800 hover:decoration-blue-400 transition">
                                 ${row.name}
                             </a>
                         </td>
@@ -979,7 +979,12 @@
                                 </button>
                             </div>
                         </td>
-                        <td></td>
+                        <td>
+                            <!-- 內部版才有：直接進「燃油效率風險歸因」專頁（帶著這艘船；那一頁的返回鍵會回到本列表） -->
+                            <a href="CSE-BunkerTracking-RiskAttribution-demo_internal.html?vesselId=${row.imo}&from=records"
+                                class="inline-flex items-center border border-amber-600 text-amber-300 px-2 py-1 rounded hover:bg-amber-900/40 hover:text-amber-200 transition text-[14px] whitespace-nowrap"
+                                title="船況風險、營運效率、同型船比較，以及油耗與 EEOI 的歸因">風險歸因</a>
+                        </td>
                     </tr>`;
             });
             tbody.innerHTML = html;
