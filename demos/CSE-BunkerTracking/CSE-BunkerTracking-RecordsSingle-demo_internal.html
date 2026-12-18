@@ -469,7 +469,7 @@
         <!-- ▼ 規劃中：燃油效率風險歸因 Risk Attribution（概念展示）        -->
         <!--   目的：頭條三張卡（船況風險／營運效率／同型船比較）＋把 nm/mt 拆成 稼動率／船速／天候／浪高／流／吃水＋殘差 -->
         <!--   真實：nm/mt、海上時數、風級、船速（R2 / ADV）；主機功率偏差、滑失率、實測吃水／浪高／流效應、各港等待（PLAN_X） -->
-        <!--   推算：進塢日期（航次編號含 DK，未經中運確認）；天候／浪高／流／吃水的歸因係數仍為示意值 -->
+        <!--   暫訂：進塢日期（航次編號含 DK）；推測：VO＝自營、TO＝外租；天候／浪高／流／吃水的歸因係數仍為示意值 -->
         <!--   資料來源：見本區塊「說明」面板的「資料來源對照」段          -->
         <!--   程式位置：檔尾 script 標籤的「規劃區塊」段，未動任何既有程式 -->
         <!-- ============================================================ -->
@@ -477,7 +477,7 @@
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
                 <h2 class="text-xl font-semibold text-white flex items-center border-l-2 border-amber-500 pl-3 mb-3 md:mb-0">
                     規劃中：燃油效率風險歸因 Fuel Efficiency Risk Attribution
-                    <span class="ml-3 align-middle text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 border border-amber-600/50">規劃版・含推算</span>
+                    <span class="ml-3 align-middle text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 border border-amber-600/50">規劃版・含暫訂規則</span>
                 </h2>
                 <div class="flex items-center gap-3">
                     <div class="flex items-center gap-1" id="plan-unit-btns" title="期別＝月／季／年；航次＝來回一趟（去裝貨＋回來卸貨）">
@@ -516,8 +516,8 @@
                             <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">浪高</td><td class="py-1.5 pr-3"><span class="text-emerald-400 font-semibold">真實</span></td><td class="py-1.5 text-gray-400"><code>浪高_m</code> 實測欄位（填充率 84.5%），缺值月份不補值；超過 15 m 的 2 筆視為誤植不計；歸因係數仍為示意值</td></tr>
                             <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">船速</td><td class="py-1.5 pr-3"><span class="text-emerald-400 font-semibold">真實</span></td><td class="py-1.5 text-gray-400"><code>ADV.sc</code> 逐筆對水航速與日耗油；用 0.5 節分箱的經驗曲線換算，不用係數</td></tr>
                             <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">主機功率偏差、滑失率</td><td class="py-1.5 pr-3"><span class="text-emerald-400 font-semibold">真實</span></td><td class="py-1.5 text-gray-400"><code>主機功率_kW</code>、<code>視滑失率_pct</code>（填充率 97～98%）；只取風級 4 以下的海上中午報</td></tr>
-                            <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">進塢日期</td><td class="py-1.5 pr-3"><span class="text-amber-400 font-semibold">推算</span></td><td class="py-1.5 text-gray-400">航次編號含 <code>DK</code> 且停留 5 天以上視為進塢（20 次、17 艘）；<b class="text-amber-300">未經中運確認</b></td></tr>
-                            <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">航次（來回一趟）</td><td class="py-1.5 pr-3"><span class="text-amber-400 font-semibold">推算</span></td><td class="py-1.5 text-gray-400">航次編號去掉尾碼段別後相同的各段合併（如 <code>115VO-07A</code>＋<code>07B</code>＋<code>07C</code>）；共 733 個航次。拆解規則<b class="text-amber-300">未經中運確認</b></td></tr>
+                            <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">進塢日期</td><td class="py-1.5 pr-3"><span class="text-amber-400 font-semibold">暫訂</span></td><td class="py-1.5 text-gray-400">航次編號含 <code>DK</code> 且停留 5 天以上視為進塢（20 次、17 艘）。此規則為 2026-12-18 暫訂，來源資料沒有進塢日期欄位</td></tr>
+                            <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">航次（來回一趟）</td><td class="py-1.5 pr-3"><span class="text-emerald-400 font-semibold">已確認</span></td><td class="py-1.5 text-gray-400">航次編號去掉尾碼段別後相同的各段合併（如 <code>115VO-07A</code>＋<code>07B</code>＋<code>07C</code>），A、B、C 為裝卸貨等階段；共 733 個航次。類型 <code>VO</code>／<code>TO</code> 的意義為<b class="text-amber-300">推測</b>（自營／外租）</td></tr>
                             <tr class="border-b border-gray-800"><td class="py-1.5 pr-3">各港等待時數</td><td class="py-1.5 pr-3"><span class="text-emerald-400 font-semibold">真實</span></td><td class="py-1.5 text-gray-400">錨泊＋漂流時數依目的港加總；逐港<b>油耗</b>來源沒有，只列時數</td></tr>
                             <tr><td class="py-1.5 pr-3">港內「裝卸中」vs「靠泊未作業」</td><td class="py-1.5 pr-3"><span class="text-red-400 font-semibold">做不到</span></td><td class="py-1.5 text-gray-400">缺 <code>泊位 Berth</code>（缺口 ㉓），港內只能是一整塊</td></tr>
                         </tbody>
@@ -606,7 +606,7 @@
                             綠色（海上航行）越窄的月份，nm/mt 天生越低——輔機與鍋爐照燒油但航距沒增加。
                             實測相關係數在近洋船達 <b class="text-gray-300">+0.86 ~ +0.89</b>。<br>
                             <b class="text-emerald-400">海上航行、錨泊等待、漂流等待、港內作業、河道航行皆為真實時數</b>（逐日船報的 <code>航行狀態</code>）；
-                            <b class="text-sky-300">進塢</b>是港內時數中落在推算進塢期間的部分，另外標出，不算一般靠港作業。
+                            <b class="text-sky-300">進塢</b>是港內時數中落在進塢期間（暫訂規則）的部分，另外標出，不算一般靠港作業。
                             <b class="text-gray-400">未回報</b>是日曆時數扣掉其他各段的餘數。
                             以逐日船報直接加總，各段合計平均已達日曆時數的 <b class="text-gray-300">100%</b>（補上港內與河道之前是 73%）；
                             圖上仍看得到的一小段，主要是<b>沒填風級的海上時數</b>（本圖的海上時數只取有風級的報表，風級填充率 84.5%），以及資料截止日（2026-08-24）之後的天數。
@@ -2501,7 +2501,7 @@
     <!-- ============================================================ -->
     <!-- 規劃區塊：燃油效率風險歸因（獨立 script，未修改任何既有程式）    -->
     <!--   真實：nm/mt（R2）、海上時數與風級（ADV.wx）、船速（ADV.sc）、功率偏差／實測環境／各港等待（PLAN_X） -->
-    <!--   推算：進塢日期（航次編號含 DK）；天候／浪高／流／吃水的歸因係數為示意值 -->
+    <!--   暫訂：進塢日期（航次編號含 DK）；推測：VO＝自營、TO＝外租；天候／浪高／流／吃水的歸因係數為示意值 -->
     <!--   PLAN_X 由 build_plan_data.py 從逐日船報產生，更新資料時整段替換 -->
     <!--   2026-12-18 起本區已無模擬資料                                  -->
     <!-- ============================================================ -->
@@ -2511,7 +2511,7 @@
 
             // <PLAN_X 資料開始>
             // ★真實：由逐日船報（02_DailyVoyageRecords.csv，資料至 2026-08-24）另行計算的逐船資料
-            //   dk 進塢事件[進塢日,出塢日,天數]（航次編號含 DK 推算，未經中運確認）
+            //   dk 進塢事件[進塢日,出塢日,天數]（航次編號含 DK 視為進塢，2026-12-18 暫訂）
             //   base 功率基準期[類型 dock|early, 起, 迄, 樣本數]
             //   pw 每月[主機功率偏差%, 樣本數, 滑失率中位數%]（平靜海況 BF<=4 的海上中午報）
             //   env 每月[實測平均吃水m, 實測浪高m, 流效應kn(對地-對水), 海上時數]
@@ -2604,7 +2604,7 @@
                 { k: 'drift', n: '漂流等待 (浪費)',      c: '#f97316', tag: '真實' },
                 { k: 'port',  n: '港內作業',            c: '#60a5fa', tag: '真實' },
                 { k: 'river', n: '河道航行',            c: '#a78bfa', tag: '真實' },
-                { k: 'dock',  n: '進塢',                c: '#38bdf8', tag: '推算' },
+                { k: 'dock',  n: '進塢',                c: '#38bdf8', tag: '暫訂' },
                 { k: 'rest',  n: '未回報',              c: '#475569', tag: '餘數' }
             ];
 
@@ -2896,9 +2896,18 @@
                     .map(function (c) { return CC_ZH[c] || c; });
                 return a.length === 1 ? a[0] + '境內' : a.join(' ⇄ ');
             }
+            // 航次類型：航次編號中間兩個字母。VO＝自營、TO＝外租是依資料推測的（見說明面板），畫面一律標「推測」。
+            const VOY_TYPE = { VO: '推測：自營航次（自己安排，多半靠台灣）', TO: '推測：外租航次（把船租出去，多跑第三地）',
+                               DK: '進塢航次（暫訂規則）', EX: '意義不明的類型' };
+            function typePill(r) {
+                const t = r.typ, cls = t === 'TO' ? 'bg-purple-900/50 text-purple-300 border-purple-600/40'
+                    : t === 'VO' ? 'bg-sky-900/50 text-sky-300 border-sky-600/40' : 'bg-slate-700/60 text-slate-300 border-slate-500/50';
+                return '<span class="ml-2 text-[10px] px-1.5 py-0.5 rounded border ' + cls + '" title="' + (VOY_TYPE[t] || '') + '">' + t
+                    + (t === 'VO' ? '・推測自營' : t === 'TO' ? '・推測外租' : '') + '</span>';
+            }
             function ptOf(r) { return (r && r.gran === 'v') ? '這個航次' : '本期'; }
             function pwOfVoy(v) { return { dev: v.pw[1] >= PW_MIN_N ? v.pw[0] : null, n: v.pw[1], slip: v.pw[2] }; }
-            function voyTag(r) { return r.voy.dk ? '進塢' : !r.voy.cc ? '無長程航段' : !r.voy.full ? '單一載況' : r.ok ? '前面可比航次不足' : '海上時數不足'; }
+            function voyTag(r) { return r.voy.dk ? '進塢' : (r.typ !== 'VO' && r.typ !== 'TO') ? '類型不明' : !r.voy.cc ? '無長程航段' : !r.voy.full ? '單一載況' : r.ok ? '同類型前例不足' : '海上時數不足'; }
 
             // 任一艘船的航次基本列（不含歸因）：本船歸因與同型船比較共用
             const _voyCache = {};
@@ -2911,14 +2920,16 @@
                     let dist = 0, fuel = 0;
                     v.legs.forEach(function (l) { const x = byNo[l[0]]; if (x) { dist += x.dist || 0; fuel += x.total || 0; } });
                     const h = v.h, tot = h[6] || 0, act = (dist > 0 && fuel > 0) ? dist / fuel : null;
+                    const typ = v.id.slice(3, 5);
                     let why = null;
                     if (v.dk) why = '進塢航次，不做歸因';
+                    else if (typ !== 'VO' && typ !== 'TO') why = '類型 ' + typ + ' 意義不明，不做歸因';
                     else if (act == null) why = '無航距或油耗資料';
                     else if (!v.cc) why = '沒有 100 浬以上的海上航段';
                     else if (!v.full) why = '只有單一載況（' + (v.legs.some(function (l) { return l[3] === 'l' && l[4] >= 100; }) ? '僅滿載' : '僅壓艙') + '），不與來回航次比較';
                     else if (h[0] < LOW_HRS) why = '海上航行不足 ' + LOW_HRS + ' 小時';
                     return {
-                        imo: imo, voy: v, cat: v.id, act: act, dist: dist, fuel: fuel, cal: tot, seaH: h[0], seaShare: tot > 0 ? h[0] / tot : 0,
+                        imo: imo, voy: v, cat: v.id, typ: typ, act: act, dist: dist, fuel: fuel, cal: tot, seaH: h[0], seaShare: tot > 0 ? h[0] / tot : 0,
                         draft: v.env[0], wave: v.env[1], cur: v.env[2], bf: v.env[3], spd: v.env[4],
                         ops: { sea: h[0], anch: h[1], drift: h[2], port: h[3], river: h[4], dock: h[5],
                                rest: Math.max(0, tot - (h[0] + h[1] + h[2] + h[3] + h[4] + h[5])) },
@@ -2934,8 +2945,8 @@
                 return (_voyCache[imo] = list);
             }
 
-            // 建列＋歸因（航次模式）。基準＝同船、同航線（到訪國家相同）的前 VOY_WIN 個可比航次；
-            // 不足 VOY_MIN 個時改用不分航線的前 VOY_WIN 個；再不足就不做歸因。
+            // 建列＋歸因（航次模式）。基準＝同船、同類型（VO 或 TO）、同航線（到訪國家相同）的前 VOY_WIN 個可比航次；
+            // 不足 VOY_MIN 個時改用同類型、不分航線的前 VOY_WIN 個；再不足就不做歸因。VO 與 TO 不互相當基準。
             // 「可比」＝非進塢、同時有壓艙與滿載、海上航行足夠。六個因子的參考點取同一組航次的平均。
             function voyBuild(rg) {
                 const imo = planImo(), A = planAdv(); if (!imo || !A) return null;
@@ -2951,10 +2962,10 @@
                         clean: r.bf != null && r.bf <= ISO_BF_MAX, base: r.act, sd: 0, dev: 0, baseSrc: null, refN: 0 });
                     o.cOps = o.cSpd = o.cWx = o.cWave = o.cCur = o.cDrf = o.cRes = 0;
                     if (!r.ok) return o;
-                    const prev = all.slice(0, i).filter(function (x) { return x.ok; });
+                    const prev = all.slice(0, i).filter(function (x) { return x.ok && x.typ === r.typ; });
                     let refs = prev.filter(function (x) { return x.voy.cc === r.voy.cc; }).slice(-VOY_WIN), src = 'route';
                     if (refs.length < VOY_MIN) { refs = prev.slice(-VOY_WIN); src = 'any'; }
-                    if (refs.length < VOY_MIN) { o.low = true; o.why = '可比的前幾個航次不足 ' + VOY_MIN + ' 個，無法建立基準'; return o; }
+                    if (refs.length < VOY_MIN) { o.low = true; o.why = '同類型（' + r.typ + '）可比的前幾個航次不足 ' + VOY_MIN + ' 個，無法建立基準'; return o; }
                     const base = avg(refs, function (x) { return x.act; });
                     o.base = base; o.baseSrc = src; o.refN = refs.length;
                     o.sd = Math.sqrt(refs.reduce(function (a, x) { return a + (x.act - base) * (x.act - base); }, 0) / refs.length);
@@ -2972,10 +2983,10 @@
 
             // 橋接圖上方的航次標題列、下方的各段明細
             function voyHeader(r) {
-                const src = r.baseSrc === 'route' ? '同航線前 ' + r.refN + ' 個完整航次'
-                    : '不分航線的前 ' + r.refN + ' 個完整航次<span class="text-amber-400">（同航線航次不足 ' + VOY_MIN + ' 個）</span>';
+                const src = r.baseSrc === 'route' ? '同類型（' + r.typ + '）、同航線前 ' + r.refN + ' 個完整航次'
+                    : '同類型（' + r.typ + '）、不分航線的前 ' + r.refN + ' 個完整航次<span class="text-amber-400">（同航線航次不足 ' + VOY_MIN + ' 個）</span>';
                 return '<div class="text-xs text-gray-400 mb-2 leading-relaxed">航次 <b class="text-blue-300 font-mono">' + r.cat + '</b>　'
-                    + r.voy.s + ' ～ ' + r.voy.e + '　<b class="text-gray-200">' + routeName(r.voy.cc) + '</b>'
+                    + r.voy.s + ' ～ ' + r.voy.e + '　<b class="text-gray-200">' + routeName(r.voy.cc) + '</b>' + typePill(r)
                     + (r.ongoing ? '<span class="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300 border border-slate-500/50">進行中</span>' : '')
                     + '　｜　基準：' + src + '</div>';
             }
@@ -3234,7 +3245,7 @@
                     for (let i = seq.length - 1; i > 0 && seq[i].dev > seq[i - 1].dev; i--) rise++;
                 }
                 const ds = dockState(r.gran === 'v' ? r.voy.e : r.cat, r.gran);
-                const est = '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-300 border border-amber-600/40" title="由航次編號含 DK、停留 5 天以上推算，未經中運確認">推算</span>';
+                const est = '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-300 border border-amber-600/40" title="暫訂規則：航次編號含 DK、停留 5 天以上視為進塢">暫訂</span>';
                 let dockTxt;
                 if (ds.last) dockTxt = '出塢後第 <b class="text-gray-200">' + ds.last.months + '</b> 個月（出塢 ' + ds.last.outD + est + '）';
                 else if (ds.next) dockTxt = PT + '在進塢之前（進塢 ' + ds.next.inD + est + '）';
@@ -3322,7 +3333,7 @@
                 const inPort = (o.port || 0) + (o.river || 0);
                 const portLine = '<div class="mt-1 text-xs text-gray-400 leading-relaxed">在港 <b class="text-gray-200">' + inPort.toFixed(0) + ' 小時</b>'
                     + (r.cal ? '（佔本期 ' + (inPort / r.cal * 100).toFixed(0) + '%）' : '')
-                    + (o.dock > 0 ? '　｜　進塢 ' + o.dock.toFixed(0) + ' 小時<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-300 border border-amber-600/40">推算</span>' : '')
+                    + (o.dock > 0 ? '　｜　進塢 ' + o.dock.toFixed(0) + ' 小時<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-300 border border-amber-600/40">暫訂</span>' : '')
                     + '</div>';
                 const ports = '<div class="grid grid-cols-2 gap-3 mt-3">'
                     + '<div><div class="text-xs text-gray-500">港外等最久（依目的港）</div>' + list(top, '本期無港外空等') + '</div>'
@@ -3351,7 +3362,7 @@
                 return v.length >= PEER_MIN_N ? v[v.length >> 1] : null;
             }
             function med(a) { const s = a.slice().sort(function (x, y) { return x - y; }); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; }
-            // 航次模式的同型船比較：拿「同航線、起始日相差半年內」的可比航次來比，整個航次的 nm/mt（含在港與等待）
+            // 航次模式的同型船比較：拿「同類型（VO／TO）、同航線、起始日相差半年內」的可比航次來比，整個航次的 nm/mt（含在港與等待）
             const PEER_VOY_DAYS = 183;
             function peerCardVoy(r) {
                 const imo = planImo(), me = (typeof VBYIMO !== 'undefined') ? VBYIMO[imo] : null;
@@ -3360,7 +3371,7 @@
                 const val = function (list) {
                     return list.map(function (v) {
                         const a = voyBase(v.imo).filter(function (b) {
-                            return b.ok && b.voy.cc === r.voy.cc && Math.abs(new Date(b.voy.s) - d0) / 86400000 <= PEER_VOY_DAYS;
+                            return b.ok && b.typ === r.typ && b.voy.cc === r.voy.cc && Math.abs(new Date(b.voy.s) - d0) / 86400000 <= PEER_VOY_DAYS;
                         }).map(function (b) { return b.act; });
                         return { v: v, e: med(a), n: a.length };
                     }).filter(function (x) { return x.e != null; });
@@ -3386,13 +3397,13 @@
                 return topCard('同型船比較', pill,
                     '<div class="text-2xl font-mono font-bold text-gray-100 leading-tight">' + own.toFixed(2)
                     + '<span class="text-base text-gray-500"> nm/mt</span></div>'
-                    + '<div class="text-xs text-gray-500 mt-1">這個航次整趟的效率（含在港與等待）' + (diff == null ? '；找不到同航線的同型船航次'
+                    + '<div class="text-xs text-gray-500 mt-1">這個航次整趟的效率（含在港與等待）' + (diff == null ? '；找不到同類型、同航線的同型船航次'
                         : '，比' + (mCls != null ? '同級距' : '姊妹船') + '中位數 <b class="' + (diff >= 0 ? 'text-emerald-300' : 'text-amber-300') + '">' + sgn(diff) + '%</b>') + '</div>'
                     + '<table class="w-full text-xs mt-3"><tbody>'
                     + line('姊妹船中位數', mSis, cnt(sis), names(sis))
                     + line('同級距中位數（' + me.cls + '）', mCls, cnt(cls), names(cls))
                     + '</tbody></table>'
-                    + '<div class="mt-2 text-xs text-gray-500 leading-relaxed">只比同航線（' + routeName(r.voy.cc) + '）、起始日相差半年內的完整航次。滑鼠停在列上可看各船數值。</div>');
+                    + '<div class="mt-2 text-xs text-gray-500 leading-relaxed">只比同類型（' + r.typ + '）、同航線（' + routeName(r.voy.cc) + '）、起始日相差半年內的完整航次。滑鼠停在列上可看各船數值。</div>');
             }
             function peerCard(r) {
                 if (r.gran === 'v') return peerCardVoy(r);
@@ -3475,7 +3486,7 @@
                     + '<span class="text-xs font-bold px-2.5 py-1 rounded ' + lamp.pill + '">' + lamp.t + '</span>'
                     + '<span class="text-[10px] font-mono text-gray-500" title="判定門檻">（依據：' + lamp.def + '）</span>'
                     + '<span class="text-sm font-mono text-blue-300">' + r.cat + '</span>'
-                    + (r.gran === 'v' ? '<span class="text-xs text-gray-400">' + r.voy.s + ' ～ ' + r.voy.e + '　' + routeName(r.voy.cc) + '</span>' : '')
+                    + (r.gran === 'v' ? '<span class="text-xs text-gray-400">' + r.voy.s + ' ～ ' + r.voy.e + '　' + routeName(r.voy.cc) + '</span>' + typePill(r) : '')
                     + '<span class="text-xs text-gray-500">' + (r.dist ? '航距 ' + Math.round(r.dist).toLocaleString() + ' nm' : '') + '</span>'
                     + (r.incomplete ? '<span class="text-[10px] px-2 py-0.5 rounded bg-slate-700/60 text-slate-300 border border-slate-500/50">'
                         + '本期資料更新至 ' + fmtD(DATA_ASOF) + '，' + fmtD(periodEndDate(r.cat, r.gran)) + ' 才算完整，數字仍會變動</span>' : '')
@@ -3554,7 +3565,7 @@
                     + '<div class="text-gray-500 leading-relaxed">'
                     + '<b class="text-amber-300">與 ISO 19030 的差距：</b>標準的參考期錨定在<b>出塢日期</b>，這張表的油耗歸因用的是滾動回看窗——'
                     + '這在船況<b>緩慢</b>惡化時會讓基準跟著一起降，反而看不出趨勢。'
-                    + '因此最上面的「船況風險」卡另外用<b>推算的出塢日</b>當基準來補；洗船日期仍然沒有（缺口 ㉒）。'
+                    + '因此最上面的「船況風險」卡另外用<b>暫訂規則得出的出塢日</b>當基準來補；洗船日期仍然沒有（缺口 ㉒）。'
                     + '此外標準的舵角 &lt; 5°、水深下限兩項過濾條件，因資料未提供舵角與水深，目前無法比照；'
                     + '真正的「速度損失」指標則需軸功率與試航速度–功率曲線。</div>';
             }
@@ -3638,6 +3649,10 @@
                 if (r.gran === 'v') {
                     host.insertAdjacentHTML('afterbegin', voyHeader(r));
                     host.insertAdjacentHTML('beforeend', legsTable(r));
+                    if (r.typ === 'TO') host.insertAdjacentHTML('beforeend',
+                        '<div class="mt-3 text-xs leading-relaxed rounded border border-purple-600/40 bg-purple-900/20 text-purple-200 px-3 py-2">'
+                        + '<b>TO 推測為外租航次。</b>船速與等待可能由租家決定，上面各段的「歸屬」僅供參考；基準與同型船比較都只取其他 TO 航次。'
+                        + '此判斷依資料推測，並非中運的正式說明。</div>');
                 }
             }
 
@@ -3767,7 +3782,7 @@
                 });
                 }
 
-                // ── 主機功率偏差走勢：柱＝偏差 %（顏色＝燈號）、線＝滑失率、直條底色＝進塢（推算）──────────
+                // ── 主機功率偏差走勢：柱＝偏差 %（顏色＝燈號）、線＝滑失率、直條底色＝進塢（暫訂）──────────
                 (function () {
                     if (!document.getElementById('plan-chart-pw')) return;
                     const X = planX(), noteEl = document.getElementById('plan-pw-note');
@@ -3782,7 +3797,7 @@
                         cats.forEach(function (c, i) {
                             if ((rows[i] && rows[i].gran === 'v') ? (rows[i].voy.s < d[1] && rows[i].voy.e > d[0]) : (c && monthsOf(c).indexOf(mi) >= 0)) bands.push({
                                 from: i - 0.5, to: i + 0.5, color: 'rgba(56,189,248,0.14)', zIndex: 0,
-                                label: { text: '進塢（推算）', style: { color: '#7dd3fc', fontSize: '11px' }, y: 12 }
+                                label: { text: '進塢（暫訂）', style: { color: '#7dd3fc', fontSize: '11px' }, y: 12 }
                             });
                         });
                     });
@@ -3823,7 +3838,7 @@
                         + (X && X.base ? (X.base[0] === 'dock'
                             ? '本船基準：出塢後 90 天（' + X.base[1] + ' 起）。'
                             : '本船基準：最早 6 個月（' + X.base[1] + ' 起）' + (X.dk.length ? '，因出塢後樣本不足。' : '，因資料期間無進塢紀錄。')) : '')
-                        + '<b class="text-amber-300">進塢日由航次編號推算，未經中運確認；偏差數字是趨勢參考，不是精確量測。</b>';
+                        + '<b class="text-amber-300">進塢日依暫訂規則（航次編號含 DK）判定；偏差數字是趨勢參考，不是精確量測。</b>';
                 })();
 
                 // ── 營運狀態能耗佔比（與 Dashboard 同定義、同配色）──────────
@@ -4005,8 +4020,8 @@
                 + '用<b>只計海上</b>的 nm/mt（逐筆海上日報的 對水航速 × 24 ÷ 日耗油，取中位數），不含在港與等待的油，避免跑短程的船吃虧。'
                 + '姊妹船＝主機功率、設計航速、船長都相同的船；同級距＝船舶主檔的級距。判定門檻沿用 Dashboard「3b 同級距效率稽核」（±3%、−10%）。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">進塢日期怎麼來的</b>：來源資料沒有進塢欄位。'
-                + '這裡把<b>航次編號含 DK、且連續停留 5 天以上</b>的期間視為進塢（多在舟山），資料期間共找到 20 次、17 艘，畫面上一律標「推算」。'
-                + '驗算：進塢前 120 天主機多出力的中位數約 +5.8%，出塢後 120 天約 −1.7%，17 次裡 13 次改善——方向可信，但<b class="text-amber-300">規則尚未經中運確認</b>。'
+                + '這裡把<b>航次編號含 DK、且連續停留 5 天以上</b>的期間視為進塢（多在舟山），資料期間共找到 20 次、17 艘，畫面上一律標「暫訂」。'
+                + '驗算：進塢前 120 天主機多出力的中位數約 +5.8%，出塢後 120 天約 −1.7%，17 次裡 13 次改善——方向可信。<b class="text-amber-300">此規則為 2026-12-18 暫訂</b>，日後若取得實際進出塢日期應改用實際值。'
                 + '資料期間沒有進塢紀錄、或出塢後樣本太少的船，基準改取最早 6 個月，卡片上會寫明。</p>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">「期別」與「航次」兩種看法</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">右上角的<b>分析單位</b>可切換。<b>期別</b>＝月、季、年，跟最上方的全頁日期設定走。'
@@ -4021,7 +4036,11 @@
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">航次模式的限制：</b>'
                 + '① 航次的油耗含在港與等待用油。② 進塢航次、只有單一載況的航次（多半是資料頭尾被切掉，或近洋短程）不做歸因，下拉選單會標示原因。'
                 + '③ 空等的油耗與船隊同期佔比只有逐月數字，航次模式不顯示。④ 同型船比較改用同航線、起始日相差半年內的航次，比的是整個航次的 nm/mt。'
-                + '⑤ 航線以到訪國家分組，港對港的趟數太少無法比。⑥ <b class="text-amber-300">航次編號的拆解規則是依資料歸納的，未經中運確認。</b></p></div>'
+                + '⑤ 航線以到訪國家分組，港對港的趟數太少無法比。⑥ 航次的合併方式已確認；<b class="text-amber-300">VO＝自營、TO＝外租是依資料推測的</b>，見下一段。</p>'
+                + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">VO 與 TO（推測）：</b>航次編號中間的兩個字母是類型。依資料判斷，<b>VO 是自己安排的航次</b>、<b>TO 是把船租出去的航次</b>，把握約七八成，並非中運的正式說明。'
+                + '依據：VO 共 619 個航次、21 艘船都跑過，72% 有靠台灣，常見台灣 ⇄ 澳洲、台灣境內；TO 共 93 個航次、12 艘船跑過，只有 37% 靠台灣，多是澳洲 ⇄ 中國、澳洲 ⇄ 日本、巴西 ⇄ 中國這類第三地航線，一個航次也較長（約 34 天、6,100 浬）。'
+                + '同一艘船會整段切換（例如中鋼勝利輪 2023～2025 都是 TO，2026 起全是 VO）。編號後面的 <code>TC</code>／<code>VC</code>（論時／論程）幾乎都掛在 VO 上，所以 VO／TO 分的不是合約型態。<br>'
+                + '<b>因此航次模式只拿同類型的航次互比</b>：基準只取同類型的前幾個航次，同型船比較也只比同類型。TO 航次的船速與等待可能由租家決定，橋接圖的歸屬標示僅供參考。剛從 TO 轉回 VO 的船，前幾個 VO 航次會因為沒有同類型的前例而不做歸因。<code>EX</code> 類型只有 3 個航次、意義不明，不做歸因。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"></div>'
                 + '<h4 class="text-amber-400 font-bold mb-1">怎麼跟客戶說明「燃油效率差」這件事</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed"><b class="text-gray-100">第一步，先破題：nm/mt 不是一個「船況指標」，它是一個商數。</b><br>'
@@ -4097,7 +4116,7 @@
                 + '<b>天候校正</b>＝扣掉風級＋浪高影響。<b>全校正</b>＝六因子全扣，等同殘差線——<b class="text-amber-300">這條線在掉，才需要動船</b>。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">資料來源對照</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">本區已無模擬資料。各項來源：<br>'
-                + '<b class="text-emerald-400">逐日船報直接算（<code>PLAN_X</code>）：</b>主機功率偏差、滑失率、實測吃水、實測浪高、流效應、各港等待時數、各港在港與河道時數、進塢事件（推算）。'
+                + '<b class="text-emerald-400">逐日船報直接算（<code>PLAN_X</code>）：</b>主機功率偏差、滑失率、實測吃水、實測浪高、流效應、各港等待時數、各港在港與河道時數、進塢事件（暫訂規則）、逐航次資料。'
                 + '資料到 2026-08-24，由另一支產生程式從 <code>02_DailyVoyageRecords.csv</code> 算出後整段嵌入，更新資料時整段替換。<br>'
                 + '<b class="text-emerald-400">頁面原有資料：</b>nm/mt、航距、總油耗（<code>R2</code>）；海上時數與風級、逐筆船速與日耗油（<code>ADV</code>）；錨泊與漂流的時數與油耗（<code>PLAN_OPS</code>，同 Dashboard 邏輯）。<br>'
                 + '<b class="text-amber-300">仍待補：</b>① 港內作業／河道航行的逐船<b>油耗</b>（時數已補上，油耗需另一份逐筆油耗檔按船匯出）；'
@@ -4105,7 +4124,7 @@
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">已知限制</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">'
                 + '・<b>港內無法再細分</b>：缺 <code>泊位 Berth</code>，「裝卸中」與「靠泊未作業」分不出來<br>'
-                + '・<b>進塢日是推算的</b>：由航次編號含 DK 推得，未經中運確認；洗船（不進塢的水下清潔）日期完全沒有，洗船後的改善會被當成一般波動<br>'
+                + '・<b>進塢日依暫訂規則判定</b>：航次編號含 DK 視為進塢，不是實際的進出塢紀錄；洗船（不進塢的水下清潔）日期完全沒有，洗船後的改善會被當成一般波動<br>'
                 + '・<b>主機功率偏差是趨勢參考</b>：由中午報建立基準，航速帶窄、雜訊大，單一期的數字不宜直接當結論，要看連續幾期<br>'
                 + '・<b>4 艘船基準較不可靠</b>：資料期間無進塢紀錄或出塢後樣本太少，基準改取最早 6 個月，那時船況未必乾淨<br>'
                 + '・<b>近洋小船樣本少</b>：航程短，平靜海況的中午報每月常不足 4 筆，建議改看季或年<br>'
@@ -4119,7 +4138,7 @@
                 + 'A：那個月船在海上的時間太短（低於 72 小時）或佔比太低（低於 5%），此時 nm/mt 幾乎完全由在港的輔機與鍋爐耗油決定，跟船況好壞無關，這類期別會以空心點標示、不計入歸因。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：這一區還有模擬的數字嗎？</b><br>'
                 + 'A：沒有了。吃水、浪高、洋流原本是假設值或模擬值，現在都改用逐日船報的實測欄位。'
-                + '還不是實測的只有兩樣：<b>進塢日期</b>（由航次編號推算）與天候、浪高、洋流、吃水四個<b>歸因係數</b>（示意值），畫面上都有標示。</p>'
+                + '還不是實測的只有兩樣：<b>進塢日期</b>（依暫訂規則由航次編號判定）與天候、浪高、洋流、吃水四個<b>歸因係數</b>（示意值），畫面上都有標示。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：「船況風險」和「效率損失（原因待查）」有什麼不同？</b><br>'
                 + 'A：前者直接看主機出力，不經過油耗帳，不受在港時間和等待影響，是主要的船況指標。'
                 + '後者是把 nm/mt 的落差扣掉六個已知原因後剩下的部分，屬於油耗面的佐證。兩者同時惡化，船況有問題的把握才高。</p>'
