@@ -467,7 +467,7 @@
 
         <!-- ============================================================ -->
         <!-- ▼ 規劃中：燃油效率風險歸因 Risk Attribution（概念展示）        -->
-        <!--   目的：頭條三張卡（船況風險／營運效率／同型船比較）＋把 nm/mt 拆成 稼動率／船速／天候／浪高／流／吃水＋殘差 -->
+        <!--   目的：頭條三張卡（船況風險／營運效率／同型船比較）＋把 nm/mt 拆成 港外等待／在港／進塢／船速／天候／浪高／流／吃水＋殘差 -->
         <!--   真實：nm/mt、海上時數、風級、船速（R2 / ADV）；主機功率偏差、滑失率、實測吃水／浪高／流效應、各港等待（PLAN_X） -->
         <!--   暫訂：進塢日期（航次編號含 DK）；推測：VO＝自營、TO＝外租；天候／浪高／流／吃水的歸因係數仍為示意值 -->
         <!--   資料來源：見本區塊「說明」面板的「資料來源對照」段          -->
@@ -619,7 +619,7 @@
                         <div id="plan-chart-env" class="chart-container" style="height: 280px;"></div>
                         <div class="mt-2 text-xs text-gray-500 leading-relaxed">
                             流效應為正＝順流。實測風級對日耗油的影響僅 <b class="text-gray-300">+4% ~ +14%</b>（BF3→最高風級），
-                            量級遠小於船舶稼動率因子。
+                            量級遠小於等待與在港兩個因子。
                         </div>
                     </div>
 
@@ -2636,7 +2636,7 @@
             }
 
             // 次要因子的歸因係數（示意值，待「各因子影響量級」試算做實後替換）。
-            // 量級刻意壓小以符合實測：BF3→最高風級對日耗油僅 +4%~+14%，遠小於船舶稼動率因子。
+            // 量級刻意壓小以符合實測：BF3→最高風級對日耗油僅 +4%~+14%，遠小於等待與在港兩個因子。
             const K_WX   = -2.00;  // 風級每 +1 級 → nm/mt -2.00%
             const K_WAVE = -1.00;  // 浪高每 +1 m  → nm/mt -1.00%（浪高本身也是示意資料，待真實浪高欄位接上後與此係數一併重估）
             const K_CUR  =  2.00;  // 順流每 +1 kn → nm/mt +2.00%
@@ -2751,7 +2751,8 @@
                 return v.length ? v[v.length >> 1] : 12;
             }
 
-            // 船舶稼動率的貢獻改用物理模型，不用硬編係數（只反映「船有沒有在移動」，不代表調度品質）：
+            // 以下物理模型自 2026-12-18 起只當保底：沒有逐筆油耗資料的船才用它估「不在海上跑的油」的影響（見 applyFactors）。
+            // 原說明：稼動率的貢獻用物理模型，不用硬編係數（只反映「船有沒有在移動」，不代表調度品質）：
             //   nm/mt ≈ V·s ÷ ( 海上日耗/24·s ＋ 在港hotel/24·(1−s) )，s＝海上時數佔比
             // V、海上日耗、hotel 三個參數皆取自 ADV 的該船實測值。
             // 驗證：此模型與實際 nm/mt 的相關係數在近洋船達 r=0.88~0.91。
@@ -2822,24 +2823,54 @@
                 return v.length ? v.reduce(function (a, b) { return a + b; }) / v.length : null;
             }
 
-            // 建列＋歸因。基準與六因子的參考點<b>都用同一組回看窗</b>，兩邊對齊，
+            // 建列＋歸因。基準與八因子的參考點<b>都用同一組回看窗</b>，兩邊對齊，
             // 否則殘差會吸收掉參考點不一致造成的假偏差。
-            // 六個因子的貢獻（期別與航次兩種模式共用）。
+            // 「不在海上跑的油」相對海上油耗的比例：[港外等待(錨泊＋漂流), 在港(港內＋河道), 進塢]。沒有油耗資料時回傳 null。
+            function fuelRatios(mix) {
+                if (!mix || mix.seaMT == null || !(mix.seaMT > 0) || mix.anchMT == null) return null;
+                return [(mix.anchMT + mix.driftMT) / mix.seaMT, ((mix.portMT || 0) + (mix.riverMT || 0)) / mix.seaMT, (mix.dockMT || 0) / mix.seaMT];
+            }
+            // 一組參考列的三個比例平均（期別模式＝回看窗、航次模式＝可比航次）
+            function avgRatios(list) {
+                const a = list.map(function (x) { return fuelRatios(x.mix); }).filter(Boolean);
+                if (!a.length) return null;
+                return [0, 1, 2].map(function (k) { return a.reduce(function (t, x) { return t + x[k]; }, 0) / a.length; });
+            }
+
+            // 八個因子的貢獻（期別與航次兩種模式共用）。
             // ref＝各因子的參考點：期別模式是回看窗平均，航次模式是可比航次的平均。
+            //
+            // 港外等待／在港／進塢（2026-12-18 起改用實際油耗，取代原本用海上時數佔比估算的「船舶稼動率」）：
+            //   nm/mt ＝ 海上效率 × 海上油耗佔總油耗的比例 φ，而 1/φ ＝ 1 ＋ 等待比 ＋ 在港比 ＋ 進塢比（各段油耗 ÷ 海上油耗）。
+            //   φ 相對參考點的變化 ＝ −Σ(本期比 − 參考比) ÷ (1 ＋ 本期三比之和)，每一項就是該段的貢獻，三項相加恰等於 φ 的變化。
+            //   全部用實際油耗，沒有任何固定參數。沒有油耗資料的船才退回舊的估算法（整筆記在「在港」，並標示 opsSrc='est'）。
             function applyFactors(o, r, ref, eff, curve, MTD, HO) {
                 o.spdRef = ref.v;
-                const eRef = ref.s == null ? 0 : eff(ref.s);
-                o.cOps  = eRef > 0 ? (eff(r.seaShare) - eRef) / eRef * 100 : 0;
+                const rk = fuelRatios(r.mix), r0 = ref.rk;
+                let wSea;   // 海上油耗佔總油耗的比重（船速因子用）
+                if (rk && r0) {
+                    const R = rk[0] + rk[1] + rk[2];
+                    o.cWait = -(rk[0] - r0[0]) / (1 + R) * 100;
+                    o.cPort = -(rk[1] - r0[1]) / (1 + R) * 100;
+                    o.cDock = -(rk[2] - r0[2]) / (1 + R) * 100;
+                    o.opsSrc = 'fuel'; o.fr = rk; o.fr0 = r0; wSea = 1 / (1 + R);
+                } else {
+                    const eRef = ref.s == null ? 0 : eff(ref.s);
+                    o.cWait = 0; o.cDock = 0;
+                    o.cPort = eRef > 0 ? (eff(r.seaShare) - eRef) / eRef * 100 : 0;
+                    o.opsSrc = 'est'; o.fr = null; o.fr0 = null;
+                    const seaF = MTD * r.seaShare; wSea = seaF / (seaF + HO * (1 - r.seaShare));
+                }
+                o.cOps = o.cWait + o.cPort + o.cDock;   // 三項合計，供「只計海上」檢視一次扣除
                 o.cWx   = (r.bf == null || ref.b == null) ? 0 : K_WX * (r.bf - ref.b);
                 o.cWave = (r.wave == null || ref.wv == null) ? 0 : K_WAVE * (r.wave - ref.wv);
                 o.cCur  = (r.cur == null || ref.c == null) ? 0 : K_CUR * (r.cur - ref.c);
                 o.cDrf  = (r.draft == null || ref.d == null) ? 0 : K_DRF * (r.draft - ref.d);
                 // 船速：經驗曲線上「本期船速」與「參考船速」的海上效率差，再乘上海上油耗佔總油耗的比重
-                //   （船速只影響海上那一段的油，在港的輔機與鍋爐不受影響）。無係數，全由該船實測資料決定。
+                //   （船速只影響海上那一段的油，在港的輔機與鍋爐不受影響）。比重用實際油耗（1 ÷ (1＋三比之和)），無係數。
                 o.cSpd = 0;
                 if (curve && r.spd != null && ref.v != null) {
                     const e1 = curve(r.spd), e0 = curve(ref.v);
-                    const seaF = MTD * r.seaShare, wSea = seaF / (seaF + HO * (1 - r.seaShare));
                     if (e1 && e0) o.cSpd = (e1 - e0) / e0 * 100 * wSea;
                 }
                 o.cRes  = o.dev - (o.cOps + o.cSpd + o.cWx + o.cWave + o.cCur + o.cDrf);
@@ -2880,7 +2911,7 @@
                     o.dev = (r.act - base) / base * 100;
 
                     if (r.low) {   // 航行樣本不足：物理模型在 s→0 會退化，此期不做歸因
-                        o.cOps = o.cSpd = o.cWx = o.cWave = o.cCur = o.cDrf = o.cRes = 0;
+                        o.cOps = o.cWait = o.cPort = o.cDock = o.cSpd = o.cWx = o.cWave = o.cCur = o.cDrf = o.cRes = 0;
                         return o;
                     }
                     applyFactors(o, r, {
@@ -2889,7 +2920,8 @@
                         b: trailAvg(ser, refIdx, w, function (x) { return x.bf; }),
                         wv: trailAvg(ser, refIdx, w, function (x) { return x.wave; }),
                         d: trailAvg(ser, refIdx, w, function (x) { return x.draft; }),
-                        c: trailAvg(ser, refIdx, w, function (x) { return x.cur; })
+                        c: trailAvg(ser, refIdx, w, function (x) { return x.cur; }),
+                        rk: avgRatios(ser.slice(Math.max(0, refIdx - w + 1), refIdx + 1).filter(function (x) { return !x.low; }))
                     }, eff, curve, MTD, HO);
                     return o;
                 });
@@ -2968,7 +3000,7 @@
 
             // 建列＋歸因（航次模式）。基準＝同船、同類型（VO 或 TO）、同航線（到訪國家相同）的前 VOY_WIN 個可比航次；
             // 不足 VOY_MIN 個時改用同類型、不分航線的前 VOY_WIN 個；再不足就不做歸因。VO 與 TO 不互相當基準。
-            // 「可比」＝非進塢、同時有壓艙與滿載、海上航行足夠。六個因子的參考點取同一組航次的平均。
+            // 「可比」＝非進塢、同時有壓艙與滿載、海上航行足夠。八個因子的參考點取同一組航次的平均。
             function voyBuild(rg) {
                 const imo = planImo(), A = planAdv(); if (!imo || !A) return null;
                 const all = voyBase(imo); if (!all.length) return null;
@@ -2981,7 +3013,7 @@
                     if (r.act == null) return null;
                     const o = Object.assign({}, r, { gran: 'v', gi: i, low: !r.ok, incomplete: false,
                         clean: r.bf != null && r.bf <= ISO_BF_MAX, base: r.act, sd: 0, dev: 0, baseSrc: null, refN: 0 });
-                    o.cOps = o.cSpd = o.cWx = o.cWave = o.cCur = o.cDrf = o.cRes = 0;
+                    o.cOps = o.cWait = o.cPort = o.cDock = o.cSpd = o.cWx = o.cWave = o.cCur = o.cDrf = o.cRes = 0;
                     if (!r.ok) return o;
                     const prev = all.slice(0, i).filter(function (x) { return x.ok && x.typ === r.typ; });
                     let refs = prev.filter(function (x) { return x.voy.cc === r.voy.cc; }).slice(-VOY_WIN), src = 'route';
@@ -2994,7 +3026,8 @@
                     applyFactors(o, r, {
                         v: avg(refs, function (x) { return x.spd; }), s: avg(refs, function (x) { return x.seaShare; }),
                         b: avg(refs, function (x) { return x.bf; }), wv: avg(refs, function (x) { return x.wave; }),
-                        d: avg(refs, function (x) { return x.draft; }), c: avg(refs, function (x) { return x.cur; })
+                        d: avg(refs, function (x) { return x.draft; }), c: avg(refs, function (x) { return x.cur; }),
+                        rk: avgRatios(refs)
                     }, eff, curve, MTD, HO);
                     return o;
                 }).filter(Boolean);
@@ -3046,11 +3079,25 @@
                 return '<span class="' + (v >= 0 ? 'text-emerald-400' : 'text-red-400') + '">' + s + '</span>';
             }
 
-            // 六個因子的顯示定義（順序即為橋接圖與堆疊柱的順序）
+            // 八個因子的顯示定義（順序即為橋接圖與堆疊柱的順序）
+            // 前三項（港外等待／在港／進塢）由實際油耗算出，取代原本估算的「船舶稼動率」。
+            function opsHint(k, label, mtOf) {
+                return function (r) {
+                    if (r.opsSrc !== 'fuel') return k === 1 ? '本船無逐筆油耗資料，改用海上時數佔比估算（原「船舶稼動率」算法），整筆記在這一段' : '本船無逐筆油耗資料';
+                    const mt = mtOf(r.mix);
+                    return label + '燒了 ' + mt.toFixed(1) + ' MT，相當於海上油耗的 ' + (r.fr[k] * 100).toFixed(1) + '%（參考 ' + (r.fr0[k] * 100).toFixed(1) + '%）';
+                };
+            }
             const FACTORS = [
-                { k: 'cOps', n: '船舶稼動率', c: '#3b82f6', who: '營運部門', src: '真實資料', srcCls: 'text-emerald-400',
-                  hint: function (r) { return '海上時數佔比 ' + (r.seaShare * 100).toFixed(0) + '%（反映是否移動，不代表調度品質）'; },
-                  say:  function (r, v) { return (v < 0 ? '在港／錨泊時間偏長' : '海上航行時間充足') + '，海上佔 ' + (r.seaShare * 100).toFixed(0) + '%'; } },
+                { k: 'cWait', n: '港外等待', c: '#fbbf24', who: '營運部門／港口', src: '真實資料・實際油耗', srcCls: 'text-emerald-400',
+                  hint: opsHint(0, '錨泊＋漂流', function (m) { return m.anchMT + m.driftMT; }),
+                  say:  function (r, v) { return v < 0 ? '港外空等的油比平常多' : '港外空等的油比平常少'; } },
+                { k: 'cPort', n: '在港',     c: '#60a5fa', who: '營運部門', src: '真實資料・實際油耗', srcCls: 'text-emerald-400',
+                  hint: opsHint(1, '港內＋河道', function (m) { return (m.portMT || 0) + (m.riverMT || 0); }),
+                  say:  function (r, v) { return v < 0 ? '在港的油比平常多' : '在港的油比平常少'; } },
+                { k: 'cDock', n: '進塢',     c: '#38bdf8', who: '計畫性（暫訂規則）', src: '真實資料・實際油耗', srcCls: 'text-emerald-400',
+                  hint: opsHint(2, '進塢期間', function (m) { return m.dockMT || 0; }),
+                  say:  function (r, v) { return v < 0 ? '有進塢' : '參考期有進塢'; } },
                 { k: 'cSpd', n: '船速',     c: '#14b8a6', who: '營運部門', src: '真實資料・經驗曲線', srcCls: 'text-emerald-400',
                   hint: function (r) { return r.spd == null ? '無船速資料' : '平均對水航速 ' + r.spd.toFixed(1) + ' kn' + (r.spdRef == null ? '' : '（回看窗平均 ' + r.spdRef.toFixed(1) + ' kn）'); },
                   say:  function (r, v) { return r.spd == null ? '無船速資料' : '平均 ' + r.spd.toFixed(1) + ' kn'; } },
@@ -3075,12 +3122,12 @@
             function lampOf(r, streak) {
                 // 註：Tailwind 類名一律寫成完整字串，不做字串拼接，避免 CDN 掃不到而失去樣式。
                 // |殘差| 過大代表模型不適用（多為有效期數不足），不可標成「正常」——
-                // 那會反過來宣稱「六因子已足以解釋」，與事實相反。
+                // 那會反過來宣稱「八因子已足以解釋」，與事實相反。
                 const SLATE = { pill: 'bg-slate-700/60 text-slate-300 border border-slate-500/50', txt: 'text-slate-300' };
                 if (Math.abs(r.cRes) > 30) return Object.assign({ t: '模型待校準', def: '｜殘差｜ > 30%',
                     act: '此期不宜據以判斷船況——性能損失數值過大，多半是有效期數不足或次要係數尚未校準。' }, SLATE);
                 if (r.cRes > 15) return Object.assign({ t: '優於預期', def: '殘差 > +15%',
-                    act: '效率高於六因子預期，非風險訊號；若持續出現，需檢查基準期是否被異常期別拉低。' }, SLATE);
+                    act: '效率高於八因子預期，非風險訊號；若持續出現，需檢查基準期是否被異常期別拉低。' }, SLATE);
                 if (r.cRes >= -2) return { t: '正常', def: '殘差 ≥ −2%', act: '性能損失在正常範圍內。',
                     pill: 'bg-emerald-900/60 text-emerald-300 border border-emerald-600/50', txt: 'text-emerald-300' };
                 if (r.cRes >= -5) return { t: '注意', def: '−5% ≤ 殘差 < −2%', act: '性能損失略高於正常範圍，尚未達船況警訊門檻。',
@@ -3507,7 +3554,7 @@
                 for (let i = si; i > 0; i--) { if (ok[i].cRes < ok[i - 1].cRes) streak++; else break; }
                 const lamp = lampOf(r, streak);
                 const ch = fuelChain(r);
-                const hullMT = ch ? ch.segs[ch.segs.length - 1].dMT : null;   // 六因子解釋不了的超額油耗（原因待查）
+                const hullMT = ch ? ch.segs[ch.segs.length - 1].dMT : null;   // 八因子解釋不了的超額油耗（原因待查）
 
                 const card = function (label, big, sub, cls, tip) {
                     return '<div class="bg-gray-900 border border-gray-700 rounded-lg p-4" title="' + (tip || '') + '">'
@@ -3537,7 +3584,7 @@
                     + '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">'
                     + card('效率損失（原因待查）',
                            (r.cRes >= 0 ? '+' : '') + r.cRes.toFixed(1) + '%',
-                           '扣除稼動率、船速、天候、浪高、洋流、吃水之後仍存在的效率落差',
+                           '扣除等待、在港、進塢、船速、天候、浪高、洋流、吃水之後仍存在的效率落差',
                            r.cRes >= -2 ? 'text-emerald-300' : r.cRes >= -5 ? 'text-amber-300' : 'text-red-300',
                            'ISO 19030 的核心概念：把環境與營運因素剝掉後，剩下的部分原因待查——可能是船體污損、主機／輔機衰退，也可能是模型誤差')
                     + card(hullMT == null ? '效率損失對應的油耗' : (hullMT >= 0 ? '因效率損失多燒的油' : '因效率損失少燒的油'),
@@ -3616,7 +3663,7 @@
             // ── 第 2 層：歸因橋接。單位是<b>燃油噸</b>而非抽象的 %，
             //    因為業界（ISO 19030／ZeroNorth／Nautilus）一律把結論落到「超額油耗」上——
             //    噸可以換算成錢，% 不行。
-            //    改用橫向長條＋兩把獨立比例尺（總量兩塊 vs 七段因子），不用 Highcharts 浮動瀑布圖——
+            //    改用橫向長條＋兩把獨立比例尺（總量兩塊 vs 九段因子），不用 Highcharts 浮動瀑布圖——
             //    小因子（天候 <1 MT）跟大因子（殘差可能 50+ MT）畫在同一把尺上時，小的完全看不見；
             //    拆成「總量」跟「因子相對大小」兩組各自的比例尺，才能同時看清楚兩者。
             function renderBridge(rows, sel) {
@@ -3627,8 +3674,8 @@
                 const ch = fuelChain(r);
                 if (!ch) { host.innerHTML = '<div class="text-sm text-gray-600 py-16 text-center">本期無航距資料，無法換算為燃油噸</div>'; return; }
 
-                const META = FACTORS.concat([{ k: 'cRes', n: '效率損失（原因待查）', c: RES_COLOR, who: '待查・需輪機部門排查', src: '六因子扣除後的殘差（計算所得）',
-                    hint: function () { return '六項因子都解釋不了的部分'; } }]);
+                const META = FACTORS.concat([{ k: 'cRes', n: '效率損失（原因待查）', c: RES_COLOR, who: '待查・需輪機部門排查', src: '八因子扣除後的殘差（計算所得）',
+                    hint: function () { return '八項因子都解釋不了的部分'; } }]);
                 const deltaSteps = META.map(function (f, i) {
                     const g = ch.segs[i];
                     return { n: f.n, from: g.from, to: g.to, dMT: g.dMT, pct: r[f.k], hint: f.hint(r), who: f.who, src: f.src };
@@ -3684,7 +3731,7 @@
                     + '<div class="mt-2 text-xs text-gray-500 leading-relaxed">'
                     + (isExcess
                         ? ptOf(r) + '整體<b class="text-red-300">耗油</b>：往下找哪幾段是紅色（拖累效率），那些是元兇，前面幾段找營運部門。'
-                        : ptOf(r) + '整體<b class="text-emerald-400">省油</b>：往下找哪幾段是綠色（推高效率），但要多問一句——是稼動率、船速、吃水這種操作改善，還是天候、浪高、洋流這種運氣好？')
+                        : ptOf(r) + '整體<b class="text-emerald-400">省油</b>：往下找哪幾段是綠色（推高效率），但要多問一句——是等待、在港、船速、吃水這種操作改善，還是天候、浪高、洋流這種運氣好？')
                     + '<b class="text-gray-300">效率損失（原因待查）這一段不論整體方向都要單獨看</b>——即使整體省油，這段若是紅色，代表好天氣蓋住了真正的船況警訊，需輪機部門協助排查。'
                     + '滑鼠停在長條上可看歸屬與資料來源。'
                     + (r.incomplete ? '　<span class="text-slate-400">本期尚未結束，以上數字仍會持續變動。</span>' : '')
@@ -3717,7 +3764,7 @@
                 // 左軸＝相對基準的差異（nm/mt，0＝基準），堆疊柱各段相加恰等於 實際−基準；
                 // 右軸＝絕對 nm/mt 的實際線。點柱可切換下方橋接圖的期別。
                 if (planMode === 'attr') {
-                    const stack = FACTORS.concat([{ k: 'cRes', n: '效率損失（原因待查）', c: RES_COLOR, src: '六因子扣除後的殘差・計算所得' }]).map(function (f) {
+                    const stack = FACTORS.concat([{ k: 'cRes', n: '效率損失（原因待查）', c: RES_COLOR, src: '八因子扣除後的殘差・計算所得' }]).map(function (f) {
                         return {
                             name: f.n + '（' + f.src + '）', type: 'column', yAxis: 0, color: f.c, borderWidth: 0,
                             data: rows.map(function (r) {
@@ -3774,13 +3821,13 @@
                         }])
                     });
                     if (note) note.innerHTML = '每一根柱子從 0（＝基準）往上或往下堆，各段相加恰等於「實際 − 基準」。'
-                        + '<b class="text-red-300">紅色是效率損失（原因待查）</b>——六個因子都解釋不了的部分，需輪機部門協助排查，不代表已確認是船況問題。'
+                        + '<b class="text-red-300">紅色是效率損失（原因待查）</b>——八個因子都解釋不了的部分，需輪機部門協助排查，不代表已確認是船況問題。'
                         + '琥珀底色的期別是航行樣本不足、不做歸因。<b class="text-gray-300">點任一柱可切換上方橋接圖的期別。</b>';
 
                 } else {
                 // 註：此處不可 return——下方的營運狀態與環境因子兩張圖必須無論檢視模式都要繪製
                 if (note) note.innerHTML = '灰帶＝回看窗均值 ±1σ 的正常波動範圍，線<b>跌破下界</b>才是訊號。'
-                    + '切到「全校正」後六個因子都被扣掉，<b class="text-amber-300">那條線還在掉才代表船況出問題</b>。'
+                    + '切到「全校正」後八個因子都被扣掉，<b class="text-amber-300">那條線還在掉才代表船況出問題</b>。'
                     + '空心方塊＝航行樣本不足的期別。';
 
                 Highcharts.chart('plan-chart-eff', {
@@ -4080,7 +4127,7 @@
                 + '一個月常混了滿載與壓艙、不同航線，等待也會被月底切開；一個完整航次去程回程都有，拿來跟同航線的前幾個航次比，差異多半就來自船速、天候、等待或船況。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">航次模式的基準：</b>'
                 + '同一艘船、同航線（到訪國家相同，例如台灣 ⇄ 澳洲）的<b>前 6 個可比航次</b>平均；不足 3 個時改用不分航線的前 6 個，畫面會標明；再不足就不做歸因。'
-                + '「可比」＝不是進塢航次、同時有壓艙與滿載段、海上航行 72 小時以上。六個因子的參考點也取同一組航次的平均。</p>'
+                + '「可比」＝不是進塢航次、同時有壓艙與滿載段、海上航行 72 小時以上。八個因子的參考點也取同一組航次的平均。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">航次模式的限制：</b>'
                 + '① 航次的油耗含在港與等待用油。② 進塢航次、只有單一載況的航次（多半是資料頭尾被切掉，或近洋短程）不做歸因，下拉選單會標示原因。'
                 + '③ 空等的油耗由逐筆空等紀錄歸到各航次；船隊同期佔比＝這個航次起迄日之間全船隊空等油耗 ÷ 全船隊總油耗，不分航線與類型，只是參考線。④ 同型船比較改用同航線、起始日相差半年內的航次，比的是整個航次的 nm/mt。'
@@ -4098,12 +4145,12 @@
                 + '拿一條混合了七種原因的線去問「船是不是有問題」，本來就無法回答。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">第二步，換問法：不要問「為什麼效率差」，要問「差在哪一段」。</b><br>'
                 + '這就是上方 <b>C1 變異橋接圖</b>在做的事——從基準走到實際，中間每一段標明是誰造成的。'
-                + '客戶看到的不再是「掉了 21.6%」，而是「其中幾 % 是船舶稼動率偏低、幾 % 是船速、幾 % 是天候、浪高、逆流、吃水加深、'
-                + '剩下幾 % 目前找不到原因」。<b class="text-amber-300">一句「掉了 21.6%」沒有行動含意，拆成七段之後就有了。</b></p>'
-                + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">第三步，指出責任歸屬：稼動率、船速、吃水找營運，最後一段原因待查。</b><br>'
-                + '船舶稼動率、船速與吃水是<b>營運部門</b>的決策結果（航線安排、靠泊調度、航速指示、配載，但稼動率本身無法分辨是港口壅塞、攬貨速度還是市場因素）；'
+                + '客戶看到的不再是「掉了 21.6%」，而是「其中幾 % 是港外等待、幾 % 是在港、幾 % 是船速、天候、浪高、逆流、吃水加深、'
+                + '剩下幾 % 目前找不到原因」。<b class="text-amber-300">一句「掉了 21.6%」沒有行動含意，拆成九段之後就有了。</b></p>'
+                + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">第三步，指出責任歸屬：等待、在港、船速、吃水找營運，最後一段原因待查。</b><br>'
+                + '港外等待、在港、船速與吃水是<b>營運部門</b>的決策結果（航線安排、靠泊調度、航速指示、配載）；等待多半與港口壅塞有關，在港則無法分辨是裝卸慢還是靠泊未作業；進塢屬計畫性安排；'
                 + '天候、浪高與洋流<b>不可控</b>，只能記錄不能咎責；'
-                + '只有<b class="text-amber-300">殘差</b>——六個因子都扣掉之後仍然存在的落差——<b>原因待查</b>：可能是船底結垢、主機或輔機衰退，也可能是模型本身的誤差，'
+                + '只有<b class="text-amber-300">殘差</b>——八個因子都扣掉之後仍然存在的落差——<b>原因待查</b>：可能是船底結垢、主機或輔機衰退，也可能是模型本身的誤差，'
                 + '需要<b>輪機部門</b>協助排查，不能直接認定就是船況問題。'
                 + '橋接圖的 tooltip 每一段都標了「歸屬」，就是為了在會議上直接把這件事講清楚。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">為什麼這比現行圖表好：</b>'
@@ -4117,20 +4164,22 @@
                 + '<b class="text-gray-100">C1 變異橋接</b>：這一期的落差怎麼來的（單期深入）。<br>'
                 + '<b class="text-gray-100">C2 綜合歸因趨勢</b>：每一期的落差組成排在一起看（趨勢與歸因合一）——'
                 + '點任一根柱可切換 C1 的期別，兩張圖是連動的。<br>'
-                + '<b class="text-gray-100">C3／C4 佐證</b>：C2 裡「船舶稼動率」那一段的原始證據（時數分布），'
+                + '<b class="text-gray-100">C3／C4 佐證</b>：C2 裡「港外等待」「在港」兩段的原始證據（時數分布與能耗佔比），'
                 + '以及天候／流／吃水三個因子的原始軌跡。有人質疑歸因數字時，翻這兩張。<br>'
                 + '<b class="text-gray-100">主機功率偏差走勢</b>：「船況風險」卡的逐期來源，藍色底是進塢的期別。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">歸因怎麼算</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">偏離 <code>dev% =（實際 − 基準）÷ 基準</code>，'
-                + '基準與六個因子的參考點<b class="text-amber-300">都用同一組回看窗</b>（月＝前 12 期、季＝前 4 期、年＝前 3 期，會跨出所選區間往前取歷史）。'
+                + '基準與八個因子的參考點<b class="text-amber-300">都用同一組回看窗</b>（月＝前 12 期、季＝前 4 期、年＝前 3 期，會跨出所選區間往前取歷史）。'
                 + '兩邊參考點若不一致，殘差會吸收掉假偏差，這是本模型最容易做錯的地方。</p>'
-                + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-emerald-400">船舶稼動率（物理模型，非硬編係數）</b>：<br>'
-                + '<code>nm/mt ≈ V·s ÷ ( 海上日耗/24·s + 在港hotel/24·(1−s) )</code>，<code>s</code>＝海上時數佔比。<br>'
-                + '<code>V</code>（中位對水航速）、<code>海上日耗</code>、<code>hotel</code> 三個參數都取自 <code>ADV</code> 的<b>該船實測值</b>。'
-                + '這個式子解釋了為什麼在港越久 nm/mt 越低——分母有一項不隨航距縮小的輔機與鍋爐耗油；'
-                + '<b class="text-amber-300">它只回答「船有沒有在移動」，不回答「調度合不合理」</b>——港口壅塞、攬貨速度、市場缺貨等原因目前無法互相區分。'
-                + '實測驗證：本模型與實際 nm/mt 的相關係數在近洋船達 <b>r = 0.88 ~ 0.91</b>。<br>'
-                + '<code>稼動率貢獻 =（模型(本期 s) − 模型(回看窗 s)）÷ 模型(回看窗 s)</code></p>'
+                + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-emerald-400">港外等待／在港／進塢（實際油耗，無參數）</b>：<br>'
+                + 'nm/mt 可以拆成兩個數相乘：<code>海上效率（航距 ÷ 海上油耗）× 海上油耗佔總油耗的比例</code>。'
+                + '後面那個比例變小，代表「不在海上跑的油」變多了——船沒多跑，油卻多燒，nm/mt 自然下降。<br>'
+                + '不在海上跑的油分三種：<b>港外等待</b>（錨泊＋漂流）、<b>在港</b>（港內＋河道）、<b>進塢</b>。各自除以海上油耗得到一個比，'
+                + '<code>該項貢獻 = −（本期的比 − 參考點的比）÷（1 ＋ 本期三個比的總和）</code>，三項相加恰好等於「海上油耗佔比」的變化，沒有誤差。<br>'
+                + '各段油耗來自逐筆油耗檔與逐日船報的併接（662 個船月、733 個航次，各段相加都等於總油耗），<b class="text-amber-300">不再使用固定的日耗油參數</b>。'
+                + '滑鼠停在橋接圖的這三段上，會顯示實際燒了幾噸、相當於海上油耗的幾 %、參考點是幾 %。<br>'
+                + '2026-12-18 以前這裡只有一項「船舶稼動率」，是把海上時數佔比代進公式估算的；試算 628 個船月，兩種算法的整體解釋力相近（剩餘波動 10.8 對 11.0 個百分點），'
+                + '近洋船以實際油耗較準（通耀輪 23.4 → 18.1）。改用實際油耗的主要好處是拆得開、不靠估算。沒有逐筆油耗資料的船才會退回舊算法，並在提示中標明。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-emerald-400">船速（經驗曲線，無係數）</b>：<br>'
                 + '把該船全期的海上日報依船速每 0.5 節分一箱，取每箱日耗油的中位數，連成一條「船速對日耗油」的經驗曲線（與「1a. 速度-耗油」圖同一做法）。<br>'
                 + '<code>船速貢獻 =（曲線效率(本期平均船速) − 曲線效率(回看窗平均船速)）÷ 後者 × 海上油耗佔總油耗的比重</code><br>'
@@ -4141,8 +4190,8 @@
                 + '<code>浪高 = −1.00 ×（浪高 − 回看窗均值，m）</code>（浪高為逐日船報實測值；與風級高度相關，兩個係數應一併重估）<br>'
                 + '<code>洋流 = +2.00 ×（流效應 − 回看窗均值）</code>（正＝順流，流效應＝對地航速 − 對水航速，實測值）<br>'
                 + '<code>吃水 = −1.20 ×（平均吃水 − 回看窗均值，m）</code>（平均吃水為逐日船報實測值）<br>'
-                + '<code>殘差 = dev − 稼動率 − 船速 − 上述四項</code><br>'
-                + '這四個係數的<b>量級</b>刻意壓小，以符合實測——BF3→最高風級對日耗油僅 +4%~+14%，遠小於船舶稼動率因子的影響。'
+                + '<code>殘差 = dev − 等待 − 在港 − 進塢 − 船速 − 上述四項</code><br>'
+                + '這四個係數的<b>量級</b>刻意壓小，以符合實測——BF3→最高風級對日耗油僅 +4%~+14%，遠小於等待與在港兩個因子的影響。'
                 + '實際數值仍需跑「各因子影響量級」試算才能定案。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">航行樣本不足的期別會被排除</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">海上航行不足 <b>72 小時</b>或佔比低於 <b>5%</b> 的期別，'
@@ -4154,14 +4203,14 @@
                 + '<p class="text-gray-300 text-xs leading-relaxed">「基準油耗」「實際油耗」「省油或耗油」這幾個數字用的是<b>本期至今實際航距</b>除以<b>基準效率</b>，'
                 + '跟本期有沒有走完無關，<b class="text-amber-300">隨時都有效，不需要等月份結束</b>。<br>'
                 + '真正需要完整期別才準的，只有<b>海上時數佔比</b>這個分母——現有 <code>calHours()</code> 固定用「整月天數」，'
-                + '若本期只回報到月中，分母比分子大一截，會拖累船舶稼動率因子。修法是本期未完整時，分母改用「已回報的天數」而非整月天數，'
-                + '下游的稼動率因子與樣本門檻判斷就會自動修正，不用另外隱藏任何數字。<br>'
+                + '若本期只回報到月中，分母比分子大一截，會影響以時數為準的判斷（樣本門檻與時間帶圖）。修法是本期未完整時，分母改用「已回報的天數」而非整月天數，'
+                + '下游的樣本門檻判斷就會自動修正，不用另外隱藏任何數字。等待與在港兩個因子已改用實際油耗，不受這個分母影響。<br>'
                 + '基準效率本身也不會把本期自己算進自己的參考基準——未完整時回看窗整組往前推一格，只用「已經走完」的歷史期別。<br>'
                 + '判斷「本期是否完整」需要一個真實的「資料更新到哪一天」時間戳記（<code>DATA_ASOF</code>），這個值目前完全沒有真實來源，'
                 + '程式碼已經把判斷式接好但<b class="text-amber-300">恆定視為完整</b>，這份 demo 不會出現「本期進行中」的畫面。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">正規化切換的意義</h4>'
-                + '<p class="text-gray-300 text-xs leading-relaxed"><b>原始</b>＝現行圖表的那條線。<b>只計海上</b>＝扣掉船舶稼動率影響。'
-                + '<b>天候校正</b>＝扣掉風級＋浪高影響。<b>全校正</b>＝六因子全扣，等同殘差線——<b class="text-amber-300">這條線在掉，才需要動船</b>。</p></div>'
+                + '<p class="text-gray-300 text-xs leading-relaxed"><b>原始</b>＝現行圖表的那條線。<b>只計海上</b>＝扣掉港外等待、在港、進塢三項的影響。'
+                + '<b>天候校正</b>＝扣掉風級＋浪高影響。<b>全校正</b>＝八因子全扣，等同殘差線——<b class="text-amber-300">這條線在掉，才需要動船</b>。</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">資料來源對照</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed">本區已無模擬資料。各項來源：<br>'
                 + '<b class="text-emerald-400">逐日船報直接算（<code>PLAN_X</code>）：</b>主機功率偏差、滑失率、實測吃水、實測浪高、流效應、各港等待時數與空等油耗、各港在港與河道時數、進塢事件（暫訂規則）、逐航次資料。'
@@ -4182,7 +4231,7 @@
                 + '・<b>「本期進行中」偵測尚未生效</b>：需要真實的資料更新時間戳記（<code>DATA_ASOF</code>），目前完全沒有這個欄位，判斷式已預先寫好但恆定視為期別完整</p></div>'
                 + '<div class="mt-3 pt-3 border-t border-gray-600"><h4 class="text-amber-400 font-bold mb-1">常見問題</h4>'
                 + '<p class="text-gray-300 text-xs leading-relaxed"><b class="text-gray-100">Q：這代表這艘船「壞了」嗎？</b><br>'
-                + 'A：不必然。殘差過大只代表目前六個因子解釋不了這段落差，可能是船體或主機性能真的衰退，也可能是次要因子的係數還沒校準、或有效樣本不足。請搭配最上面「船況風險」卡一起看：兩邊都亮才比較有把握。系統只標示狀態（如「模型待校準」「警告」），不直接判定船況。</p>'
+                + 'A：不必然。殘差過大只代表目前八個因子解釋不了這段落差，可能是船體或主機性能真的衰退，也可能是次要因子的係數還沒校準、或有效樣本不足。請搭配最上面「船況風險」卡一起看：兩邊都亮才比較有把握。系統只標示狀態（如「模型待校準」「警告」），不直接判定船況。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：為什麼有些月份沒有被列入計算？</b><br>'
                 + 'A：那個月船在海上的時間太短（低於 72 小時）或佔比太低（低於 5%），此時 nm/mt 幾乎完全由在港的輔機與鍋爐耗油決定，跟船況好壞無關，這類期別會以空心點標示、不計入歸因。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：這一區還有模擬的數字嗎？</b><br>'
@@ -4190,13 +4239,13 @@
                 + '還不是實測的只有兩樣：<b>進塢日期</b>（依暫訂規則由航次編號判定）與天候、浪高、洋流、吃水四個<b>歸因係數</b>（示意值），畫面上都有標示。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：「船況風險」和「效率損失（原因待查）」有什麼不同？</b><br>'
                 + 'A：前者直接看主機出力，不經過油耗帳，不受在港時間和等待影響，是主要的船況指標。'
-                + '後者是把 nm/mt 的落差扣掉六個已知原因後剩下的部分，屬於油耗面的佐證。兩者同時惡化，船況有問題的把握才高。</p>'
+                + '後者是把 nm/mt 的落差扣掉八個已知原因後剩下的部分，屬於油耗面的佐證。兩者同時惡化，船況有問題的把握才高。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：「殘差」是什麼？</b><br>'
-                + 'A：把本期偏離基準值的百分比，扣掉船舶稼動率、船速、天候、浪高、洋流、吃水六個已知原因後，剩下解釋不了的部分。這部分原因待查，可能與船體、主機或輔機有關，需要輪機部門協助排查，不能直接認定就是船況問題。</p>'
+                + 'A：把本期偏離基準值的百分比，扣掉港外等待、在港、進塢、船速、天候、浪高、洋流、吃水八個已知原因後，剩下解釋不了的部分。這部分原因待查，可能與船體、主機或輔機有關，需要輪機部門協助排查，不能直接認定就是船況問題。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：基準值怎麼算？會不會被單一異常月份帶偏？</b><br>'
                 + 'A：基準值是這艘船過去一段期間（月看過去 12 期、季看過去 4 期、年看過去 3 期）的平均，屬於滾動窗口。船況若緩慢變差，基準也會跟著慢慢下修，可能因此看不出長期趨勢，這是油耗歸因這條線的已知限制；所以另外做了基準錨定在出塢後的「船況風險」卡來補。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：切換「原始／只計海上／天候校正／全校正」，看到的數字為什麼不一樣？</b><br>'
-                + 'A：這是同一條線分別扣掉不同因子後的畫法，各模式扣的因子不是累加關係：「原始」完全不扣；「只計海上」只扣船舶稼動率；「天候校正」只扣風級＋浪高；「全校正」六個因子一次扣完，等於只剩殘差，是最接近「船況」的一條線。</p>'
+                + 'A：這是同一條線分別扣掉不同因子後的畫法，各模式扣的因子不是累加關係：「原始」完全不扣；「只計海上」只扣港外等待、在港、進塢三項；「天候校正」只扣風級＋浪高；「全校正」八個因子一次扣完，等於只剩殘差，是最接近「船況」的一條線。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：「信心度」是在講船況好壞嗎？</b><br>'
                 + 'A：不是。信心度只反映這次分析的證據強不強——資料夠不夠完整、航行時間夠不夠、風級資料齊不齊、殘差穩不穩定，跟船況本身是兩件事。分數低不代表船有問題，只代表目前的結論還不夠可靠。</p>'
                 + '<p class="text-gray-300 text-xs leading-relaxed mt-2"><b class="text-gray-100">Q：本期還沒結束，這些數字準嗎？</b><br>'
