@@ -561,3 +561,8 @@ html.print .cases .fb { display: block; }
   #bar, #toc, .pager, .resetbox { display: none !important; }
   #stage { margin: 0; padding: 0; }
 }
+/* 組版時加了 --no-print 的那一份：不提供列印。從瀏覽器直接列印，也只會印出一行說明 */
+@media print {
+  html[data-noprint] body > * { display: none !important; }
+  html[data-noprint] body::before { content: "這份教材不提供列印。"; display: block; padding: 3rem 1rem; font-size: 1rem; color: #13233b; }
+}

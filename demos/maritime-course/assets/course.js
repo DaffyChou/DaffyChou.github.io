@@ -22,7 +22,8 @@
   var fmt = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
 
   document.documentElement.classList.add('js');
-  var PRINT = /[?&]print=1/.test(location.search);
+  var NOPRINT = document.documentElement.hasAttribute('data-noprint');      // 組版時加了 --no-print：這一份不提供列印版
+  var PRINT = !NOPRINT && /[?&]print=1/.test(location.search);
 
   /* ───────── 進度記錄（存在瀏覽器本機，不會傳出去） ───────── */
   /* 教材可以組成不同的版本，組版時寫在 <html data-edition>；要顯示在標題上的版本名稱寫在 data-edition-label。
