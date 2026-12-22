@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>航線監控操作手冊</title>
+<link rel="stylesheet" href="assets/manual.css">
+</head>
+<body>
+<a class="skip" href="#stage">跳到內容</a>
+
+<header id="bar">
+  <button class="menu" type="button">目錄</button>
+  <a class="brand" href="#home"><b>航線監控操作手冊</b><span>陽明海運｜互動版</span></a>
+  <div class="prog"><span class="txt"></span><span class="meter"><i></i></span></div>
+  <div class="tools"><button type="button" class="rolebtn" title="換一種身分看"></button><a href="#home">首頁</a></div>
+</header>
+
+<nav id="toc" aria-label="手冊目錄"></nav>
+
+<main id="stage">
+
+<!-- 這個檔案是 _產生程式\build_html.py 產生的。要改內容請改「陽明航行警報系統操作手冊_content.md」再重新產生，不要直接改這裡。 -->
+
+<section class="view" id="home">
+  <h2>航線監控操作手冊</h2>
+  <p class="lede">照著畫面一步一步點，學會每一個操作。</p>
+
+  <div class="rolepick" id="rolepick">
+    <p><b>先選您的身分</b>，左邊的目錄只會列出您用得到的內容。之後隨時可以從右上角更換。</p>
+    <div class="btns">
+      <button type="button" data-role="監管人員"><b>監管人員</b><span>看自己負責的船、處理警報事件、調整門檻與圍籬</span></button>
+      <button type="button" data-role="主管"><b>主管</b><span>設定全船隊共用的門檻、查看各監管人員的設定</span></button>
+      <button type="button" data-role=""><b>全部都看</b><span>不分身分，列出所有內容</span></button>
+    </div>
+  </div>
+  <p><a id="continue" hidden></a></p>
+
+  <h3>怎麼用這份手冊</h3>
+  <ul>
+    <li>從左邊的目錄選一個操作。</li>
+    <li>有畫面教學的課，畫面上方會寫這一步要做什麼。<b>黃框在閃的地方就是要按的位置</b>，點到了就換下一步。</li>
+    <li>從頭到尾只有這一種操作：點黃框。要輸入文字或數字的步驟，也是點那個欄位，下一張畫面就是輸入後的樣子。</li>
+    <li>點錯了可以按說明列右邊的「上一步」或「重來」。走到最後，這一課會自動標成已讀。</li>
+  </ul>
+
+  <h3>說明</h3>
+  <ul>
+    <li>畫面取自測試站，圍籬名稱與數值是測試資料；人員姓名已改成「監管人員A」「主管A」等代稱。</li>
+    <li>這份手冊裡的畫面是圖片，點了不會改到真的系統。</li>
+    <li>已讀進度存在這台電腦的瀏覽器裡，不會上傳。</li>
+  </ul>
+</section>
+
+<section class="station" id="st1" data-no="1" data-name="前言" data-roles="監管人員,主管">
+
+<article class="lesson" id="L1-1">
+  <header>
+    <p class="kicker"><span class="no">1-1</span><span>前言</span><span class="who">監管人員、主管</span></p>
+    <h2>這份手冊的用途</h2>
+  </header>
+  <div class="when"><p>這份手冊說明「航線監控」（航行安全監控與異常警示系統）的日常操作：怎麼找出有狀況的船、怎麼處理警報事件、怎麼調整警示門檻與電子圍籬。</p></div>
+  
+  <p>讀者是陽明海運使用這套系統的同仁，分成兩種身分：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>身分</th><th>主要工作</th><th>請看的章節</th></tr></thead><tbody><tr><td>監管人員</td><td>看自己負責的船、處理警報事件、調整自己船隊與單一船舶的門檻、管理電子圍籬、休假時授權代理人</td><td>第 2～9 章</td></tr><tr><td>主管</td><td>設定全船隊共用的門檻、查看各監管人員的設定</td><td>第 2、5、10 章</td></tr></tbody></table></div>
+<p>身分是系統依監管人員名單與使用者角色判斷的，見第 2 章「系統怎麼判斷您的身分」。</p>
+</article>
+
+<article class="lesson" id="L1-2">
+  <header>
+    <p class="kicker"><span class="no">1-2</span><span>前言</span><span class="who">監管人員、主管</span></p>
+    <h2>本版收錄的範圍</h2>
+  </header>
+  <div class="when"><p>本版是初版，只收錄已經在測試站實際操作確認過的功能。下列功能還在調整，等確認後會補進後續版本：</p></div>
+  
+  <ul><li>警示時間線</li><li>Mail 與 LINE 的警報通知</li><li>事件的指派、重新開啟</li><li>代理人處理警報事件</li><li>從「未設定」清單替錨泊或漂航中的船設定範圍</li><li>手機版畫面</li></ul>
+<div class="note"><b>注意</b>畫面截圖取自測試站，圍籬名稱與數值是測試資料，正式環境的內容會不同。</div>
+</article>
+
+<article class="lesson" id="L1-3">
+  <header>
+    <p class="kicker"><span class="no">1-3</span><span>前言</span><span class="who">監管人員、主管</span></p>
+    <h2>名詞說明</h2>
+  </header>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>名詞</th><th>意思</th></tr></thead><tbody><tr><td>門檻（閾值）</td><td>超過多少就要提醒的數值，例如偏離航線 1.5 海浬</td></tr><tr><td>Warning／Critical</td><td>警示的兩個等級。Critical 比 Warning 嚴重，清單上排在前面</td></tr><tr><td>持續時間</td><td>超過門檻要持續多久才算數，避免瞬間跳動就發警報</td></tr><tr><td>航段</td><td>系統把航程分成「海上航段」「錨泊&amp;漂航」「進/出港」三段，各有自己的監控項目</td></tr><tr><td>電子圍籬</td><td>在地圖上畫出的一塊區域（例如海盜區、軍演區、保育區），船接近、離開或在區域內超速時提醒</td></tr><tr><td>警報事件</td><td>系統判定超過門檻後開立的一筆紀錄，要有人處理並結案</td></tr><tr><td>限期設定</td><td>只在一段時間內生效的門檻，時間到了自動回到原本的門檻</td></tr><tr><td>事由</td><td>每次修改設定時填寫的原因，會留在變更紀錄裡</td></tr></tbody></table></div>
+</article>
+
+</section>
+
+<section class="station" id="st2" data-no="2" data-name="系統概觀" data-roles="監管人員,主管">
+
+<article class="lesson" id="L2-1">
+  <header>
+    <p class="kicker"><span class="no">2-1</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>進入系統</h2>
+  </header>
+  <div class="when"><p>登入陽明戰情室後會先到首頁。點上方選單的「系統工具集」，在展開的清單最下面點「航線監控」，就會進入航線監控。左側會出現四個功能：</p></div>
+  <p class="walk-cap">從首頁進入航線監控</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w2-g_01.jpg" data-hot="32.25 0.00 6.54 5.04">登入陽明戰情室後會先到首頁。點上方選單的 <b>系統工具集</b>。</li>
+      <li data-img="assets/img/w2-g_02.jpg" data-hot="32.29 53.42 6.58 4.39">清單展開了。點最下面的 <b>航線監控</b>。</li>
+      <li data-img="assets/img/w6-1_01_fleet.jpg" data-mark="0.00 4.80 10.46 23.40" data-fin>進入航線監控，先看到「船隊監控」。左側有四個功能：船隊監控、事件處理、警示時間線、閾值設定，點了就切換。<small>上方選單最左邊也多了一個「航線監控」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>功能</th><th>用途</th></tr></thead><tbody><tr><td>船隊監控</td><td>地圖與船舶列表，看哪艘船有警示</td></tr><tr><td>事件處理</td><td>所有警報事件的清單，在這裡處理與結案</td></tr><tr><td>警示時間線</td><td>依時間列出警示（本版未收錄）</td></tr><tr><td>閾值設定</td><td>調整警示門檻、電子圍籬、代理授權</td></tr></tbody></table></div>
+<p>進入之後，上方選單最左邊會多一個「航線監控」，左側的四個功能可以隨時切換。</p>
+</details>
+</article>
+
+<article class="lesson" id="L2-2">
+  <header>
+    <p class="kicker"><span class="no">2-2</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>系統怎麼判斷您的身分</h2>
+  </header>
+  <div class="when"><p>登入後看到的是監管人員的畫面還是主管的畫面，不是自己選的，是系統依下面的順序判斷：</p></div>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>順序</th><th>系統看什麼</th><th>結果</th></tr></thead><tbody><tr><td>1</td><td>登入帳號的信箱在不在「監管人員名單」裡</td><td>在名單裡，就是監管人員，不管使用者角色是什麼</td></tr><tr><td>2</td><td>不在名單裡，才看使用者角色</td><td>角色是「系統管理者」的是總管理者；其他角色（經理、一般使用者）是主管，可以看全船隊</td></tr></tbody></table></div>
+<p>請留意：</p>
+<ul><li>監管人員名單和使用者帳號是用信箱對起來的，兩邊的信箱要完全一致，系統才認得這個人是監管人員。</li><li>使用者帳號要是啟用中才登得進去。</li><li>登入後畫面和預期的身分不一樣（例如應該是監管人員，卻看到主管的畫面），多半是名單裡沒有這個人，或兩邊的信箱不一致，請找負責維護名單的同仁確認。</li></ul>
+</article>
+
+<article class="lesson" id="L2-3">
+  <header>
+    <p class="kicker"><span class="no">2-3</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>監管人員名單在哪裡維護</h2>
+  </header>
+  <div class="when"><p>監管人員一律在系統的「監管人員」功能設定。從首頁點上方選單的「船務部」，在展開的清單點「監管人員」就會進入。那裡的資料就是標準，航線監控直接讀它，不必另外在航線監控裡設定。</p></div>
+  <p class="walk-cap">「監管人員」功能導覽</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w2-g_01.jpg" data-hot="22.51 0.00 4.87 5.04">從首頁點上方選單的 <b>船務部</b>。</li>
+      <li data-img="assets/img/w2-s_02.jpg" data-hot="22.55 22.82 5.60 4.39">在展開的清單點 <b>監管人員</b>。</li>
+      <li data-img="assets/img/w2-d_02.png" data-hot="0.42 5.90 11.48 5.30">進入後會先看到總覽圖表。按左上角的箭頭打開左側選單，有三個頁面。人員清單在第一個 <b>監管人員</b>。</li>
+      <li data-img="assets/img/w2-d_01.png" data-hot="2.61 15.55 39.14 6.70"><b>篩選</b>：可以依部門篩選，或用關鍵字搜尋姓名、船名。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w2-d_01.png" data-hot="9.05 29.01 22.55 9.50"><b>監管船舶</b>：這位監管人員名下的船。名下還有船的人不能移除。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w2-d_01.png" data-hot="31.90 29.01 41.87 9.50"><b>部門、姓名、連絡方式</b>：連絡方式依序是信箱、連絡電話、手機。信箱要和這個人的使用者帳號信箱一致，系統才認得他是監管人員。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w2-m_01.png" data-hot="82.29 29.01 15.00 9.50">有維護權限的帳號，右上角多一顆 <b>Add</b>（新增人員），每一列最右邊的「操作」欄有 <b>Edit</b> 與 <b>Delete</b>。沒有權限的帳號只看得到 Export Data，可以查看與匯出。<small>點黃框繼續，看每艘船由誰監管。</small></li>
+      <li data-img="assets/img/w2-d_02.png" data-hot="0.42 11.23 11.48 5.26">打開左側選單，點第二個 <b>設定船舶監管人員</b>。</li>
+      <li data-img="assets/img/w2-v_01.png" data-hot="35.59 23.11 46.97 5.90">這一頁以船為單位，每艘船一列。中間五欄是 <b>各組的監管人員</b>：船務部 EMFA、EMFB、EMFC，工務部 EER，運務部 LOF。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w2-v_01.png" data-mark="2.82 29.01 94.47 7.20" data-fin>同一組可以有好幾位，用頓號隔開；「NIL」表示這一組沒有指派。怎麼新增、修改人員與設定船舶，見接下來三課。<small>儲存時是整艘船一起覆蓋：這次沒被選到的人會從這艘船移出，並留下起訖時間的紀錄。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>要維護的資料</th><th>在哪裡</th><th>怎麼維護</th></tr></thead><tbody><tr><td>人員</td><td>「監管人員」的人員清單</td><td>新增、修改、刪除。欄位是部門、姓名、信箱、連絡電話、手機</td></tr><tr><td>每艘船由誰監管</td><td>「設定船舶監管人員」</td><td>以船為單位：每艘船分別選各組（EMFA、EMFB、EMFC、EER、LOF）的監管人員，同一組可以選多位</td></tr></tbody></table></div>
+<p>進入「監管人員」後會先看到總覽圖表，按左上角的箭頭打開左側選單，可以切換到「監管人員」（人員清單）與「設定船舶監管人員」。</p>
+<p>接下來三課說明怎麼新增、修改、刪除人員，以及怎麼設定每艘船的監管人員。這些維護要用有維護權限的帳號才做得到。</p>
+<p>能不能維護，是看這個帳號的使用者角色有沒有開放「監管人員」功能的新增、修改、刪除權限，和這個人是不是監管人員無關。沒有開放的帳號進得來、也能查看與匯出，但看不到「Add」「Edit」「Delete」按鈕；需要維護時，請找系統管理者調整角色的權限。</p>
+</details>
+</article>
+
+<article class="lesson" id="L2-4">
+  <header>
+    <p class="kicker"><span class="no">2-4</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>新增一位監管人員</h2>
+  </header>
+  <p class="walk-cap">新增一位監管人員</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w2-m_01.png" data-hot="88.59 9.36 2.99 2.95">在「監管人員」的人員清單，按右上角的 <b>Add</b>。</li>
+      <li data-img="assets/img/w2-m_02.png" data-hot="40.36 34.34 12.07 3.74">跳出「監管人員資料」視窗。先選 <b>部門</b>。</li>
+      <li data-img="assets/img/w2-m_02.png" data-hot="40.36 41.18 18.75 24.04">再填 <b>姓名、信箱、連絡電話、手機</b>。信箱請填這個人使用者帳號的信箱，兩邊一致，系統才認得他是監管人員。</li>
+      <li data-img="assets/img/w2-m_03.png" data-hot="64.72 70.27 5.05 3.74">都填好了。按 <b>Confirm</b>。</li>
+      <li data-img="assets/img/w2-m_04.png" data-hot="47.63 60.33 4.73 4.68">出現「新增成功」。按 <b>Ok</b>。</li>
+      <li data-img="assets/img/w2-m_05.png" data-mark="2.82 29.01 93.95 9.58" data-fin>人員清單多了這一位（這裡用關鍵字搜尋把他找出來）。他名下還沒有船，「監管船舶」欄是空的。<small>接著要到「設定船舶監管人員」把船指派給他。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">進入「監管人員」的人員清單，按右上角的「Add」</div><div class="see">跳出「監管人員資料」視窗</div></li><li><div class="do">選部門，填姓名、信箱、連絡電話、手機。信箱請填這個人使用者帳號的信箱</div><div class="see">欄位顯示填好的內容</div></li><li><div class="do">按「Confirm」</div><div class="see">出現「新增成功」；人員清單多一列</div></li></ol>
+<p>新增之後這個人名下還沒有船，要再到「設定船舶監管人員」把船指派給他。</p>
+</details>
+</article>
+
+<article class="lesson" id="L2-5">
+  <header>
+    <p class="kicker"><span class="no">2-5</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>修改或刪除監管人員</h2>
+  </header>
+  <p class="walk-cap">修改資料，或刪除不再監管的人</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w2-m_05.png" data-hot="80.24 30.38 2.89 2.95">在人員清單找到那個人（可以用部門篩選或關鍵字搜尋），按那一列的 <b>Edit</b>。</li>
+      <li data-img="assets/img/w2-m_06.png" data-hot="40.36 61.48 18.75 3.74">視窗帶出目前的資料。點要改的欄位直接改，這裡改 <b>手機</b>。</li>
+      <li data-img="assets/img/w2-m_07.png" data-hot="64.72 70.27 5.05 3.74">改好了。按 <b>Confirm</b>。</li>
+      <li data-img="assets/img/w2-m_08.png" data-hot="47.63 60.33 4.73 4.68">出現「修改成功」。按 <b>Ok</b>。</li>
+      <li data-img="assets/img/w2-x_01.png" data-hot="83.96 30.38 3.58 2.95">要刪除時，按那一列的 <b>Delete</b>。<small>注意：按下去就直接刪除，不會再問一次是否確定，請先確認是對的那一列。名下還有船的人要先把船交給別人。</small></li>
+      <li data-img="assets/img/w2-x_02.png" data-mark="47.63 60.33 4.73 4.68" data-fin>出現「刪除成功」，按 Ok 後那一列就從清單消失。<small>刪除之後，這個人不會再出現在代理授權的代理人選單，也不能再被指派船舶。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在人員清單找到那個人（可以用部門篩選或關鍵字搜尋），按那一列的「Edit」</div><div class="see">跳出「監管人員資料」視窗，帶出目前的部門、姓名、信箱、連絡電話、手機</div></li><li><div class="do">改好後按「Confirm」</div><div class="see">出現「修改成功」；清單那一列顯示新的內容與異動日期</div></li><li><div class="do">要刪除時，按那一列的「Delete」</div><div class="see">出現「刪除成功」；那一列從清單消失</div></li></ol>
+<div class="note"><b>注意</b>按「Delete」之後不會再問一次是否確定，請先確認是對的那一列再按。名下還有船的人不能刪除，要先把他的船交給別人。</div>
+</details>
+</article>
+
+<article class="lesson" id="L2-6">
+  <header>
+    <p class="kicker"><span class="no">2-6</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>設定一艘船的監管人員</h2>
+  </header>
+  <p class="walk-cap">替一艘船選各組的監管人員</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w2-u_01.png" data-hot="92.73 30.38 2.85 2.95">打開左側選單點「設定船舶監管人員」，找到那艘船，按那一列的 <b>Edit</b>。</li>
+      <li data-img="assets/img/w2-u_02.png" data-hot="40.36 39.67 15.41 25.77">跳出「設定監管人員」視窗，帶出這艘船目前 <b>各組的監管人員</b>：EMFA、EMFB、EMFC、EER、LOF。每一組只能選那個部門的人。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w2-u_03.png" data-hot="40.36 38.01 15.41 7.13">點某一組的欄位，從清單選人，同一組可以選好幾位（這裡在 <b>EMFA</b> 多加了一位）。不需要的人按名字旁的 × 移掉。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w2-u_03.png" data-hot="64.72 71.63 5.05 3.67">都選好了。按 <b>Confirm</b>。</li>
+      <li data-img="assets/img/w2-u_04.png" data-hot="47.63 60.33 4.73 4.68">出現「修改成功」。按 <b>Ok</b>。</li>
+      <li data-img="assets/img/w2-u_05.png" data-mark="33.92 29.01 14.79 7.20" data-fin>清單那一列的 EMFA 多了剛才加的人，異動日期也更新了。<small>儲存時是整艘船一起覆蓋：這次沒被選到的人會從這艘船移出，並留下起訖時間的紀錄。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">打開左側選單，點「設定船舶監管人員」，找到那艘船，按那一列的「Edit」</div><div class="see">跳出「設定監管人員」視窗，帶出這艘船目前各組的監管人員</div></li><li><div class="do">在 EMFA、EMFB、EMFC、EER、LOF 各組選監管人員，同一組可以選多位；不需要的人從那一組移掉</div><div class="see">各組顯示選好的人</div></li><li><div class="do">按「Confirm」</div><div class="see">出現「修改成功」；清單那一列顯示新的各組人員與異動日期</div></li></ol>
+<p>維護時請留意：</p>
+<ul><li>儲存一艘船時，是整艘船的監管人員一起覆蓋。原本在這艘船、這次沒有被選到的人，會從這艘船移出，並留下起訖時間的歷史紀錄。</li><li>人員的信箱要和使用者帳號的信箱一致。</li></ul>
+</details>
+</article>
+
+<article class="lesson" id="L2-7">
+  <header>
+    <p class="kicker"><span class="no">2-7</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>移除監管人員的原則</h2>
+  </header>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>情況</th><th>能不能移除</th></tr></thead><tbody><tr><td>名下還有船</td><td>不能移除。要先到「設定船舶監管人員」把他的船交給別人</td></tr><tr><td>名下沒有船</td><td>可以移除</td></tr></tbody></table></div>
+<p>移除之後：</p>
+<ul><li>系統會改依使用者角色判斷他的身分。應該當主管的人，從監管人員名單移除後，系統就會把他當主管。</li><li>他不會再出現在代理授權的代理人下拉選單，也不能再被指派船舶。</li></ul>
+</article>
+
+<article class="lesson" id="L2-8">
+  <header>
+    <p class="kicker"><span class="no">2-8</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>門檻的五個層級</h2>
+  </header>
+  <div class="when"><p>同一艘船的同一個監控項目，可能在好幾個地方都有設定。系統由上往下找，用最先找到的那一層：</p></div>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>順序</th><th>層級</th><th>誰可以設</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>限期</td><td>監管人員</td><td>單一船舶、只在指定期間內生效</td></tr><tr><td>2</td><td>單船設定</td><td>監管人員</td><td>只對那一艘船生效</td></tr><tr><td>3</td><td>監管船集體預設</td><td>監管人員</td><td>對這位監管人員負責的所有船生效</td></tr><tr><td>4</td><td>全船隊預設</td><td>主管</td><td>對全公司所有船生效</td></tr><tr><td>5</td><td>全船隊初始預設</td><td>系統</td><td>系統一開始內建的數值</td></tr></tbody></table></div>
+<p>每個監控項目的標題旁邊都有一個標籤，寫著目前用的是哪一層，例如「監管船集體預設」「全船隊初始預設」「限期」。看標籤就知道這個數值是從哪裡來的。</p>
+</article>
+
+<article class="lesson" id="L2-9">
+  <header>
+    <p class="kicker"><span class="no">2-9</span><span>系統概觀</span><span class="who">監管人員、主管</span></p>
+    <h2>監控項目</h2>
+  </header>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>航段</th><th>監控項目</th><th>提醒的時機</th></tr></thead><tbody><tr><td>海上航段</td><td>航線偏移</td><td>船偏離計畫航線超過設定的海浬數</td></tr><tr><td>海上航段</td><td>速度異常</td><td>實際船速與計畫船速的差距超過設定的節數</td></tr><tr><td>海上航段</td><td>到離區域監控</td><td>船接近、離開電子圍籬，或在圍籬內超過限速</td></tr><tr><td>錨泊&amp;漂航</td><td>錨泊圈</td><td>錨泊中的船離開錨位超過設定的半徑</td></tr><tr><td>錨泊&amp;漂航</td><td>漂航圈</td><td>漂航中的船離開圈心超過設定的半徑</td></tr><tr><td>進/出港</td><td>到離港監控</td><td>船距離港口到達設定的海浬數</td></tr></tbody></table></div>
+</article>
+
+</section>
+
+<section class="station" id="st3" data-no="3" data-name="船隊監控" data-roles="監管人員">
+
+<article class="lesson" id="L3-1">
+  <header>
+    <p class="kicker"><span class="no">3-1</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>「船隊監控」是每天上班第一個看的畫面。打開就知道自己負責的船現在在哪裡、哪一艘有狀況、狀況有多嚴重，點下去就有足夠的資訊判斷要不要處理。</p></div>
+  
+  <p>監管人員登入後只會看到自己負責的船，包含同事授權給您代理的船。畫面每 10 分鐘自動更新一次，右上角會寫最後更新的時間。</p>
+</article>
+
+<article class="lesson" id="L3-2">
+  <header>
+    <p class="kicker"><span class="no">3-2</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>認識船隊監控的畫面</h2>
+  </header>
+  <div class="when"><p>畫面分成上下兩半：上面是地圖，下面是船舶列表。兩邊顯示的是同一批船，地圖看位置，列表看數字。</p></div>
+  <p class="walk-cap">畫面導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t3-1.jpg" data-hot="12.40 7.01 87.10 3.46"><b>標題列</b>：寫您負責幾艘船、有多少需要關注；最右邊是最後更新時間，畫面每 10 分鐘自動更新一次。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-1.jpg" data-hot="11.05 12.32 88.95 60.89"><b>地圖</b>：每艘船的位置與船名，色塊是電子圍籬。可以拖動，用滾輪縮放。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-1.jpg" data-hot="11.05 13.47 3.59 6.16"><b>篩選</b>：地圖左上角的漏斗。按下去可以只留下想看的船。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-1.jpg" data-hot="84.90 13.47 14.57 32.18"><b>警示清單</b>：目前有警示的船，紅點（Critical）排在黃點（Warning）前面。點一艘船會打開它的面板。旁邊的「未設定」列出還需要設定錨泊圈或漂航圈的船。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-1.jpg" data-hot="97.70 55.12 2.30 18.09"><b>地圖工具</b>：眼睛圖示開關圖層（航跡、計畫航線、圍籬等），加減號縮放，最下面的圖示切換底圖。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-1.jpg" data-mark="10.91 76.60 89.09 23.40" data-fin><b>船舶列表</b>：每艘船一列，列出航行狀態、各種警示的燈號與偏移量。點列表上方的橫條可以展開或收合。<small>列表每一欄的意思，見下一課。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>區塊</th><th>在哪裡</th><th>用來做什麼</th></tr></thead><tbody><tr><td>標題列</td><td>最上面</td><td>寫您負責幾艘船、有多少需要關注，右邊是最後更新時間。時間都是台灣時間</td></tr><tr><td>地圖</td><td>上半部</td><td>每艘船的位置與船名；色塊是電子圍籬。可以拖動、用滾輪縮放</td></tr><tr><td>篩選按鈕</td><td>地圖左上角的漏斗</td><td>只留下想看的船（依風險等級、航行狀態、船名或 IMO）</td></tr><tr><td>警示清單</td><td>地圖右上角</td><td>列出目前有警示的船，最嚴重的排最上面。旁邊的「未設定」頁籤列出還需要設定錨泊圈或漂航圈的船</td></tr><tr><td>地圖工具</td><td>地圖右下角</td><td>眼睛圖示開關圖層（航跡、計畫航線、圍籬等），加減號縮放，地圖圖示切換底圖</td></tr><tr><td>船舶列表</td><td>下半部</td><td>每艘船一列，列出航行狀態、各種警示的燈號與偏移量。點中間的橫條可以把列表展開或收合</td></tr></tbody></table></div>
+</details>
+</article>
+
+<article class="lesson" id="L3-3">
+  <header>
+    <p class="kicker"><span class="no">3-3</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>看懂船舶列表</h2>
+  </header>
+  <div class="when"><p>列表每一列是一艘船。點中間寫著「點擊展開列表」的橫條，列表會變高，一次看到更多船；再點一次收合。點欄位標題可以排序。</p></div>
+  <p class="walk-cap">列表導覽：點黃框，一欄一欄看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t3-2.jpg" data-hot="11.05 58.97 9.69 6.08"><b>船舶</b>：船名與 IMO 編號。點船名會打開這艘船的面板。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="20.75 58.97 5.02 6.08"><b>航行狀態</b>：船上 AIS 回報的狀態，例如動力航行、錨泊、靠泊。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="25.77 58.97 5.02 6.08"><b>整體風險</b>：這艘船目前最嚴重的警示等級。紅色是 Critical，黃色是 Warning，灰色是沒有警示。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="30.79 58.97 30.13 6.08"><b>八個燈號</b>：航偏、速度、漂航、錨泊、信件、到港、到區、目的，分別對應航線偏移、速度異常、漂航圈、錨泊圈、警示信件、到離港監控、到離區域監控、目的地一致性。哪一個亮，就是哪一種警示。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="60.91 58.97 8.16 6.08"><b>計畫來源</b>：這艘船的計畫航線是哪一家提供的。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="69.07 58.97 5.30 6.08"><b>航行進度</b>：這個航次走了百分之幾。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="74.37 58.97 11.30 6.08"><b>偏移量</b>：目前偏離計畫航線幾海浬／這個航次的最大偏移，括號裡是 Warning 門檻。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-hot="85.67 58.97 14.33 6.08"><b>最近位置回報時間</b>：最後一次收到船位的時間。時間太舊，表示船位可能沒有更新。右邊還有欄位被擋住，把列表往右捲就看得到。<small>點黃框往右捲。</small></li>
+      <li data-img="assets/img/t3-2r.jpg" data-hot="80.72 58.50 7.11 5.76">列表往右捲到底了。<b>對地航速</b>：最後一次回報船位時的船速，單位是節。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2r.jpg" data-hot="87.83 58.50 3.97 5.76"><b>艏向</b>：船頭朝的方向，0° 是正北、90° 是正東、180° 是正南、270° 是正西。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2r.jpg" data-hot="91.81 58.50 8.19 5.76"><b>位置</b>：最後一次回報的緯度與經度。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-2.jpg" data-mark="11.05 65.05 88.95 8.39" data-fin>每一列是一艘船。這一列的「整體風險」是黃色，「航偏」與「速度」兩個燈亮著，表示這艘船有航線偏移與速度異常兩種 Warning。<small>點欄位標題可以排序。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>欄位</th><th>意思</th></tr></thead><tbody><tr><td>船舶</td><td>船名與 IMO 編號。點船名會打開這艘船的面板</td></tr><tr><td>航行狀態</td><td>船上 AIS 回報的狀態，例如動力航行、錨泊、靠泊</td></tr><tr><td>整體風險</td><td>這艘船目前最嚴重的警示等級：紅色是 Critical，黃色是 Warning，灰色是沒有警示</td></tr><tr><td>航偏、速度、漂航、錨泊、信件、到港、到區、目的</td><td>八個燈號，分別對應航線偏移、速度異常、漂航圈、錨泊圈、警示信件、到離港監控、到離區域監控、目的地一致性。哪一個亮，就是哪一種警示</td></tr><tr><td>計畫來源</td><td>這艘船的計畫航線是哪一家提供的</td></tr><tr><td>航行進度</td><td>這個航次走了百分之幾</td></tr><tr><td>偏移量（海浬）</td><td>目前偏離計畫航線多遠／這個航次的最大偏移，括號裡是 Warning 門檻</td></tr><tr><td>最近位置回報時間、對地航速</td><td>最後一次收到船位的時間，以及當時的船速</td></tr><tr><td>艏向</td><td>船頭朝的方向，0° 是正北、90° 是正東（列表要往右捲才看得到）</td></tr><tr><td>位置</td><td>最後一次回報的緯度與經度（列表要往右捲才看得到）</td></tr></tbody></table></div>
+<p>「整體風險」是紅色或黃色的船，一定也會出現在右上角的警示清單裡。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-4">
+  <header>
+    <p class="kicker"><span class="no">3-4</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>找出哪艘船有狀況</h2>
+  </header>
+  <div class="when"><p>每天上班先做這件事：不用一艘一艘看，直接從警示清單找出有狀況的船。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-2_01.jpg" data-hot="0.00 5.11 10.46 5.91">點左側選單的 <b>船隊監控</b>。<small>地圖和下方的船舶列表只會出現您負責的船。</small></li>
+      <li data-img="assets/img/w3-2_02.jpg" data-hot="84.94 16.99 14.50 3.79">右上角的「警示」清單列出有狀況的船，Critical（紅點）排在 Warning（黃點）前面。點其中 <b>一艘船</b>。</li>
+      <li data-img="assets/img/w3-2_03.jpg" data-mark="81.17 11.52 18.83 62.14" data-fin>地圖移到那艘船並畫出航跡。右側面板顯示船名、目前偏移多少海浬、門檻是多少，以及這艘船還沒結案的事件。<small>下方船舶列表「整體風險」是紅色或黃色的船，一定也在「警示」清單裡。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點左側選單「船隊監控」</div><div class="see">地圖和下方的船舶列表只有自己負責的船</div></li><li><div class="do">看右上角的「警示」清單</div><div class="see">有警示的船都列在這裡，寫著船名和是哪一種警示。Critical（紅點）排在 Warning（黃點）前面</div></li><li><div class="do">點清單裡的其中一艘船</div><div class="see">地圖移到那艘船並畫出航跡；右側面板顯示船名、目前偏移多少海浬、門檻是多少，以及這艘船還沒結案的事件</div></li></ol>
+<p>同一艘船可能同時有好幾種警示，會在清單裡各占一列。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-5">
+  <header>
+    <p class="kicker"><span class="no">3-5</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>篩選與搜尋</h2>
+  </header>
+  <div class="when"><p>負責的船一多，可以先只看最嚴重的，或直接找某一艘。篩選條件選好之後要按「套用」才會生效。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-f_01.jpg" data-hot="11.54 14.47 2.55 4.16">按地圖左上角的 <b>漏斗圖示</b>。</li>
+      <li data-img="assets/img/w3-f_02.jpg" data-hot="19.56 14.47 5.72 4.16">展開篩選列。點 <b>風險等級</b> 下拉，選「僅 Critical」。<small>旁邊還有航行狀態下拉，以及搜尋船名或 IMO 的輸入框。</small></li>
+      <li data-img="assets/img/w3-f_03.jpg" data-hot="49.13 14.55 2.79 3.93">條件選好了，這時清單和地圖還沒有變。按 <b>套用</b>。</li>
+      <li data-img="assets/img/w3-f_04.jpg" data-hot="49.13 14.55 2.79 3.93">清單和地圖只剩 Critical 的船；漏斗圖示上多一個小圓點。看完按 <b>重置</b>。</li>
+      <li data-img="assets/img/w3-f_05.jpg" data-mark="10.91 76.60 89.09 23.40" data-fin>條件清空，回到全部的船。<small>篩選狀態下畫面自動更新時，篩選條件會保留。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">按地圖左上角的漏斗圖示</div><div class="see">展開篩選列：風險等級、航行狀態兩個下拉，以及搜尋船名或 IMO 的輸入框</div></li><li><div class="do">選條件（例如風險等級選「僅 Critical」），或輸入船名</div><div class="see">右邊出現「套用」按鈕；這時清單和地圖還沒有變</div></li><li><div class="do">按「套用」</div><div class="see">清單和地圖只剩符合條件的船；按鈕變成「重置」，漏斗圖示上多一個小圓點，提醒您現在是篩選過的結果</div></li><li><div class="do">按「重置」</div><div class="see">條件清空，回到全部的船</div></li></ol>
+<p>篩選狀態下畫面自動更新時，篩選條件會保留。在搜尋框按 Enter 沒有作用，要按「套用」。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-6">
+  <header>
+    <p class="kicker"><span class="no">3-6</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>看懂船舶面板</h2>
+  </header>
+  <div class="when"><p>在警示清單點一艘船，或在下方列表點船名，右邊會打開這艘船的面板，地圖同時移到這艘船並畫出航跡與計畫航線。按面板左上角的「返回」關閉面板。</p></div>
+  <p class="walk-cap">面板導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-p_00.jpg" data-hot="11.05 91.30 9.69 3.50">先打開面板：在下方列表點 <b>船名</b>。<small>也可以在右上角的警示清單點那艘船。</small></li>
+      <li data-img="assets/img/t3-3a.jpg" data-hot="82.04 12.90 17.09 9.40">右邊打開這艘船的面板，地圖移到這艘船並畫出航跡。最上面是 <b>船名、IMO 與航行狀態</b>；左上角的「返回」關閉面板。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3a.jpg" data-hot="82.04 23.86 17.09 14.09"><b>XTD 即時讀值</b>：目前偏離計畫航線幾海浬／門檻幾海浬。左邊的數字比右邊大，就是已經超過門檻。下面是這個航次的最大偏移。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3a.jpg" data-hot="82.04 40.72 17.09 33.03"><b>警示與事件</b>：這艘船目前的警示，以及還沒結案的事件。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3a.jpg" data-hot="82.04 44.57 17.09 9.55">每一筆寫著 <b>等級、狀態與種類</b>。右邊兩個圖示：左邊是定位（地圖移到事件發生的位置），右邊是開啟事件詳情。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3b.jpg" data-hot="82.04 17.78 17.09 17.01">往下捲：<b>當前 AIS 位置</b>，有經緯度、航速、艏向與回報時間。時間太舊，表示船位可能沒有更新。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3b.jpg" data-hot="82.04 37.57 17.09 15.86"><b>計畫航線</b>：計畫編號、來源、航行進度與匯入時間，確認系統用來比對的是哪一份計畫。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t3-3b.jpg" data-mark="82.04 56.20 17.09 15.32" data-fin><b>目的地一致性</b>：船上 AIS 填的目的地、計畫的目的港，以及兩者是否一致。不一致時要確認是船改了目的地，還是 AIS 填錯。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>區塊</th><th>內容</th><th>怎麼看</th></tr></thead><tbody><tr><td>船名與狀態</td><td>船名、IMO、目前的航行狀態</td><td>確認看的是哪一艘船</td></tr><tr><td>XTD 即時讀值</td><td>目前偏離計畫航線幾海浬／門檻幾海浬，下面是這個航次的最大偏移</td><td>左邊的數字比右邊大，就是已經超過門檻</td></tr><tr><td>警示與事件</td><td>這艘船目前的警示，以及還沒結案的事件</td><td>每一筆寫著等級、狀態與種類。右邊兩個圖示：定位、開啟事件詳情</td></tr><tr><td>當前 AIS 位置</td><td>經緯度、航速、艏向與回報時間</td><td>時間太舊，表示船位可能沒有更新</td></tr><tr><td>計畫航線</td><td>計畫編號、來源、航行進度、匯入時間</td><td>確認系統用來比對的是哪一份計畫</td></tr><tr><td>目的地一致性</td><td>船上 AIS 填的目的地、計畫的目的港，以及兩者是否一致</td><td>不一致時要確認是船改了目的地，還是 AIS 填錯</td></tr></tbody></table></div>
+<p>面板內容比較長，「當前 AIS 位置」以下要往下捲才看得到。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-7">
+  <header>
+    <p class="kicker"><span class="no">3-7</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>看事件發生在哪裡</h2>
+  </header>
+  <div class="when"><p>收到警報後，要判斷這筆事件要不要處理，先看它是在哪裡發生的、船當時的狀況。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-l_01.jpg" data-hot="94.42 58.12 1.36 3.00">在船舶面板的「警示與事件」，按事件右邊的 <b>定位圖示</b>。</li>
+      <li data-img="assets/img/w3-l_02.jpg" data-mark="11.05 12.32 70.12 60.82" data-fin>地圖放大並移到事件發生的位置。<small>把滑鼠移到航跡上那個位置的點，會出現小卡，寫事件發生時間、當時的航速、艏向與偏移量。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在船舶面板的「警示與事件」，按事件右邊的定位圖示</div><div class="see">地圖放大並移到事件發生的位置</div></li><li><div class="do">把滑鼠移到航跡上那個位置的點</div><div class="see">出現小卡，寫事件發生時間、當時的航速、艏向與偏移量</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L3-8">
+  <header>
+    <p class="kicker"><span class="no">3-8</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>從船舶面板處理事件</h2>
+  </header>
+  <div class="when"><p>看完船的狀況，可以直接在這裡把事件處理掉，不用切到「事件處理」頁。開出來的是同一個事件視窗，在哪一邊處理結果都一樣。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-e_01.jpg" data-hot="96.09 58.12 1.36 3.00">在船舶面板的「警示與事件」，按事件右邊的 <b>文件圖示</b>（開啟事件詳情）。</li>
+      <li data-img="assets/img/w3-e_02.jpg" data-hot="29.95 60.59 6.45 3.93">跳出事件視窗，和在「事件處理」頁打開的是同一個。這筆是新立案，按 <b>開始處理</b>。</li>
+      <li data-img="assets/img/w3-e_03.jpg" data-hot="62.17 76.98 7.88 3.93">下方寫「將狀態由新立案改為處理中」。按 <b>儲存並開始處理</b>。</li>
+      <li data-img="assets/img/w3-e_04.jpg" data-hot="36.85 60.59 7.25 3.93">目前狀態變成「處理中」，表示已經有人接手。處理完成後，按 <b>標記解決</b>。</li>
+      <li data-img="assets/img/w3-e_05.jpg" data-hot="50.63 60.59 19.42 8.85">點 <b>新增備註</b> 的輸入框，寫下處理原因。<small>備註可以不填，但建議寫，之後交接或回頭查都看得到。</small></li>
+      <li data-img="assets/img/w3-e_06.jpg" data-hot="62.17 76.98 7.88 3.93">備註寫好了。按 <b>儲存並標記解決</b>。</li>
+      <li data-img="assets/img/w3-e_07.jpg" data-mark="29.95 18.17 40.10 5.77" data-fin>目前狀態變成「已解決」。在「事件處理」清單，這筆事件也同步變成已解決。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在船舶面板的「警示與事件」，按事件右邊的文件圖示</div><div class="see">跳出事件視窗，寫著目前狀態、警示內容、狀態轉換的按鈕與備註欄</div></li><li><div class="do">新立案的事件：按「開始處理」，再按視窗下方的「儲存並開始處理」</div><div class="see">目前狀態變成「處理中」，表示已經有人接手</div></li><li><div class="do">處理完成：按「標記解決」，在「新增備註」寫下處理原因，按「儲存並標記解決」</div><div class="see">目前狀態變成「已解決」；「備註紀錄」多一則剛才寫的內容</div></li></ol>
+<p>備註可以填也可以不填，但建議寫下原因，之後交接或回頭查都看得到。各個按鈕的說明見第 4 章。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-9">
+  <header>
+    <p class="kicker"><span class="no">3-9</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>在地圖上看電子圍籬的設定</h2>
+  </header>
+  <div class="when"><p>不必切到「閾值設定」，在地圖上就能看圍籬對自己的船設了什麼。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w3-4_01.jpg" data-hot="64.68 45.44 3.21 5.62">在地圖上點 <b>圍籬的色塊</b>。</li>
+      <li data-img="assets/img/w3-4_02.jpg" data-mark="55.79 20.42 20.92 35.52" data-fin>跳出「電子圍籬」資訊卡，寫圍籬名稱、分組與範圍各頂點的經緯度。<small>您替自己的船設了到達提醒或限速時，資訊卡也會列出來，內容和「閾值設定」裡的是同一份。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在地圖上點圍籬的色塊</div><div class="see">跳出「電子圍籬」資訊卡，寫圍籬名稱、分組與範圍各頂點的經緯度</div></li><li><div class="do">看資訊卡內容</div><div class="see">您替自己的船設了到達提醒或限速時，資訊卡會多出「範圍提醒」與「船速限制」，並標示設定來源</div></li></ol>
+<p>資訊卡上的數字，和「閾值設定」裡那個圍籬的設定是同一份。</p>
+</details>
+</article>
+
+<article class="lesson" id="L3-10">
+  <header>
+    <p class="kicker"><span class="no">3-10</span><span>船隊監控</span><span class="who">監管人員</span></p>
+    <h2>用圖層開關暫時隱藏圍籬與航線</h2>
+  </header>
+  <div class="when"><p>地圖上的圍籬、航線、航跡太多、互相蓋住時，可以先關掉一些，看完再打開。</p></div>
+  <p class="walk-cap">用圖層開關隱藏圍籬、航線與航跡</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t3-1.jpg" data-hot="97.70 54.50 2.25 5.60">在「船隊監控」按地圖右側的 <b>眼睛圖示</b>。</li>
+      <li data-img="assets/img/w3-y_02.jpg" data-hot="85.14 32.17 9.26 5.04">右側展開「圖層」面板：「風險區與錨地」底下是電子圍籬，「航行符號」底下是 Safety Frame 走廊、計畫航線、AIS 航跡。先關掉 <b>電子圍籬</b>。</li>
+      <li data-img="assets/img/w3-y_03.jpg" data-hot="83.51 24.71 9.26 5.43">地圖上的圍籬消失了，「風險區與錨地」的總開關也跟著變成關。要全部打開時，點 <b>總開關</b>。</li>
+      <li data-img="assets/img/w3-y_04.jpg" data-hot="14.32 85.85 12.56 8.04">圍籬回到地圖上。接著看航線：在下方的船舶列表點一艘航行中的 <b>船名</b>。</li>
+      <li data-img="assets/img/w3-y_05.jpg" data-hot="60.75 66.86 6.10 5.04">地圖移到那艘船，看得到計畫航線（藍色虛線）與 AIS 航跡（一串點）。關掉 <b>AIS 航跡</b>。</li>
+      <li data-img="assets/img/w3-y_06.jpg" data-hot="60.75 60.08 7.99 5.04">航跡的點消失，計畫航線的虛線還在。再關掉 <b>計畫航線</b>。</li>
+      <li data-img="assets/img/w3-y_07.jpg" data-hot="60.75 53.29 10.52 5.04">再關掉 <b>Safety Frame 走廊</b>。</li>
+      <li data-img="assets/img/w3-y_08.jpg" data-hot="59.12 45.83 6.78 5.43">航線的線都消失，只剩船的圖示與船名；「航行符號」的總開關也變成關。看完後點 <b>總開關</b> 全部打開。</li>
+      <li data-img="assets/img/w3-y_09.jpg" data-mark="57.99 15.50 17.62 58.43" data-fin>底下三個開關都變成開，計畫航線與 AIS 航跡回來了。<small>圖層開關只影響自己眼前的地圖，不會改到任何設定。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「船隊監控」按地圖右側的眼睛圖示</div><div class="see">展開「圖層」面板，有「風險區與錨地」（底下是電子圍籬）與「航行符號」（底下是 Safety Frame 走廊、計畫航線、AIS 航跡）</div></li><li><div class="do">關掉「電子圍籬」</div><div class="see">地圖上的圍籬消失；「風險區與錨地」的總開關也跟著變成關</div></li><li><div class="do">打開「風險區與錨地」的總開關</div><div class="see">底下的開關都變成開，圍籬回到地圖上</div></li><li><div class="do">在船舶列表點一艘航行中的船，再關掉「AIS 航跡」或「計畫航線」</div><div class="see">地圖移到那艘船；關掉的那一種線消失，其他的還在</div></li><li><div class="do">打開「航行符號」的總開關</div><div class="see">底下三個開關都變成開，航線與航跡回來</div></li></ol>
+<p>圖層開關只影響自己眼前的地圖，不會改到任何設定；船的圖示、船名與下方的船舶列表不受影響。</p>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st4" data-no="4" data-name="事件處理" data-roles="監管人員">
+
+<article class="lesson" id="L4-1">
+  <header>
+    <p class="kicker"><span class="no">4-1</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>船的狀況超過門檻、而且持續了設定的時間，系統就會開立一筆警報事件。事件的用途是確保每一次警報都有人看過、有人處理，並留下處理的紀錄。</p></div>
+  
+  
+</article>
+
+<article class="lesson" id="L4-2">
+  <header>
+    <p class="kicker"><span class="no">4-2</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>事件是什麼、三種狀態</h2>
+  </header>
+  <div class="when"><p>每筆事件對應一艘船的一種警示，例如「YM UBIQUITY 的航線偏移」。事件預設由這艘船的監管人員負責。</p></div>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>狀態</th><th>意思</th><th>接下來該做什麼</th></tr></thead><tbody><tr><td>新立案</td><td>系統剛開立，還沒有人處理</td><td>確認船的狀況後，按「開始處理」</td></tr><tr><td>處理中</td><td>已經有人接手</td><td>聯絡船上、確認原因；處理完按「標記解決」</td></tr><tr><td>已解決</td><td>處理完成，結案</td><td>不用再處理。發現結案有問題時，可以重新開啟</td></tr></tbody></table></div>
+<p>事件視窗的「狀態轉換」區，會依目前的狀態出現不同的按鈕：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>目前狀態</th><th>按鈕</th><th>按了之後</th></tr></thead><tbody><tr><td>新立案</td><td>開始處理</td><td>變成「處理中」</td></tr><tr><td>處理中</td><td>退回</td><td>變回「新立案」（按錯開始處理時用）</td></tr><tr><td>處理中</td><td>標記解決</td><td>變成「已解決」</td></tr><tr><td>已解決</td><td>重新開啟</td><td>重新回到未結案，要填重新開啟的事由</td></tr></tbody></table></div>
+<p>按了狀態按鈕之後，還要按視窗下方的「儲存」，狀態才會真的改變。儲存按鈕上的字會跟著變，例如「儲存並開始處理」，按之前可以再確認一次。</p>
+</article>
+
+<article class="lesson" id="L4-3">
+  <header>
+    <p class="kicker"><span class="no">4-3</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>兩個入口：事件處理清單與船舶面板</h2>
+  </header>
+  <div class="when"><p>同一筆事件有兩個地方可以打開，開出來的是同一個視窗：</p></div>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>入口</th><th>怎麼開</th><th>適合什麼時候用</th></tr></thead><tbody><tr><td>事件處理清單</td><td>左側選單「事件處理」，點清單上的事件</td><td>要看全部的事件、依狀態或船舶篩選、一次處理很多筆</td></tr><tr><td>船舶面板</td><td>「船隊監控」點一艘船，在右邊面板的「警示與事件」按事件右邊的文件圖示</td><td>正在看某艘船的航跡與位置，想順手把它的事件處理掉</td></tr></tbody></table></div>
+<p>不管從哪一邊處理，另一邊都會同步：在船舶面板標記解決的事件，在事件處理清單也是已解決。</p>
+</article>
+
+<article class="lesson" id="L4-4">
+  <header>
+    <p class="kicker"><span class="no">4-4</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>認識事件處理清單</h2>
+  </header>
+  <p class="walk-cap">清單導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t4-1.png" data-hot="12.66 12.78 85.15 11.16"><b>四個狀態</b>：新立案、處理中、已解決、全部，各寫著筆數。按哪一個，清單就只列那種狀態的事件。剛進來時停在「新立案」。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="12.76 23.94 37.62 7.24"><b>篩選列</b>：等級、維度（哪一種警示）、船舶三個下拉，加上搜尋 IMO、船名或事件編號的輸入框。選好之後要按「套用」才會生效。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="12.76 32.10 84.94 6.85"><b>清單</b>：每一列是一筆事件，有事件編號、船舶、維度、等級、開立時間、狀態、指派與備註數。點欄位標題可以排序。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="13.63 46.42 2.16 7.54"><b>勾選框</b>：勾選多筆事件，可以一次改狀態。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="56.28 46.42 6.24 7.54"><b>等級</b>：Critical 或 Warning。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="75.42 46.42 8.68 7.54"><b>狀態</b>：這筆事件目前是新立案、處理中還是已解決。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-hot="84.10 46.42 8.47 7.54"><b>指派</b>：目前負責這筆事件的人，預設是這艘船的監管人員。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-1.png" data-mark="92.57 46.42 5.13 7.54" data-fin><b>備註</b>：這筆事件有幾則備註。<small>點清單上任何一筆事件，就會打開事件視窗。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>區塊</th><th>用來做什麼</th></tr></thead><tbody><tr><td>上方四個狀態</td><td>新立案、處理中、已解決、全部，各寫著筆數。按哪一個，清單就只列那種狀態的事件。剛進來時停在「新立案」</td></tr><tr><td>篩選列</td><td>等級、維度（哪一種警示）、船舶三個下拉，以及搜尋 IMO、船名或事件編號的輸入框。選好之後要按「套用」</td></tr><tr><td>清單</td><td>每一列是一筆事件。點欄位標題可以排序</td></tr><tr><td>勾選框</td><td>勾選多筆事件，可以一次改狀態</td></tr><tr><td>等級</td><td>Critical 或 Warning</td></tr><tr><td>狀態</td><td>這筆事件目前的狀態</td></tr><tr><td>指派</td><td>目前負責這筆事件的人</td></tr><tr><td>備註</td><td>這筆事件有幾則備註</td></tr></tbody></table></div>
+<p>點清單上任何一筆事件，就會打開事件視窗。</p>
+</details>
+</article>
+
+<article class="lesson" id="L4-5">
+  <header>
+    <p class="kicker"><span class="no">4-5</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>認識事件視窗</h2>
+  </header>
+  <div class="when"><p>這一課先看事件視窗裡有哪些區塊、各自寫什麼，還不用動手改任何東西。實際怎麼按，從下一課「開始處理事件」開始。</p></div>
+  <p class="walk-cap">視窗導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t4-2.png" data-hot="29.11 3.31 41.77 9.24"><b>標題</b>：哪一種警示、等級，下面是事件編號、船名與 IMO。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-hot="29.95 14.40 40.10 9.55"><b>當前狀態</b>：目前是新立案、處理中還是已解決，右邊是事件開立的時間。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-hot="29.95 26.71 40.10 12.70"><b>警示內容</b>：系統為什麼開這筆事件。寫著量到的數值、門檻與持續時間，例如「偏移量 ≥ 門檻，持續 30 分」。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-hot="29.95 42.19 40.10 10.93"><b>指派</b>：目前負責的人，右邊寫這艘船的監管人員是誰。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-hot="29.32 55.89 20.68 30.10"><b>狀態轉換</b>：依目前狀態出現的按鈕。新立案是「開始處理」；處理中是「退回」與「標記解決」；已解決是「重新開啟」。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-hot="50.00 55.89 20.68 30.10"><b>新增備註</b>：寫處理的經過或原因。可以和狀態一起儲存，也可以只存備註。按了狀態按鈕之後，要按這裡的儲存鈕才會真的改變。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t4-2.png" data-mark="29.95 85.99 40.10 10.85" data-fin><b>事件紀錄</b>：「備註紀錄」列出所有備註；「事件歷程」列出這筆事件每一次的狀態變更與備註異動。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>區塊</th><th>內容</th></tr></thead><tbody><tr><td>標題</td><td>哪一種警示、等級，以及事件編號、船名與 IMO</td></tr><tr><td>當前狀態</td><td>目前是新立案、處理中還是已解決，右邊是事件開立的時間</td></tr><tr><td>警示內容</td><td>系統為什麼開這筆事件。例如「偏移量 2.82 NM ≥ 1.5 NM，持續 30 分」，意思是偏離航線 2.82 海浬，超過 1.5 海浬的門檻，而且持續了 30 分鐘</td></tr><tr><td>指派</td><td>目前負責的人，右邊寫這艘船的監管人員是誰</td></tr><tr><td>狀態轉換</td><td>依目前狀態出現的按鈕（開始處理、退回、標記解決、重新開啟）</td></tr><tr><td>新增備註</td><td>寫處理的經過或原因。可以和狀態一起儲存，也可以只存備註</td></tr><tr><td>事件紀錄</td><td>「備註紀錄」列出所有備註；「事件歷程」列出這筆事件每一次的狀態變更與備註異動</td></tr></tbody></table></div>
+</details>
+</article>
+
+<article class="lesson" id="L4-6">
+  <header>
+    <p class="kicker"><span class="no">4-6</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>開始處理事件</h2>
+  </header>
+  <div class="when"><p>這一課實際操作一次：把一筆新立案的事件改成處理中。看到新立案的事件，確認船的狀況後按「開始處理」，讓其他人知道這筆已經有人接手。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w4-s_01.png" data-hot="12.76 76.52 84.94 7.47">在「事件處理」清單，點一筆 <b>新立案的事件</b>。</li>
+      <li data-img="assets/img/w4-s_02.png" data-hot="29.95 61.05 6.45 3.93">事件視窗的「狀態轉換」區，按 <b>開始處理</b>。</li>
+      <li data-img="assets/img/w4-s_03.png" data-hot="62.17 77.37 7.88 4.00">下方寫「將狀態由新立案改為處理中」。按 <b>儲存並開始處理</b>。<small>不必填備註。想順便留紀錄的話，先寫在「新增備註」再按儲存。</small></li>
+      <li data-img="assets/img/w4-s_04.png" data-mark="29.95 18.17 40.10 5.77" data-fin>目前狀態變成「處理中」，狀態轉換的按鈕變成「退回」與「標記解決」。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「事件處理」清單點一筆新立案的事件</div><div class="see">事件視窗，目前狀態是「新立案」，狀態轉換區有「開始處理」按鈕</div></li><li><div class="do">按「開始處理」</div><div class="see">按鈕變成選取的樣子，下方寫「將狀態由新立案改為處理中」</div></li><li><div class="do">按視窗下方的「儲存並開始處理」</div><div class="see">目前狀態變成「處理中」</div></li></ol>
+<p>不必填備註。想順便留紀錄的話，先在「新增備註」寫好再按儲存，會一起存進去。</p>
+</details>
+</article>
+
+<article class="lesson" id="L4-7">
+  <header>
+    <p class="kicker"><span class="no">4-7</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>把事件標記為已解決</h2>
+  </header>
+  <div class="when"><p>確認狀況已經排除，或確認不需要處理（例如為了避開天候而偏航），就把事件結案。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w4-3_01.png" data-hot="21.62 16.05 7.25 5.76">在「事件處理」頁，按上方的 <b>處理中</b>，只看已經有人接手的事件。</li>
+      <li data-img="assets/img/w4-2_02.png" data-hot="12.76 36.91 84.94 7.08">點要結案的那筆 <b>事件</b>。</li>
+      <li data-img="assets/img/w4-2_03.png" data-hot="36.85 58.35 7.25 3.72">事件視窗的「狀態轉換」區，按 <b>標記解決</b>。</li>
+      <li data-img="assets/img/w4-2_04.png" data-hot="50.63 58.35 19.42 8.39">點 <b>新增備註</b> 的輸入框，寫下處理原因。<small>備註可以填也可以不填。</small></li>
+      <li data-img="assets/img/w4-2_05.png" data-hot="62.17 73.89 7.88 3.72">備註寫好了。按 <b>儲存並標記解決</b>。</li>
+      <li data-img="assets/img/w4-2_06.png" data-mark="29.95 17.21 40.10 5.47" data-fin>目前狀態變成「已解決」，「備註紀錄」多一則剛才寫的內容。<small>回到清單，這筆事件會出現在「已解決」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">開啟一筆「處理中」的事件（從事件處理清單，或從船隊監控的船舶面板）</div><div class="see">事件視窗，「狀態轉換」區有「退回」與「標記解決」兩個按鈕</div></li><li><div class="do">按「標記解決」，在「新增備註」寫下處理原因，再按視窗下方的「儲存並標記解決」</div><div class="see">目前狀態變成「已解決」；「備註紀錄」多一則剛才寫的內容</div></li></ol>
+<p>備註可以填也可以不填。回到「事件處理」清單，這筆事件會出現在「已解決」。</p>
+</details>
+</article>
+
+<article class="lesson" id="L4-8">
+  <header>
+    <p class="kicker"><span class="no">4-8</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>把處理中的事件退回新立案</h2>
+  </header>
+  <div class="when"><p>按錯「開始處理」，或發現這筆其實還沒有人在處理時，可以退回。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w4-3_01.png" data-hot="21.62 16.05 7.25 5.76">按錯「開始處理」時可以退回。先按上方的 <b>處理中</b>。</li>
+      <li data-img="assets/img/w4-3_02.png" data-hot="12.76 43.98 84.94 7.15">點要退回的那筆 <b>事件</b>。</li>
+      <li data-img="assets/img/w4-3_03.png" data-hot="29.95 58.35 6.28 3.72">事件視窗的「狀態轉換」區，按 <b>退回</b>。</li>
+      <li data-img="assets/img/w4-3_04.png" data-hot="63.63 73.89 6.42 3.72">不必填備註。按 <b>儲存並退回</b>。</li>
+      <li data-img="assets/img/w4-3_05.png" data-mark="29.95 17.72 40.10 5.47" data-fin>目前狀態變回「新立案」，狀態轉換的按鈕變回「開始處理」。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「事件處理」，按上方的「處理中」，點那筆事件</div><div class="see">事件視窗，目前狀態是「處理中」</div></li><li><div class="do">按「退回」，再按視窗下方的「儲存並退回」（不必填備註）</div><div class="see">目前狀態變回「新立案」，按鈕變回「開始處理」</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L4-9">
+  <header>
+    <p class="kicker"><span class="no">4-9</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>只留備註、不改狀態</h2>
+  </header>
+  <div class="when"><p>事件處理到一半，想先留個紀錄（例如「已聯絡船長，等回覆」），但還不到可以結案的時候使用。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w4-4_01.png" data-hot="12.76 72.50 84.94 7.08">在「事件處理」頁，點要留紀錄的那筆 <b>事件</b>。</li>
+      <li data-img="assets/img/w4-4_02.png" data-hot="50.63 58.35 19.42 8.39">不要按任何狀態按鈕。點 <b>新增備註</b> 的輸入框，寫下要留的紀錄。<small>輸入框下方寫著「未選擇狀態時，可單獨儲存備註」。</small></li>
+      <li data-img="assets/img/w4-4_03.png" data-hot="64.37 73.89 5.68 3.72">備註寫好了（例如「已聯絡船長，等回覆」）。按 <b>儲存備註</b>。</li>
+      <li data-img="assets/img/w4-4_04.png" data-mark="29.95 91.54 40.10 5.47" data-fin>「備註紀錄」多一則，寫著時間、您的名字與內容；事件的狀態沒有改變。<small>自己寫的備註，右邊有編輯與刪除的按鈕。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「事件處理」，開啟那筆事件</div><div class="see">「新增備註」輸入框下方寫「未選擇狀態時，可單獨儲存備註」，按鈕是「儲存備註」</div></li><li><div class="do">不要按任何狀態按鈕，直接輸入備註，按「儲存備註」</div><div class="see">輸入框清空；「備註紀錄」多一則，寫著時間、您的名字與內容；狀態沒有改變</div></li><li><div class="do">關閉視窗</div><div class="see">清單上那一列的備註數加一，狀態不變</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L4-10">
+  <header>
+    <p class="kicker"><span class="no">4-10</span><span>事件處理</span><span class="who">監管人員</span></p>
+    <h2>一次改多筆事件的狀態</h2>
+  </header>
+  <div class="when"><p>同一艘船、同一種警示常常會連續開出好幾筆事件。原因相同時，可以一次處理，不必一筆一筆打開。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w4-5_01.png" data-hot="31.50 25.75 8.40 3.79">同一艘船有好幾筆事件要一起處理時：先點 <b>船舶</b> 下拉，選那艘船。</li>
+      <li data-img="assets/img/w4-5_02.png" data-hot="55.26 25.75 2.79 3.79">船舶已選好。按 <b>套用</b>。</li>
+      <li data-img="assets/img/w4-5_03.png" data-hot="13.30 38.10 1.50 3.00">清單只剩那艘船的事件。<b>勾選</b> 第一筆要處理的事件。</li>
+      <li data-img="assets/img/w4-5_04.png" data-hot="13.30 53.05 1.50 3.00">清單上方出現「已選擇 1 個事件」。再 <b>勾選</b> 第二筆。</li>
+      <li data-img="assets/img/w4-5_05.png" data-hot="37.52 32.24 3.52 3.72">已選擇 2 個事件。在「批次修改狀態」按要改成的狀態，例如 <b>已解決</b>。</li>
+      <li data-img="assets/img/w4-5_06.png" data-hot="46.23 61.42 3.52 4.52">確認視窗問是否把選的 2 個事件改為「已解決」。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w4-5_07.png" data-mark="12.66 12.11 85.15 10.58" data-fin>出現「已完成修改」。上方各狀態的筆數跟著變：新立案少 2 筆、已解決多 2 筆。<small>沒有勾選的事件不會被改到。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「事件處理」，船舶選那艘船，按「套用」</div><div class="see">清單只剩那艘船的事件</div></li><li><div class="do">勾選要處理的事件</div><div class="see">清單上方出現「已選擇 N 個事件」，旁邊有「新立案」「處理中」「已解決」「取消選取」按鈕</div></li><li><div class="do">按要改成的狀態，例如「已解決」</div><div class="see">跳出「批次修改狀態」視窗，問是否確定修改</div></li><li><div class="do">按「確定」</div><div class="see">出現「已完成修改」；勾選的事件狀態都改了，上方各狀態的筆數跟著變</div></li></ol>
+<p>沒有勾選的事件不會被改到。表頭的勾選框只會勾目前這一頁的事件。</p>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st5" data-no="5" data-name="閾值設定：基本操作" data-roles="監管人員,主管">
+
+<article class="lesson" id="L5-1">
+  <header>
+    <p class="kicker"><span class="no">5-1</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>警報會不會在對的時候響，取決於門檻設得好不好：設得太寬，船真的出狀況也不會提醒；設得太緊，警報會一直響，重要的反而被淹沒。「閾值設定」就是調整這個鬆緊的地方。</p></div>
+  
+  <p>這一章先認識畫面與共同的操作方式，後面幾章再分別說明自己船隊的門檻、單一船舶的設定與電子圍籬。</p>
+</article>
+
+<article class="lesson" id="L5-2">
+  <header>
+    <p class="kicker"><span class="no">5-2</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>認識閾值設定的畫面</h2>
+  </header>
+  <div class="when"><p>頁面由上到下分成四區：</p></div>
+  <p class="walk-cap">畫面導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t5-1a.png" data-hot="12.13 7.24 57.46 2.77"><b>頁首統計</b>：目前有幾種警報、哪幾層有設定、有幾筆單船設定與限期。點數字可以看明細。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="12.13 10.93 86.19 30.95"><b>代理授權</b>：休假或出差時，把自己負責的船授權給同事。清單列出目前的授權。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="12.13 43.88 86.19 5.31"><b>兩個頁籤</b>：「分航段集體設定」一次設一批船；「單船設定」只設一艘船。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="13.01 52.73 40.24 4.00"><b>航段</b>：海上航段、錨泊&漂航、進/出港。每個航段有自己的監控項目。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="13.01 63.74 84.45 11.86"><b>一個監控項目是一列</b>，這一列是「航線偏移」。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="24.90 65.97 5.30 2.62"><b>來源標籤</b>：這個數值目前用的是哪一層的設定。這裡是「全船隊初始預設」，表示還沒有人另外設過。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="20.57 69.67 14.26 3.77"><b>Warning</b>：先提醒的門檻（偏離幾海浬），以及要持續幾分鐘才算。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="41.91 69.67 13.74 3.77"><b>Critical</b>：更嚴重的門檻與持續時間。Critical 的距離要比 Warning 大。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="95.26 65.82 1.36 3.00"><b>鈴鐺</b>：這個項目的警報要用什麼方式通知。<small>點黃框，看按下去的樣子。</small></li>
+      <li data-img="assets/img/w5-n_02.png" data-hot="15.34 23.79 81.28 4.00">按了鈴鐺，這個項目下方展開 <b>通知方式</b>，可以勾選 Mail、LINE 或兩種都通知；再按一次鈴鐺就收起來。怎麼改見「調整通知方式」那一課。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1b.png" data-hot="13.01 6.00 84.45 69.82">往下捲：<b>到離區域監控</b>，是電子圍籬的清單（見第 8 章）。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1b.png" data-hot="14.02 28.87 82.57 5.23"><b>每個圍籬一列</b>：啟用開關、期限、名稱、到達與離開提醒、船速監控、設定圍籬。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1b.png" data-hot="13.01 77.44 84.45 4.93"><b>頁面下方的按鈕</b>：放棄變更、套用變更、清除此航段所有設定。改了數值要按「套用變更」才會生效。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t5-1b.png" data-mark="12.13 86.14 86.19 13.86" data-fin><b>變更紀錄</b>：每一次修改都會留在這裡，寫著誰、什麼時候、改了什麼、為什麼。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>區塊</th><th>用來做什麼</th></tr></thead><tbody><tr><td>頁首統計</td><td>標題旁的一行字，寫目前有幾種警報、哪幾層有設定、有幾筆單船設定與限期。點數字可以看明細</td></tr><tr><td>代理授權</td><td>休假或出差時，把自己負責的船授權給同事（見第 9 章）</td></tr><tr><td>門檻設定</td><td>主要的工作區。上面兩個頁籤選「一次設一批船」或「只設一艘船」，再選航段，底下列出這個航段的監控項目</td></tr><tr><td>變更紀錄</td><td>每一次修改的紀錄：誰、什麼時候、改了什麼、為什麼</td></tr></tbody></table></div>
+<p>門檻設定區的每一個監控項目是一列，由左到右：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>位置</th><th>內容</th></tr></thead><tbody><tr><td>項目名稱旁的標籤</td><td>這個數值目前用的是哪一層的設定，例如「全船隊初始預設」「監管船集體預設」「單船設定」「限期」</td></tr><tr><td>Warning</td><td>先提醒的門檻，以及超過門檻要持續幾分鐘才算</td></tr><tr><td>Critical</td><td>更嚴重的門檻與持續時間</td></tr><tr><td>鈴鐺</td><td>這個項目的警報要用 Mail、LINE 或兩種都通知</td></tr></tbody></table></div>
+<p>「海上航段」最下面的「到離區域監控」是電子圍籬的清單，每個圍籬一列。頁面下方的三個按鈕是放棄變更、套用變更、清除此航段所有設定。</p>
+</details>
+</article>
+
+<article class="lesson" id="L5-3">
+  <header>
+    <p class="kicker"><span class="no">5-3</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>每個門檻的意思</h2>
+  </header>
+  <div class="when"><p>每個監控項目都有 Warning 與 Critical 兩層門檻。Warning 是先提醒，Critical 是更嚴重、要馬上處理。「持續」是指狀況要連續超過門檻這麼久才會發出警報，避免數值瞬間跳動就響。</p></div>
+  <p class="walk-cap">一個一個看：每個門檻量的是什麼</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t5-1a.png" data-hot="13.01 63.74 84.45 11.86"><b>航線偏移</b>（海上航段）：船偏離計畫航線幾海浬。這裡是 Warning 1.5 海浬持續 30 分、Critical 3 海浬持續 5 分。數字改小，警報比較早響。<small>點黃框看下一個項目。</small></li>
+      <li data-img="assets/img/t5-1a.png" data-hot="13.01 75.60 84.45 11.86"><b>速度異常</b>（海上航段）：實際船速和計畫船速差幾節。這裡是 Warning 0.2 節持續 60 分、Critical 0.4 節持續 5 分。<small>點黃框看下一個項目。</small></li>
+      <li data-img="assets/img/t5-1b.png" data-hot="13.01 6.00 84.45 69.82"><b>到離區域監控</b>（海上航段）：就是電子圍籬。沒有共用的數值，每個圍籬各自設到達、離開提醒幾海浬，以及船速監控（見第 8 章）。<small>點黃框看下一個項目。</small></li>
+      <li data-img="assets/img/w5-e_03.png" data-hot="13.01 37.26 84.45 14.47"><b>到離港監控</b>（進/出港）：船距離港口剩幾海浬時提醒。這裡是 Warning 5 海浬、Critical 1 海浬。因為越靠近港口越緊急，Critical 要比 Warning 小，和其他項目相反。<small>點黃框看下一個項目。</small></li>
+      <li data-img="assets/img/w7-g_03.png" data-hot="0.84 45.20 31.66 13.40"><b>錨泊圈</b>（錨泊&漂航）：錨泊中的船離開錨位（圓心）幾海浬、持續幾分鐘就提醒。這裡是 Warning 0.15 海浬、Critical 0.3 海浬。<small>這張是替單一船舶設定手動錨位的視窗。點黃框看下一個項目。</small></li>
+      <li data-img="assets/img/w7-f_02.png" data-mark="0.84 36.30 31.66 13.40" data-fin><b>漂航圈</b>（錨泊&漂航）：漂航中的船離開圈心幾海浬、持續幾分鐘就提醒。這裡是 Warning 0.15 海浬、Critical 0.3 海浬。<small>什麼樣的船速才算漂航，是全船隊共用的判定標準，由主管設定。怎麼改門檻，見下一課「修改門檻的共同步驟」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>監控項目</th><th>在哪個航段</th><th>門檻量的是什麼</th><th>系統原本的數值</th></tr></thead><tbody><tr><td>航線偏移</td><td>海上航段</td><td>船偏離計畫航線幾海浬</td><td>Warning 1.5 海浬持續 30 分；Critical 3 海浬持續 5 分</td></tr><tr><td>速度異常</td><td>海上航段</td><td>實際船速和計畫船速差幾節</td><td>Warning 0.2 節持續 60 分；Critical 0.4 節持續 5 分</td></tr><tr><td>到離區域監控</td><td>海上航段</td><td>船接近、離開電子圍籬，或在圍籬內超速</td><td>沒有共用的數值，每個圍籬各自設提醒距離與限速</td></tr><tr><td>錨泊圈</td><td>錨泊&amp;漂航</td><td>錨泊中的船離開錨位幾海浬</td><td>Warning 0.15 海浬；Critical 0.3 海浬</td></tr><tr><td>漂航圈</td><td>錨泊&amp;漂航</td><td>漂航中的船離開圈心幾海浬</td><td>Warning 0.15 海浬；Critical 0.3 海浬</td></tr><tr><td>到離港監控</td><td>進/出港</td><td>船距離港口剩幾海浬</td><td>Warning 5 海浬；Critical 1 海浬</td></tr></tbody></table></div>
+<p>調整的方向：</p>
+<ul><li>航線偏移、速度異常、錨泊圈、漂航圈：數字改小，警報比較早響、也比較常響；改大則相反。Critical 要比 Warning 大。</li><li>到離港監控：量的是離港口還有多遠，所以反過來，Critical 要比 Warning 小（越靠近港口越緊急）。</li><li>什麼樣的船速才算「漂航」（平均船速低於幾節、持續幾分鐘），是全船隊共用的判定標準，由主管設定。</li></ul>
+</details>
+</article>
+
+<article class="lesson" id="L5-4">
+  <header>
+    <p class="kicker"><span class="no">5-4</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>修改門檻的共同步驟</h2>
+  </header>
+  <div class="when"><p>不管改哪一個數值，步驟都一樣：先改、再套用、填事由。還沒按「套用變更」之前，修改都不會生效。</p></div>
+  <p class="walk-cap">示範：把航線偏移的 Warning 從 1.5 改成 1.6</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w6-1_01_fleet.jpg" data-hot="0.00 22.20 10.46 5.74">點左側選單的 <b>閾值設定</b>。</li>
+      <li data-img="assets/img/w6-1_02_rule.png" data-hot="20.57 64.18 4.18 3.40">點「航線偏移」的 <b>Warning 欄位</b>，把 1.5 改成 <b>1.6</b>。<small>預設停在「分航段集體設定 → 海上航段」，這裡改的數值會套用到您負責的所有船。</small></li>
+      <li data-img="assets/img/w6-1_03_typed.png" data-hot="84.34 91.42 4.46 3.40">已輸入 1.6：那一列左邊出現黃色直線，右下角出現「1 筆未儲存變更」。按 <b>套用變更</b>。<small>還沒按「套用變更」之前，修改不會生效；不想改了就按旁邊的「放棄變更」。</small></li>
+      <li data-img="assets/img/w6-1_04_dialog.png" data-hot="37.80 52.27 24.41 3.69">視窗列出這次要改的內容。點 <b>事由</b> 欄位，填寫調整的原因。</li>
+      <li data-img="assets/img/w6-1_05_reason.png" data-hot="57.01 63.12 5.20 3.62">事由已填好（例如「季節性調整」）。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w6-1_06_log.png" data-mark="12.13 56.88 86.19 3.33" data-fin>畫面會先出現「已套用變更」。頁面最下方的「變更紀錄」最上面多一筆 <b>Warning 門檻 1.5 NM → 1.6 NM</b>，操作者是您的名字。<small>重新整理頁面後，數值仍然是 1.6。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在要改的欄位直接輸入新數值</div><div class="see">那一列左邊出現黃色直線；頁面下方出現「1 筆未儲存變更」；「套用變更」按鈕變成可以按</div></li><li><div class="do">按頁面下方的「套用變更」</div><div class="see">跳出「套用變更」視窗，列出這次會寫入哪幾筆變更</div></li><li><div class="do">在「事由」填寫原因，按「確定」</div><div class="see">視窗關閉，「未儲存變更」消失；下方「變更紀錄」最上面多出這次的紀錄</div></li></ol>
+<p>改到一半不想改了，按「放棄變更」，畫面會回到上次儲存的內容。</p>
+</details>
+</article>
+
+<article class="lesson" id="L5-5">
+  <header>
+    <p class="kicker"><span class="no">5-5</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>變更紀錄</h2>
+  </header>
+  <div class="when"><p>頁面最下方的「變更紀錄」列出每一次修改：時間、操作者、層級、對象、事由、航段、維度，以及改之前與改之後的數值。想知道某個門檻是誰、在什麼時候、為什麼改的，在這裡查。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w5-c_00.png" data-hot="12.13 53.19 86.19 3.62">把「閾值設定」頁捲到最下面的 <b>變更紀錄</b>。最新的一筆在最上面，點它看看每一欄。<small>欄位依序是時間、操作者、層級、對象、事由、航段、維度、改之前 → 改之後。</small></li>
+      <li data-img="assets/img/w5-c_01.png" data-hot="84.10 92.61 1.74 4.00">要看更早的紀錄，按表格右下的 <b>頁碼</b>。</li>
+      <li data-img="assets/img/w5-c_02.png" data-hot="24.58 50.04 6.62 3.16">換成較舊的紀錄，下方的筆數範圍跟著變。想依某一欄排序，點 <b>欄位標題</b>，例如「操作者」。</li>
+      <li data-img="assets/img/w5-c_03.png" data-mark="12.13 50.04 86.19 39.34" data-fin>回到第 1 頁，紀錄改成依操作者排序，標題旁的箭頭亮起。<small>重新整理頁面後，會回到「最新的在最上面」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">把「閾值設定」頁捲到最下面的「變更紀錄」</div><div class="see">最新的一筆在最上面；表格下方寫「第 1 至 10 筆，共 N 筆」</div></li><li><div class="do">按表格右下的頁碼</div><div class="see">換成較舊的紀錄，下方的筆數範圍跟著變</div></li><li><div class="do">點欄位標題（例如「操作者」）</div><div class="see">回到第 1 頁，紀錄改成依那一欄排序，標題旁的排序箭頭亮起</div></li></ol>
+<p>重新整理頁面後，會回到「最新的在最上面」。</p>
+</details>
+</article>
+
+<article class="lesson" id="L5-6">
+  <header>
+    <p class="kicker"><span class="no">5-6</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>數值填錯時</h2>
+  </header>
+  <div class="when"><p>Warning 是先提醒、Critical 是更嚴重，所以兩個門檻有固定的大小關係。填反時系統會當場擋下，不會存進去。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w5-e_01.png" data-hot="27.30 43.88 9.31 5.23">以單一船舶的到離港監控為例。先點 <b>單船設定</b> 頁籤。</li>
+      <li data-img="assets/img/w5-e_02.png" data-hot="39.19 59.74 14.05 4.00">點 <b>進/出港</b>。</li>
+      <li data-img="assets/img/w5-e_03.png" data-hot="20.57 43.19 4.18 3.70">到離港監控的 Warning 是 5、Critical 是 1。點 <b>Warning 欄位</b>，故意改成 0.5（比 Critical 還小）。</li>
+      <li data-img="assets/img/w5-e_04.png" data-hot="84.34 57.58 4.46 3.70">兩個欄位變成紅框，下方出現紅字「Critical 必須小於 Warning」。這時硬按 <b>套用變更</b> 看看。</li>
+      <li data-img="assets/img/w5-e_05.png" data-hot="48.26 62.05 3.49 4.77">跳出「設定異常」，寫明是哪個項目、哪裡不對。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w5-e_06.png" data-mark="13.98 48.04 82.64 1.85" data-fin>回到原畫面，沒有存進去，右下仍顯示「1 筆未儲存變更」。<small>把數值改對，紅框消失後才能套用。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">把門檻填反（例如到離港監控的 Warning 填得比 Critical 還小）</div><div class="see">Warning 與 Critical 兩個輸入框變成紅框，下方出現紅字說明哪個要比較小</div></li><li><div class="do">按「套用變更」</div><div class="see">跳出「設定異常」訊息，寫明是哪個項目、哪裡不對；按確定後回到原畫面，右下仍顯示「未儲存變更」</div></li></ol>
+<p>把數值改對，紅框消失後才能套用。</p>
+</details>
+</article>
+
+<article class="lesson" id="L5-7">
+  <header>
+    <p class="kicker"><span class="no">5-7</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>改到一半要離開</h2>
+  </header>
+  <div class="when"><p>改了數值還沒套用就切到別的頁籤，系統會先提醒，避免不知不覺丟掉改到一半的內容。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w5-l_01.png" data-hot="13.01 26.25 10.84 4.00">數值改了還沒按「套用變更」，這時點另一個航段頁籤，例如 <b>海上航段</b>。</li>
+      <li data-img="assets/img/w5-l_02.png" data-hot="50.70 63.43 5.16 4.77">系統提醒「尚有未儲存的變更」，切換後這些變更會被放棄。想繼續改，按 <b>留在此頁</b>。<small>按「放棄並切換」則直接丟掉改到一半的內容。</small></li>
+      <li data-img="assets/img/w5-l_03.png" data-hot="79.36 57.58 4.46 3.70">還停在原本的頁籤，剛才改的數值還在。決定不改了，按 <b>放棄變更</b>。</li>
+      <li data-img="assets/img/w5-l_04.png" data-hot="45.40 62.05 5.20 4.77">確認是否放棄。按 <b>放棄變更</b>。</li>
+      <li data-img="assets/img/w5-l_05.png" data-mark="13.98 43.03 82.64 3.85" data-fin>數值回到上次儲存的內容，「未儲存變更」消失。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">改了數值、還沒按「套用變更」時，點另一個航段頁籤</div><div class="see">跳出「尚有未儲存的變更」，說明切換後這些變更會被放棄，有「放棄並切換」與「留在此頁」兩個按鈕</div></li><li><div class="do">按「留在此頁」</div><div class="see">訊息關閉，停在原本的頁籤，剛才改的數值還在</div></li><li><div class="do">決定不改了：按頁面下方的「放棄變更」，在確認訊息再按「放棄變更」</div><div class="see">數值回到上次儲存的內容，「未儲存變更」消失</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L5-8">
+  <header>
+    <p class="kicker"><span class="no">5-8</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>調整通知方式</h2>
+  </header>
+  <div class="when"><p>每個監控項目右邊有一個鈴鐺圖示，可以選這個項目的警報要用 Mail、LINE 或兩種都通知。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w5-n_01.png" data-hot="95.26 15.24 1.36 3.00">按項目右邊的 <b>鈴鐺</b>。</li>
+      <li data-img="assets/img/w5-n_02.png" data-hot="25.45 24.79 2.95 2.00">下方展開「通知方式」，Mail 和 LINE 都有勾。警報太頻繁、只想留 Mail 時，取消 <b>LINE</b>。</li>
+      <li data-img="assets/img/w5-n_03.png" data-hot="84.34 92.30 4.46 3.70">LINE 的勾取消後，把頁面往下捲到最下面，右下角出現「1 筆未儲存變更」。按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w5-n_04.png" data-hot="37.80 53.43 24.41 3.93">視窗寫明這次改的是「通知 Mail」。點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w5-n_05.png" data-hot="57.01 65.13 5.20 4.00">事由填好了。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w5-n_06.png" data-mark="15.34 23.79 81.28 4.00" data-fin>通知方式維持 Mail 有勾、LINE 沒勾，項目的標籤變成「監管船集體預設」。<small>Mail 和 LINE 至少要留一種，最後一個勾取消不掉。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">按那一列右邊的鈴鐺</div><div class="see">那一列下方展開「通知方式」，有 Mail、LINE 兩個勾選</div></li><li><div class="do">勾選或取消勾選</div><div class="see">那一列變色，頁面下方出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">視窗關閉，通知方式維持剛才的勾選</div></li></ol>
+<p>Mail 和 LINE 至少要留一種，不能兩個都取消。</p>
+</details>
+</article>
+
+<article class="lesson" id="L5-9">
+  <header>
+    <p class="kicker"><span class="no">5-9</span><span>閾值設定：基本操作</span><span class="who">監管人員、主管</span></p>
+    <h2>從頁首統計看哪些船有單船設定</h2>
+  </header>
+  <div class="when"><p>「閾值設定」頁標題旁有一行統計，例如「單船設定 N 筆（涉及 M 艘）」。不用一艘一艘點開，就知道哪些船另外設過專屬的門檻。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w5-h_01.png" data-hot="43.55 7.78 8.93 2.23">頁面標題旁的統計寫「單船設定 3 筆（涉及 2 艘）」。點這段 <b>文字</b>。</li>
+      <li data-img="assets/img/w5-h_02.png" data-mark="42.33 9.93 11.30 17.01" data-fin>跳出「單船的專屬設定」明細，依船名分組，每艘船後面寫筆數，底下列出有設定的項目。<small>替某艘船新增一項單船設定後，統計的筆數會加一，明細也會多出那一項。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點頁面標題旁的「單船設定 N 筆（涉及 M 艘）」</div><div class="see">跳出「單船的專屬設定」明細，依船名分組，每艘船後面寫筆數，底下列出有設定的項目（例如「到離港監控」「錨泊圈」「到離區域監控：圍籬名稱」）</div></li><li><div class="do">替某艘船新增一項單船設定後，再點一次統計文字</div><div class="see">統計的筆數加一，明細裡出現那艘船與剛設的項目</div></li></ol>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st6" data-no="6" data-name="監管人員：自己船隊的門檻" data-roles="監管人員">
+
+<article class="lesson" id="L6-1">
+  <header>
+    <p class="kicker"><span class="no">6-1</span><span>監管人員：自己船隊的門檻</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>公司有一組所有船共用的門檻。您負責的船如果航線或船型比較特別，覺得警報太常響或太晚響，可以替自己負責的所有船另外設一組門檻，不影響其他監管人員的船。</p></div>
+  
+  <p>在「分航段集體設定」改的數值，會套用到您負責的所有船（已經有單船設定或限期的船除外）。改過之後，那一列的標籤會變成「監管船集體預設」。這一層的門檻沒有期限，設了就一直有效，直到您再改或清除。</p>
+</article>
+
+<article class="lesson" id="L6-2">
+  <header>
+    <p class="kicker"><span class="no">6-2</span><span>監管人員：自己船隊的門檻</span><span class="who">監管人員</span></p>
+    <h2>調整航線偏移、速度異常、到離港監控</h2>
+  </header>
+  <p class="walk-cap">示範：把航線偏移的 Warning 從 1.5 改成 1.6</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w6-1_02_rule.png" data-hot="20.57 64.18 4.18 3.40">已經在「閾值設定」→「分航段集體設定」→「海上航段」。點「航線偏移」的 <b>Warning 欄位</b>，把 1.5 改成 <b>1.6</b>。<small>預設停在「分航段集體設定 → 海上航段」，這裡改的數值會套用到您負責的所有船。</small></li>
+      <li data-img="assets/img/w6-1_03_typed.png" data-hot="84.34 91.42 4.46 3.40">已輸入 1.6：那一列左邊出現黃色直線，右下角出現「1 筆未儲存變更」。按 <b>套用變更</b>。<small>還沒按「套用變更」之前，修改不會生效；不想改了就按旁邊的「放棄變更」。</small></li>
+      <li data-img="assets/img/w6-1_04_dialog.png" data-hot="37.80 52.27 24.41 3.69">視窗列出這次要改的內容。點 <b>事由</b> 欄位，填寫調整的原因。</li>
+      <li data-img="assets/img/w6-1_05_reason.png" data-hot="57.01 63.12 5.20 3.62">事由已填好（例如「季節性調整」）。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w6-1_06_log.png" data-mark="12.13 56.88 86.19 3.33" data-fin>畫面會先出現「已套用變更」。頁面最下方的「變更紀錄」最上面多一筆 <b>Warning 門檻 1.5 NM → 1.6 NM</b>，操作者是您的名字。<small>重新整理頁面後，數值仍然是 1.6。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>要調整的項目</th><th>在哪裡</th></tr></thead><tbody><tr><td>航線偏移</td><td>閾值設定 → 分航段集體設定 → 海上航段</td></tr><tr><td>速度異常</td><td>閾值設定 → 分航段集體設定 → 海上航段</td></tr><tr><td>到離港監控</td><td>閾值設定 → 分航段集體設定 → 進/出港</td></tr></tbody></table></div>
+<p>每個項目都有 Warning 與 Critical 兩組門檻，各自可以設數值與持續時間。操作方式照第 5 章「修改門檻的共同步驟」：直接改數值，按「套用變更」，填事由，按「確定」。</p>
+<p>例如把航線偏移的 Warning 從 1.5 改成 1.6：套用後，變更紀錄會多一筆「Warning 門檻 1.5 NM → 1.6 NM」，操作者是您的名字；重新整理頁面後仍然是 1.6。</p>
+</details>
+</article>
+
+<article class="lesson" id="L6-3">
+  <header>
+    <p class="kicker"><span class="no">6-3</span><span>監管人員：自己船隊的門檻</span><span class="who">監管人員</span></p>
+    <h2>清除自己船隊的設定</h2>
+  </header>
+  <div class="when"><p>不想再用自己設的門檻，要改回沿用上一層時使用。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w6-k_00.png" data-hot="13.98 9.47 82.64 3.00">「航線偏移」的標籤是「監管船集體預設」，表示您替自己的船隊另外設過。不想再用自己設的，往下捲到頁面下方。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w6-k_01.png" data-hot="89.33 92.30 8.12 3.70">按 <b>清除此航段所有設定</b>。</li>
+      <li data-img="assets/img/w6-k_02.png" data-hot="38.49 62.82 23.01 5.47">確認框列出哪些項目會改成沿用上一層。先看清楚，再點 <b>事由</b> 欄位填寫原因（可以不填）。</li>
+      <li data-img="assets/img/w6-k_03.png" data-hot="46.23 71.52 3.52 4.77">按 <b>清除</b>。</li>
+      <li data-img="assets/img/w6-k_04.png" data-mark="13.98 9.47 82.64 3.00" data-fin>出現「已清除設定」。標籤變回上一層的名稱，數值也變回上一層的數值。<small>這個按鈕會清掉這個航段裡您替自己船隊設的所有項目。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「閾值設定」→「分航段集體設定」，進要清除的航段，按頁尾的「清除此航段所有設定」</div><div class="see">跳出確認框，列出哪些項目會改成沿用上一層，有「事由（選填）」欄位</div></li><li><div class="do">填事由（可不填），按「清除」</div><div class="see">出現「已清除設定」；那些項目的標籤變成上一層的名稱，數值變成上一層的數值</div></li></ol>
+<div class="note"><b>注意</b>這個按鈕會清掉這個航段裡您替自己船隊設的所有項目，按之前請先看確認框列出的內容。</div>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st7" data-no="7" data-name="監管人員：單船設定" data-roles="監管人員">
+
+<article class="lesson" id="L7-1">
+  <header>
+    <p class="kicker"><span class="no">7-1</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>船隊的門檻適用大多數的船，但總有幾艘比較特別：吃水特別深、正在錨泊等候、即將通過管制區。這時不必動到整個船隊，只替那一艘船另外設定就好。</p></div>
+  
+  <p>單船設定的優先順序比船隊高：同一個項目，船隊設了一個數值、這艘船又設了另一個，系統會用這艘船的。如果再加上限期，限期期間以限期為準。</p>
+</article>
+
+<article class="lesson" id="L7-2">
+  <header>
+    <p class="kicker"><span class="no">7-2</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>認識單船設定的畫面</h2>
+  </header>
+  <div class="when"><p>這一課先看單船設定的畫面上有哪些東西、各自是什麼意思，還不用動手改。實際怎麼改，從下一課「單船的門檻」開始。</p></div>
+  <p class="walk-cap">畫面導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/t7-1.png" data-hot="27.30 43.88 9.31 5.23"><b>單船設定</b> 頁籤：只替某一艘船設定。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="17.40 52.70 14.70 3.93"><b>船舶下拉</b>：選要設定的船。旁邊的燈號是這艘船目前的整體狀況。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="13.01 59.74 40.24 4.00"><b>航段</b>：和集體設定一樣分三個航段。這裡選的是「進/出港」。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="13.01 70.75 84.45 14.47"><b>監控項目</b>：這艘船的到離港監控。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="27.51 73.06 5.30 2.62"><b>來源標籤</b>：這艘船的這個項目目前用哪一層。還沒另外設，所以顯示船隊那一層的名稱。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="93.44 72.83 1.50 3.00"><b>月曆</b>：替這個項目設限期，只在一段時間內生效。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="95.26 72.83 1.36 3.00"><b>鈴鐺</b>：只替這艘船調整通知方式。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-hot="87.48 81.06 9.14 2.08"><b>船舶現況</b>：這艘船在這個項目上目前是否超過門檻。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/t7-1.png" data-mark="13.01 86.84 84.45 4.93" data-fin><b>清除此航段所有設定</b>：把這艘船在這個航段的單船設定全部清掉，改回沿用船隊。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<p>點「閾值設定」→「單船設定」，在「船舶」下拉選一艘船。畫面和「分航段集體設定」很像，多了幾樣東西：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>位置</th><th>內容</th></tr></thead><tbody><tr><td>船舶下拉</td><td>選要設定的船。只會列出您負責的船，以及同事授權給您代理的船</td></tr><tr><td>船名旁的燈號</td><td>這艘船目前的整體狀況：Normal、Warning 或 Critical</td></tr><tr><td>項目名稱旁的標籤</td><td>這艘船的這個項目目前用哪一層：沒有另外設就顯示船隊那一層的名稱；另外設了就顯示「單船設定」；限期生效中顯示「限期」</td></tr><tr><td>月曆圖示</td><td>替這個項目設限期（只在一段時間內生效的門檻）</td></tr><tr><td>鈴鐺</td><td>只替這艘船調整這個項目的通知方式</td></tr><tr><td>船舶現況</td><td>這艘船在這個項目上目前是否超過門檻</td></tr><tr><td>清除此航段所有設定</td><td>把這艘船在這個航段的單船設定全部清掉，改回沿用船隊</td></tr></tbody></table></div>
+</details>
+</article>
+
+<article class="lesson" id="L7-3">
+  <header>
+    <p class="kicker"><span class="no">7-3</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>單船的門檻</h2>
+  </header>
+  <div class="when"><p>這一課實際改一次：只替某一艘船，把到離港監控的 Warning 從 5 改成 6。</p></div>
+  <p class="walk-cap">實際改一次：只替一艘船改門檻</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-a_01.png" data-hot="17.40 52.70 10.46 3.93">已經在「閾值設定」→「單船設定」。在 <b>船舶</b> 下拉選要設定的那艘船。</li>
+      <li data-img="assets/img/w7-a_02.png" data-hot="20.57 76.67 4.18 3.70">這艘船的到離港監控 Warning 目前是 5。點 <b>Warning 欄位</b>，改成 6。</li>
+      <li data-img="assets/img/w7-a_03.png" data-hot="84.34 88.07 4.46 3.70">右下出現「1 筆未儲存變更」。按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w7-a_04.png" data-hot="37.80 52.50 24.41 3.93">視窗寫明是哪一艘船、改了什麼。點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w7-a_05.png" data-hot="57.01 64.20 5.20 4.00">事由填好了。按 <b>確定</b>。</li>
+      <li data-img="assets/img/w7-a_06.png" data-mark="13.98 72.83 82.64 3.00" data-fin>標籤變成「單船設定」，Warning 是 6。其他船不受影響。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」的船舶下拉選那艘船，進要改的航段</div><div class="see">顯示這艘船目前用的門檻，標籤是船隊那一層的名稱</div></li><li><div class="do">直接改數值</div><div class="see">右下角出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">套用視窗寫明是哪一艘船、改了什麼；套用後標籤變成「單船設定」</div></li></ol>
+<p>改的方式和第 5 章相同，差別只在先選船。改過之後只有這艘船用新的數值，其他船不受影響。</p>
+</details>
+</article>
+
+<article class="lesson" id="L7-4">
+  <header>
+    <p class="kicker"><span class="no">7-4</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>單船的通知方式</h2>
+  </header>
+  <div class="when"><p>只想讓某一艘船的某種警報改用另一種方式通知，其他船不變：</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-b_01.png" data-hot="95.26 72.83 1.36 3.00">只想讓這一艘船的到離港警報改用另一種方式通知。按這個項目右邊的 <b>鈴鐺</b>。</li>
+      <li data-img="assets/img/w7-b_02.png" data-hot="22.35 82.29 2.75 2.00">下方展開「通知方式」。取消 <b>Mail</b>，只留 LINE。</li>
+      <li data-img="assets/img/w7-b_03.png" data-hot="84.34 93.46 4.46 3.70">按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w7-b_04.png" data-hot="37.80 50.65 24.41 3.93">視窗寫「通知 LINE」。點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w7-b_05.png" data-hot="57.01 62.36 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w7-b_06.png" data-mark="15.34 81.29 81.28 4.00" data-fin>通知方式只剩 LINE 有勾。<small>Mail 和 LINE 至少要留一種，兩種都取消時系統會提示「至少要保留一種通知方式」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，進航段，點那個項目右邊的鈴鐺圖示</div><div class="see">下方展開「通知方式」，有 Mail、LINE 兩個勾選</div></li><li><div class="do">取消其中一種（例如取消 Mail，只留 LINE）</div><div class="see">右下出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">視窗關閉；那個項目的標籤變成「單船設定」，通知方式維持剛才的勾選</div></li></ol>
+<p>兩種都取消時，系統會提示「至少要保留一種通知方式」，最後一個勾取消不掉。</p>
+</details>
+</article>
+
+<article class="lesson" id="L7-5">
+  <header>
+    <p class="kicker"><span class="no">7-5</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>清除單船設定</h2>
+  </header>
+  <div class="when"><p>讓這艘船改回沿用船隊的門檻，不必再個別維護。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-c_00.png" data-hot="13.98 72.83 82.64 3.00">這艘船的到離港監控標籤是「單船設定」。不想再個別維護，要改回沿用船隊的門檻。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w7-c_01.png" data-hot="89.33 93.46 8.12 3.70">按頁面下方的 <b>清除此航段所有設定</b>。</li>
+      <li data-img="assets/img/w7-c_02.png" data-hot="46.23 71.52 3.52 4.77">確認框列出要清除的項目，並寫明會改成沿用哪一層。按 <b>清除</b>。<small>事由可以不填。</small></li>
+      <li data-img="assets/img/w7-c_03.png" data-mark="13.98 72.83 82.64 3.00" data-fin>出現「已清除設定」。標籤變回船隊那一層的名稱，數值也變回船隊的數值。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「閾值設定」→「單船設定」，選那艘船，選航段</div><div class="see">有單船設定的項目，標籤寫「單船設定」</div></li><li><div class="do">按頁面下方的「清除此航段所有設定」</div><div class="see">跳出確認框，列出要清除的項目，並寫明會改成沿用哪一層</div></li><li><div class="do">填事由（可不填），按「清除」</div><div class="see">出現「已清除設定」；數值變回船隊的數值，標籤變成船隊那一層的名稱</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-6">
+  <header>
+    <p class="kicker"><span class="no">7-6</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>限期設定：新增限期</h2>
+  </header>
+  <div class="when"><p>特殊狀況期間（例如軍演、颱風、港口管制），想暫時放寬或收緊某艘船的門檻，時間過了自動恢復，就用限期設定。航線偏移、速度異常、到離港監控都可以設。</p></div>
+  <p class="walk-cap">新增限期</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-d_01.png" data-hot="93.44 72.83 1.50 3.00">特殊狀況期間想暫時調整門檻。點這個項目右邊的 <b>月曆圖示</b>。</li>
+      <li data-img="assets/img/w7-d_02.png" data-hot="21.23 93.69 5.02 3.70">下方展開限期設定區。點 <b>Warning 欄位</b>，填限期期間要用的門檻（這裡把 5 改成 6）。<small>起迄時間預設是現在起一天，可以改。</small></li>
+      <li data-img="assets/img/w7-d_03.png" data-hot="53.87 93.69 37.94 3.70">點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w7-d_04.png" data-hot="92.54 94.23 3.42 3.16">按 <b>新增限期</b>。</li>
+      <li data-img="assets/img/w7-d_05.png" data-mark="15.34 46.88 81.28 26.17" data-fin>限期清單列出剛新增的那一筆，狀態「生效中」；上方多一行「限期設定生效中」，寫著起迄時間與門檻。時間到了會自動回到原本的門檻。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，進航段，點那個項目右邊的月曆圖示</div><div class="see">那一列下方展開限期設定區，可以填 Warning 與 Critical 門檻、起迄時間與事由</div></li><li><div class="do">填門檻、起迄時間（預設是現在起一天）與事由，按「新增限期」</div><div class="see">限期清單列出剛新增的那筆，狀態「生效中」；那個項目的標籤變成「限期」，下方多一行「限期設定生效中」，寫出起迄時間與門檻</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-7">
+  <header>
+    <p class="kicker"><span class="no">7-7</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>限期設定：查看生效中的限期</h2>
+  </header>
+  <div class="when"><p>限期設好之後，想確認現在生效的是哪一組門檻、到什麼時候為止。</p></div>
+  <p class="walk-cap">查看生效中的限期</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-v_01.png" data-hot="13.98 38.18 82.64 3.00">項目的標籤是 <b>限期</b>，表示現在生效的是限期，不是常設的門檻。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w7-v_01.png" data-hot="15.34 46.88 81.28 4.46">這一行寫著 <b>限期的起迄時間與門檻</b>。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w7-v_01.png" data-mark="16.00 67.74 79.95 5.31" data-fin>限期清單列出每一筆限期的狀態、門檻、期間與事由。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<p>打開那艘船的單船設定，項目的標籤如果是「限期」，下方那一行「限期設定生效中」就是現在生效的門檻與期間。點月曆圖示可以看完整的限期清單，包含狀態、門檻、期間與事由。</p>
+</details>
+</article>
+
+<article class="lesson" id="L7-8">
+  <header>
+    <p class="kicker"><span class="no">7-8</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>限期設定：提前移除限期</h2>
+  </header>
+  <div class="when"><p>狀況提前結束，不想等限期到期時，把限期拿掉，門檻馬上回到原本那一層。</p></div>
+  <p class="walk-cap">提前移除限期</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-r_01.png" data-hot="94.21 68.90 1.32 2.93">狀況提前結束，不想等限期到期。按那筆限期右邊的 <b>垃圾桶</b>。</li>
+      <li data-img="assets/img/w7-r_02.png" data-hot="46.23 62.05 3.52 4.77">確認要移除的是哪一段期間。按 <b>移除</b>。</li>
+      <li data-img="assets/img/w7-r_03.png" data-mark="13.98 72.83 82.64 3.00" data-fin>限期移除了，標籤與數值回到原本那一層。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點那個項目右邊的月曆圖示</div><div class="see">限期清單列出生效中的限期</div></li><li><div class="do">按那筆限期的垃圾桶圖示，在確認框按確定</div><div class="see">那筆限期從清單消失；項目的標籤與數值回到原本那一層</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-9">
+  <header>
+    <p class="kicker"><span class="no">7-9</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>系統怎麼判斷錨泊與漂航</h2>
+  </header>
+  <div class="when"><p>錨泊圈與漂航圈不是隨時都在監控，而是系統先判斷這艘船「正在錨泊」或「正在漂航」，才開始用圈來比對船位。</p></div>
+  
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>狀況</th><th>系統怎麼判斷</th><th>判斷之後</th></tr></thead><tbody><tr><td>錨泊</td><td>看船上 AIS 回報的航行狀態，是「錨泊中（At anchor）」就算錨泊</td><td>以當下的船位為圓心，套用預設的錨泊圈（Warning、Critical 兩圈）</td></tr><tr><td>漂航</td><td>AIS 沒有「漂航」這種狀態，所以看船速：平均船速低於設定的節數、而且持續設定的分鐘數，就算漂航。這個「漂航判定標準」是全船隊共用的，由主管設定</td><td>以當下的船位為圓心，套用預設的漂航圈（Warning、Critical 兩圈）</td></tr></tbody></table></div>
+<p>之後船離開圓心的距離超過圈的半徑、並且持續了設定的時間，就會發出錨泊圈或漂航圈的警報。</p>
+<p>在「單船設定」→「錨泊&amp;漂航」可以看到每艘船目前的「判定方式」：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>判定方式</th><th>意思</th></tr></thead><tbody><tr><td>自動／沿用集體設定</td><td>圓心與半徑都由系統決定：圓心是系統判斷當下的船位，半徑用船隊的預設值</td></tr><tr><td>手動／該船專用</td><td>您替這艘船指定了圓心（錨位或圈心）與半徑，系統改用您設的</td></tr></tbody></table></div>
+<p>什麼時候要改成手動：系統抓的圓心不是實際的錨位、錨地比較擁擠要把圈縮小、或這艘船要在某個位置漂航等候，想自己指定範圍。接下來兩課說明怎麼設。</p>
+</article>
+
+<article class="lesson" id="L7-10">
+  <header>
+    <p class="kicker"><span class="no">7-10</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>錨泊圈：設定手動錨位</h2>
+  </header>
+  <div class="when"><p>系統判斷船在錨泊時，會自動以當下船位套用預設的錨泊圈（見上一課）。如果要改成這艘船實際的錨位與範圍：</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-g_00.png" data-hot="19.25 72.83 5.82 3.70">在「錨泊&漂航」點 <b>錨泊</b>。</li>
+      <li data-img="assets/img/w7-g_01.png" data-hot="87.20 83.45 8.79 3.16">判定方式目前是「自動／沿用集體設定」，錨位座標是空的。按 <b>設定手動錨位</b>。</li>
+      <li data-img="assets/img/w7-g_02.png" data-hot="0.84 41.57 31.66 3.16">錨位模式是「單點＋半徑」。按 <b>使用目前船位</b>，把錨位設在船現在的位置。</li>
+      <li data-img="assets/img/w7-g_03.png" data-hot="10.11 49.88 4.18 3.70">地圖上以船位為圓心畫出兩圈。點 <b>Warning</b> 的半徑欄位，依實際範圍調整（這裡改成 0.25 海浬）。</li>
+      <li data-img="assets/img/w7-g_04.png" data-hot="94.91 94.38 4.25 3.93">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w7-g_05.png" data-hot="38.49 46.57 23.01 5.47">點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w7-g_06.png" data-hot="46.23 55.27 3.52 4.77">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w7-g_07.png" data-mark="13.98 82.53 82.64 13.16" data-fin>判定方式變成「手動／這艘船專用」，錨位座標顯示經緯度，按鈕變成「修改錨位」。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，點「錨泊&amp;漂航」→「錨泊」</div><div class="see">判定方式是「自動／沿用集體設定」，錨位座標是「-」，右邊有「設定手動錨位」按鈕</div></li><li><div class="do">按「設定手動錨位」</div><div class="see">跳出視窗，錨位模式是「單點＋半徑」，並顯示 Warning 與 Critical 的半徑與持續時間</div></li><li><div class="do">按「使用目前船位」，再依需要調整 Warning、Critical 的半徑與持續時間</div><div class="see">地圖上的錨泊圈以船位為圓心，兩圈跟著數值變大或變小</div></li><li><div class="do">按視窗右下的「儲存」，填事由，再按「儲存」</div><div class="see">視窗關閉；判定方式變成「手動／該船專用」，錨位座標顯示經緯度，按鈕變成「修改錨位」</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-11">
+  <header>
+    <p class="kicker"><span class="no">7-11</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>漂航圈：設定手動漂航圈</h2>
+  </header>
+  <div class="when"><p>船要在海上漂航等候時，不必等系統自己判斷（見「系統怎麼判斷錨泊與漂航」），可以先替它指定圈心與半徑，漂出範圍就會發出警報。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-f_00.png" data-hot="24.16 59.74 14.71 4.00">在單船設定選好船之後，點 <b>錨泊&漂航</b>。</li>
+      <li data-img="assets/img/w7-f_01.png" data-hot="86.51 83.45 9.48 3.16">「漂航」的判定方式目前是「自動／沿用集體設定」。按 <b>設定漂航圈半徑</b>。</li>
+      <li data-img="assets/img/w7-f_02.png" data-hot="10.11 40.95 4.18 3.70">圈心預帶這艘船目前的船位，地圖上畫出兩圈。點 <b>Warning</b> 的半徑欄位，依需要調整（這裡改成 0.2 海浬）。</li>
+      <li data-img="assets/img/w7-f_03.png" data-hot="94.91 94.38 4.25 3.93">地圖上的圈跟著變大。按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w7-f_04.png" data-hot="38.49 46.57 23.01 5.47">點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w7-f_05.png" data-hot="46.23 55.27 3.52 4.77">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w7-f_06.png" data-mark="13.98 82.53 82.64 13.16" data-fin>判定方式變成「手動／這艘船專用」，顯示圈心座標，按鈕變成「修改漂航圈」。<small>船恢復航行後，記得把手動漂航圈清掉。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，點「錨泊&amp;漂航」→「漂航」，按「設定漂航圈半徑」</div><div class="see">跳出設定漂航圈的視窗，圈心預帶這艘船目前的船位，半徑預帶系統的預設值</div></li><li><div class="do">依需要調整 Warning、Critical 的半徑，按「儲存」，填事由，再按「儲存」</div><div class="see">視窗關閉；判定方式變成「手動／該船專用」，顯示圈心座標，按鈕變成「修改漂航圈」</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-12">
+  <header>
+    <p class="kicker"><span class="no">7-12</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>清除手動錨位或漂航圈</h2>
+  </header>
+  <div class="when"><p>船起錨離開或恢復航行後，請把手動設定清掉，避免下次在別的地方用到舊的位置。</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-h_01.png" data-hot="89.61 69.82 7.01 3.16">船起錨離開或恢復航行後，把手動設定清掉，避免下次在別的地方用到舊的位置。按右下角的 <b>清除此航段設定</b>。<small>這裡以漂航圈為例，錨位的做法相同。</small></li>
+      <li data-img="assets/img/w7-h_02.png" data-hot="46.23 62.05 3.52 4.77">確認是否清除手動設定、還原成沿用集體設定。按 <b>清除</b>。</li>
+      <li data-img="assets/img/w7-h_03.png" data-hot="38.49 46.57 23.01 5.47">點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w7-h_04.png" data-hot="46.23 55.27 3.52 4.77">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w7-h_05.png" data-mark="13.98 82.53 82.64 13.16" data-fin>出現「已清除」的訊息，判定方式變回「自動／沿用集體設定」，座標清空。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，點「錨泊&amp;漂航」，再點「錨泊」或「漂航」小頁籤，按右下角的「清除此航段設定」</div><div class="see">跳出確認框，問是否清除手動設定、還原成沿用集體設定</div></li><li><div class="do">按「清除」</div><div class="see">跳出「請輸入事由」輸入框</div></li><li><div class="do">填事由，按「儲存」</div><div class="see">出現「已清除錨位設定」或「已清除漂航圈設定」；判定方式變回「自動／沿用集體設定」，座標變成「-」</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L7-13">
+  <header>
+    <p class="kicker"><span class="no">7-13</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>只替某一艘船關掉圍籬</h2>
+  </header>
+  <div class="when"><p>某艘船的航線不會經過某個圍籬，不想讓它收到提醒，其他船照常監控：</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-i_01.png" data-hot="13.01 59.74 10.84 4.00">在單船設定選好船之後，點 <b>海上航段</b>。</li>
+      <li data-img="assets/img/w7-i_02.png" data-hot="16.18 33.26 5.86 5.31">「到離區域監控」列出所有圍籬。這艘船的航線不會經過這個圍籬，把它的 <b>啟用開關</b> 關掉。</li>
+      <li data-img="assets/img/w7-i_03.png" data-hot="84.34 72.59 4.46 3.70">整列變暗，右下出現「1 筆未儲存變更」。按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w7-i_04.png" data-hot="37.80 50.65 24.41 3.93">視窗寫明是哪艘船、哪個圍籬改成停用。點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w7-i_05.png" data-hot="57.01 62.36 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w7-i_06.png" data-mark="14.02 33.26 82.57 5.31" data-fin>這個圍籬對這艘船停用了。<small>只有這艘船被關掉；改選其他船時，同一個圍籬仍是啟用的。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，進「海上航段」，在「到離區域監控」把那個圍籬的啟用開關關掉</div><div class="see">開關變灰、整列變暗；那一列左邊出現黃色直線，下方出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">視窗關閉，那個圍籬的開關維持關閉</div></li></ol>
+<p>只有這艘船被關掉；改選其他船時，同一個圍籬仍是啟用的。</p>
+</details>
+</article>
+
+<article class="lesson" id="L7-14">
+  <header>
+    <p class="kicker"><span class="no">7-14</span><span>監管人員：單船設定</span><span class="who">監管人員</span></p>
+    <h2>只替某一艘船設圍籬的提醒與船速監控</h2>
+  </header>
+  <div class="when"><p>某艘船即將經過某個圍籬，只想替這艘船加強監控：</p></div>
+  <div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w7-j_01.png" data-hot="44.70 29.02 5.40 3.23">這艘船即將經過某個圍籬，只替它加強監控。先勾選那個圍籬的 <b>到達提醒</b>。</li>
+      <li data-img="assets/img/w7-j_02.png" data-hot="45.71 29.02 2.93 3.23">點 <b>距離欄位</b>，填幾海浬前提醒（這裡填 5）。</li>
+      <li data-img="assets/img/w7-j_03.png" data-hot="64.82 28.87 5.58 3.46">再按同一列的 <b>設定船速監控</b>。</li>
+      <li data-img="assets/img/w7-j_04.png" data-hot="36.26 54.58 27.48 5.77">視窗有「區域內」「接近時」「離開後」三個時段。打開 <b>接近時</b> 的開關。<small>「接近時」要先設到達提醒才能用。</small></li>
+      <li data-img="assets/img/w7-j_05.png" data-hot="46.62 57.51 4.18 3.70">下方寫明船進入圍籬外側 5 海浬內就開始監控。點 <b>Warning 的船速欄位</b>，填 Warning 與 Critical 的船速與持續分鐘。</li>
+      <li data-img="assets/img/w7-j_06.png" data-hot="58.58 88.53 5.20 4.00">四個數字都填好了。按 <b>確認</b>。</li>
+      <li data-img="assets/img/w7-j_07.png" data-hot="84.34 72.59 4.46 3.70">那一列的船速欄顯示「接近時船速監控 1 項」，右下有 2 筆未儲存變更。按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w7-j_08.png" data-hot="37.80 53.12 24.41 3.93">視窗列出這次寫入的每一筆變更。點 <b>事由</b> 欄位，填寫原因。</li>
+      <li data-img="assets/img/w7-j_09.png" data-hot="57.01 64.82 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w7-j_10.png" data-mark="14.02 33.33 82.57 5.23" data-fin>這個圍籬對這艘船多了到達提醒與接近時的船速監控。<small>這些設定只對這艘船生效，其他船不受影響。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」選那艘船，進「海上航段」，在那個圍籬的那一列勾「到達提醒」並填幾海浬前提醒</div><div class="see">右下出現「1 筆未儲存變更」</div></li><li><div class="do">在同一列按「設定船速監控」</div><div class="see">跳出「設定船速監控」視窗，有「區域內」「接近時」「離開後」三個開關</div></li><li><div class="do">打開要監控的時段，勾「最高限速」或「最低限速」，填 Warning 與 Critical 的船速與持續分鐘，按「確認」</div><div class="see">視窗關閉；那一列的船速欄顯示設了幾項船速監控，滑鼠移上去會列出內容</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">視窗列出這次寫入的每一筆變更；確定後未儲存筆數消失</div></li></ol>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>時段</th><th>監控的範圍</th></tr></thead><tbody><tr><td>區域內</td><td>船在圍籬範圍內的船速</td></tr><tr><td>接近時</td><td>船進入圍籬外側、到達提醒距離以內的船速（要先設到達提醒）</td></tr><tr><td>離開後</td><td>船離開圍籬後，外側指定距離之間的船速</td></tr></tbody></table></div>
+<p>這些設定只對這艘船生效；改選其他船時，同一個圍籬的提醒與船速監控不受影響。</p>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st8" data-no="8" data-name="電子圍籬" data-roles="監管人員">
+
+<article class="lesson" id="L8-1">
+  <header>
+    <p class="kicker"><span class="no">8-1</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>電子圍籬在「閾值設定」→「分航段集體設定」→「海上航段」最下面的「到離區域監控」。</p></div>
+  
+  <p>圍籬本身（名稱、形狀、期限、樣式）是全公司共用的一份，任何人改了，所有人看到的都會變。圍籬要不要啟用、提醒距離、船速監控則是各人設各人的：主管設全船隊、監管人員設自己的船隊或單一船舶，互不影響。</p>
+</article>
+
+<article class="lesson" id="L8-2">
+  <header>
+    <p class="kicker"><span class="no">8-2</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>認識圍籬清單</h2>
+  </header>
+  <div class="when"><p>圍籬清單每一列是一個圍籬，由左到右：</p></div>
+  <p class="walk-cap">圍籬清單導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-0.png" data-hot="13.98 10.39 82.64 8.08">圍籬清單在「分航段集體設定」→「海上航段」的最下面。最上面是 <b>工具列</b>：搜尋圍籬名稱、全部啟用、全部停用、繪製新區域、分組。第二排可以只看有設到達或離開提醒的圍籬，或把停用的藏起來；最右邊「監控」是已設提醒或船速監控的圍籬數。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="14.02 22.63 82.57 4.62"><b>分組標題</b>：組名、這一組有幾個圍籬、其中停用幾個。點標題可以收合或展開。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="16.49 43.03 6.73 5.31"><b>啟用開關與期限圖示</b>：開關是這個圍籬對您的船隊有沒有啟用，關掉只影響自己的船隊。旁邊的時鐘是期限狀態。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="24.79 43.03 23.85 5.31"><b>圍籬名稱</b>：前面的色塊是圍籬在地圖上的顏色，下面一行是最後修改的人與時間。名稱與形狀是全公司共用的。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="48.64 43.03 23.05 5.31"><b>到達提醒、離開提醒</b>：勾選後填幾海浬，船接近或離開圍籬到這個距離時提醒。這是各人設各人的。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="71.69 43.03 11.89 5.31"><b>船速</b>：按下去開啟「設定船速監控」視窗，可以設定船在圍籬內、接近時或離開後的限速。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-hot="83.58 43.03 13.01 5.31"><b>操作</b>：鈴鐺是這個圍籬的通知方式；「設定圍籬」開啟圍籬的名稱、期限、樣式與形狀，改的是全公司共用的那一份。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-0.png" data-mark="14.02 53.58 82.57 5.31" data-fin>整列變灰，表示這個圍籬已過期或已停用。<small>記法：按「設定圍籬」改的是全公司共用的圍籬；直接在清單上改的啟用、提醒、船速只影響自己的船隊，改完要按右下角的「套用變更」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>位置</th><th>內容</th><th>怎麼用</th></tr></thead><tbody><tr><td>上方工具列</td><td>搜尋、全部啟用、全部停用、繪製新區域、分組</td><td>第二排可以只看有設到達或離開提醒的圍籬，或把停用的藏起來；最右邊「監控」是已設提醒或船速監控的圍籬數</td></tr><tr><td>分組標題</td><td>組名、這一組有幾個圍籬、停用幾個</td><td>點標題可以收合或展開</td></tr><tr><td>啟用開關與期限圖示</td><td>這個圍籬對您的船隊有沒有啟用，以及期限狀態</td><td>關掉開關只影響自己的船隊</td></tr><tr><td>圍籬名稱</td><td>名稱、顏色、最後修改的人與時間</td><td>名稱與形狀是全公司共用的</td></tr><tr><td>到達提醒、離開提醒</td><td>勾選後填幾海浬前提醒</td><td>各人設各人的</td></tr><tr><td>船速</td><td>這個圍籬的船速監控</td><td>按下去開啟「設定船速監控」視窗</td></tr><tr><td>操作</td><td>鈴鐺是通知方式；「設定圍籬」開啟圍籬的名稱、期限、樣式與形狀</td><td>「設定圍籬」改的是全公司共用的那一份</td></tr></tbody></table></div>
+<p>整列變灰，表示這個圍籬已過期或已停用。</p>
+<p>分成兩種設定來記就不會搞混：</p>
+<ul><li>改圍籬本身（按「設定圍籬」或「繪製新區域」）：全公司一起變，存檔時直接填事由。</li><li>改啟用、提醒、船速（直接在清單上改）：只影響自己的船隊，改完要按右下角的「套用變更」才會存。</li></ul>
+</details>
+</article>
+
+<article class="lesson" id="L8-3">
+  <header>
+    <p class="kicker"><span class="no">8-3</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>畫一個新圍籬</h2>
+  </header>
+  <p class="walk-cap">畫一個新圍籬</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-n_01.png" data-hot="38.46 10.47 5.33 3.70">在圍籬清單上方按 <b>繪製新區域</b>。</li>
+      <li data-img="assets/img/w8-n_02.png" data-hot="0.84 21.40 23.33 3.93">跳出「繪製新區域」視窗。點 <b>名稱</b>，填圍籬的名稱。</li>
+      <li data-img="assets/img/w8-n_03.png" data-hot="19.98 61.28 4.18 3.16">名稱填好了。接著加上頂點：按 <b>新增頂點</b>，每按一次多一個頂點。</li>
+      <li data-img="assets/img/w8-n_04.png" data-hot="0.84 65.36 23.33 24.33">加了三個頂點，各自填上緯度與經度，右邊地圖畫出圍籬的範圍。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w8-n_04.png" data-hot="97.77 8.70 1.57 3.46">另一種畫法：點地圖右上的 <b>鉛筆</b>，直接在地圖上依序點出各個頂點。兩種做法可以混用。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w8-n_04.png" data-hot="0.84 32.18 23.33 5.54">像軍演區這種有起迄時間的區域，在 <b>限期</b> 填起始與結束時間，時間到了圍籬會自己停用；不填就是永久有效。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w8-n_04.png" data-hot="94.91 94.38 4.25 3.93">都設好後，按視窗右下的 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-n_05.png" data-mark="38.49 46.57 23.01 5.47" data-fin>跳出「請輸入事由」。填事由再按「儲存」，視窗關閉，圍籬清單多出一列，並顯示最後修改的人與時間。<small>圍籬是全公司共用的，建立後所有人都看得到。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「到離區域監控」按「繪製新區域」</div><div class="see">跳出「繪製新區域」視窗</div></li><li><div class="do">填名稱，再加上頂點：按「新增頂點」逐點填經緯度，或點地圖右上的鉛筆圖示，在地圖上依序點出範圍</div><div class="see">地圖上畫出圍籬的範圍，左邊頂點清單列出每一點的經緯度</div></li><li><div class="do">需要的話設定限期（見下一節），按視窗右下的「儲存」</div><div class="see">跳出「請輸入事由」小視窗</div></li><li><div class="do">填事由，按「儲存」</div><div class="see">視窗關閉；圍籬清單多出一列，並顯示最後修改的人與時間</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-4">
+  <header>
+    <p class="kicker"><span class="no">8-4</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>圍籬的期限</h2>
+  </header>
+  <div class="when"><p>像軍演區這種有起迄時間的區域，可以替圍籬設定限期，時間到了圍籬會自己停用，不必記得回來關。</p></div>
+  <p class="walk-cap">看懂期限圖示</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-p_01.png" data-hot="18.60 44.30 1.50 3.00">每一列的開關旁邊都有期限圖示。<b>綠色時鐘</b> 表示圍籬生效中（沒有設限期的圍籬也是綠色）。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w8-p_01.png" data-hot="18.60 54.85 1.50 3.00"><b>橘色驚嘆號</b> 表示圍籬已過期：啟用開關自動關閉，整列變灰。把滑鼠移到圖示上可以看期限。<small>點黃框，看滑鼠移上去的樣子。</small></li>
+      <li data-img="assets/img/w8-p_02.png" data-mark="14.23 47.11 15.27 9.78" data-fin>出現「圍籬限期」小卡，寫著起迄時間與目前狀態。<small>還沒到起始時間的圍籬，圖示是灰色時鐘。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<p>在「繪製新區域」或「設定圍籬」視窗的「限期」區填起始時間與結束時間即可；不填就是永久有效。圍籬清單上每一列都有期限圖示：</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>圖示</th><th>意思</th></tr></thead><tbody><tr><td>灰色時鐘</td><td>還沒到起始時間</td></tr><tr><td>綠色時鐘</td><td>生效中</td></tr><tr><td>橘色驚嘆號</td><td>已過期，啟用開關自動關閉</td></tr></tbody></table></div>
+<p>滑鼠移到圖示上，會顯示起迄時間與目前狀態。</p>
+</details>
+</article>
+
+<article class="lesson" id="L8-5">
+  <header>
+    <p class="kicker"><span class="no">8-5</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>延長已過期的圍籬</h2>
+  </header>
+  <div class="when"><p>公告延期時，把結束時間往後延，圍籬就會重新生效，不必重畫。</p></div>
+  <p class="walk-cap">延長圍籬的期限</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-e_01.png" data-hot="91.81 54.73 4.46 3.00">以已過期的「軍演區」為例。按那一列的 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="12.73 34.49 11.44 3.23">開啟「設定圍籬」視窗，限期區顯示原本的起迄時間。點 <b>結束時間</b>。</li>
+      <li data-img="assets/img/w8-e_03.png" data-hot="14.85 56.81 1.71 2.93">出現月曆。點新的 <b>結束日期</b>；下面可以選幾點幾分。</li>
+      <li data-img="assets/img/w8-e_04.png" data-hot="22.77 68.44 2.16 3.16">按 <b>套用</b>。</li>
+      <li data-img="assets/img/w8-e_05.png" data-hot="94.91 94.38 4.25 3.93">結束時間換成新的日期了。按視窗右下的 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-e_06.png" data-hot="38.49 46.57 23.01 5.47">跳出「請輸入事由」。點 <b>輸入框</b>，填寫原因。</li>
+      <li data-img="assets/img/w8-e_07.png" data-hot="46.23 55.27 3.52 4.77">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-e_08.png" data-mark="14.02 53.58 82.57 5.31" data-fin>視窗關閉。那個圍籬的啟用開關自動打開，期限圖示變回綠色時鐘，並顯示最後修改的人與時間。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在圍籬清單找到那個已過期的圍籬，按那一列的「設定圍籬」</div><div class="see">開啟「設定圍籬」視窗，限期區顯示原本的起迄時間</div></li><li><div class="do">點結束時間，在月曆選新的日期並按「套用」，再按視窗右下的「儲存」</div><div class="see">跳出「請輸入事由」輸入框</div></li><li><div class="do">填事由，按「儲存」</div><div class="see">視窗關閉；那個圍籬的啟用開關自動打開，期限圖示變成綠色時鐘</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-6">
+  <header>
+    <p class="kicker"><span class="no">8-6</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>修改生效中圍籬的期限</h2>
+  </header>
+  <div class="when"><p>公告的時間改了，直接改圍籬的期限，不用重畫。</p></div>
+  <p class="walk-cap">改結束時間、改起始時間、設為永久</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-v_01.png" data-hot="89.39 62.50 5.78 3.78">以生效中的「軍演區」為例（期限圖示是綠色時鐘）。按那一列的 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-v_02.png" data-hot="12.78 43.41 11.16 4.07">限期區顯示原本的起始時間與結束時間。公告延後結束時，點 <b>結束時間</b>，在月曆選新的日期並按「套用」。</li>
+      <li data-img="assets/img/w8-v_03.png" data-hot="93.41 92.93 5.51 4.94">結束時間換成新的日期了。按視窗右下的 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-v_04.png" data-hot="45.12 56.69 4.56 6.01">填事由，按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-v_05.png" data-hot="89.39 62.50 5.78 3.78">視窗關閉。啟用開關仍是開的，期限圖示仍是綠色時鐘。接著示範改起始時間：再按一次 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-v_06.png" data-hot="1.08 43.41 11.16 4.07">公告整段改期時，點 <b>起始時間</b>，選還沒到的日期並按「套用」。</li>
+      <li data-img="assets/img/w8-v_07.png" data-hot="93.41 92.93 5.51 4.94">起始時間改成明天了。按 <b>儲存</b>，填事由，再按「儲存」。</li>
+      <li data-img="assets/img/w8-v_08.png" data-hot="89.39 62.50 5.78 3.78">啟用開關仍是開的，但期限圖示變成灰色時鐘，表示還沒到起始時間、尚未生效。接著示範改成長期管制：再按一次 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-v_09.png" data-hot="19.51 48.35 4.43 3.97">按限期區的 <b>設為永久</b>。</li>
+      <li data-img="assets/img/w8-v_10.png" data-hot="93.41 92.93 5.51 4.94">起始時間與結束時間都變成「不限」。按 <b>儲存</b>，填事由，再按「儲存」。</li>
+      <li data-img="assets/img/w8-v_11.png" data-mark="18.16 61.05 77.42 6.69" data-fin>期限圖示變回綠色時鐘，圍籬永久生效。<small>三種改法可以只做其中一種；每一次儲存都會寫入變更紀錄。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在圍籬清單按那一列的「設定圍籬」</div><div class="see">開啟「設定圍籬」視窗，限期區顯示原本的起始時間與結束時間</div></li><li><div class="do">改結束時間：點結束時間，在月曆選新的日期並按「套用」，按「儲存」，填事由，再按「儲存」</div><div class="see">視窗關閉；啟用開關仍是開的，期限圖示是綠色時鐘</div></li><li><div class="do">改起始時間：點起始時間，選還沒到的日期並按「套用」，再照樣儲存</div><div class="see">啟用開關仍是開的，期限圖示變成灰色時鐘，表示還沒生效</div></li><li><div class="do">改成長期管制：按限期區的「設為永久」，再照樣儲存</div><div class="see">起始與結束時間都變成「不限」；期限圖示是綠色時鐘</div></li></ol>
+<p>三種改法可以只做其中一種。每一次儲存都會寫入變更紀錄。</p>
+</details>
+</article>
+
+<article class="lesson" id="L8-7">
+  <header>
+    <p class="kicker"><span class="no">8-7</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>修改圍籬的形狀、名稱與樣式</h2>
+  </header>
+  <div class="when"><p>在圍籬清單按那一列的「設定圍籬」，視窗裡可以改：</p></div>
+  <p class="walk-cap">設定圍籬視窗導覽</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-e_01.png" data-hot="91.81 54.73 4.46 3.00">在圍籬清單按那一列的 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="0.84 21.40 23.33 3.93"><b>名稱</b>：直接改這一欄。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="0.84 46.57 23.33 5.54"><b>樣式</b>：線條樣式（實線、虛線、點線、點虛線）、粗細、顏色、透明度，改了右邊地圖會馬上跟著變。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="0.84 65.36 23.33 24.33"><b>頂點清單</b>：每一個頂點的緯度與經度，可以直接改數字；垃圾桶刪除那個頂點。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="19.98 61.28 4.18 3.16"><b>新增頂點</b>：在清單最後多加一個頂點，再填經緯度。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-m_01.png" data-hot="25.00 7.24 75.00 85.22"><b>地圖</b>：紅色圓點是頂點，用滑鼠拖動就能改形狀，左邊的經緯度會跟著更新。右上的鉛筆可以直接在地圖上重畫。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w8-m_01.png" data-mark="94.91 94.38 4.25 3.93" data-fin>改好後按 <b>儲存</b>，填事由，再按「儲存」。圍籬清單那一列會顯示新的名稱與最後修改的人、時間。<small>這裡改的是全公司共用的圍籬，所有人看到的都會變。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ul><li>形狀：在地圖上拖動頂點，左邊頂點清單的經緯度會跟著更新</li><li>名稱：直接改「名稱」欄</li><li>樣式：線條樣式（實線、虛線、點線、點虛線）、粗細、顏色、透明度</li></ul>
+<p>改好後按「儲存」，填事由，再按「儲存」。圍籬清單那一列會顯示新的名稱與最後修改的人、時間。</p>
+</details>
+</article>
+
+<article class="lesson" id="L8-8">
+  <header>
+    <p class="kicker"><span class="no">8-8</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>設定到達與離開提醒</h2>
+  </header>
+  <p class="walk-cap">設定到達提醒</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-r_01.png" data-hot="48.60 54.70 1.45 3.00">以「軍演區」為例。在那一列勾選 <b>到達提醒</b>。</li>
+      <li data-img="assets/img/w8-r_02.png" data-hot="49.93 54.58 2.93 3.23">勾選後，點旁邊的 <b>海浬欄位</b>，填幾海浬前提醒（這裡填 10）。</li>
+      <li data-img="assets/img/w8-r_03.png" data-hot="84.34 77.06 4.46 3.70">那一列左邊出現黃色直線，右上角「監控」的數字加一。按右下角的 <b>套用變更</b>。<small>離開提醒的做法相同。</small></li>
+      <li data-img="assets/img/w8-r_04.png" data-hot="37.80 50.65 24.41 3.93">跳出「套用變更」視窗，列出這次要寫入的變更。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w8-r_05.png" data-hot="57.01 62.36 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w8-r_06.png" data-mark="14.02 53.58 82.57 5.31" data-fin>出現「已套用變更」。提醒維持勾選並顯示填的海浬數。<small>這個設定只對自己的船隊生效。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在圍籬那一列勾選「到達提醒」「離開提醒」，各填幾海浬前提醒</div><div class="see">那一列左邊出現黃色直線，右上角「監控」的數字加一，下方出現未儲存變更</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">出現「已套用變更」；提醒維持勾選並顯示填的海浬數</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-9">
+  <header>
+    <p class="kicker"><span class="no">8-9</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>設定區域內的船速監控</h2>
+  </header>
+  <div class="when"><p>像保育區這種有限速的區域，可以設定船在區域內超速時提醒。</p></div>
+  <p class="walk-cap">設定區域內的船速監控</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-s_01.png" data-hot="72.00 54.50 5.58 3.46">在圍籬那一列按 <b>設定船速監控</b>。</li>
+      <li data-img="assets/img/w8-s_02.png" data-hot="36.26 47.50 27.48 5.77">跳出「設定船速監控」視窗，有區域內、接近時、離開前、離開後四種。把 <b>區域內</b> 的開關打開。</li>
+      <li data-img="assets/img/w8-s_03.png" data-hot="46.62 48.96 4.18 3.70">下面展開「監控條件」，「最高限速」已勾選，有 Warning 與 Critical 兩排。點 <b>Warning 的船速欄位</b>，兩排各填平均船速高於幾節、持續幾分鐘。</li>
+      <li data-img="assets/img/w8-s_04.png" data-hot="58.58 87.07 5.20 3.93">這裡填 Warning 12 節持續 10 分鐘、Critical 15 節持續 5 分鐘。按 <b>確認</b>。</li>
+      <li data-img="assets/img/w8-s_05.png" data-hot="84.34 77.06 4.46 3.70">視窗關閉，那一列的按鈕變成「區域內船速監控 1 項」。按右下角的 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w8-s_06.png" data-hot="37.80 51.66 24.41 3.93">跳出「套用變更」視窗，列出這次要寫入的變更。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w8-s_07.png" data-hot="57.01 63.36 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w8-s_08.png" data-mark="14.02 53.58 82.57 5.31" data-fin>出現「已套用變更」。那一列維持顯示「區域內船速監控 1 項」。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在圍籬那一列按「設定船速監控」</div><div class="see">跳出「設定船速監控」視窗</div></li><li><div class="do">把「區域內」的開關打開</div><div class="see">下面展開「監控條件」，「最高限速」已勾選，有 Warning 與 Critical 兩排</div></li><li><div class="do">兩排各填平均船速高於幾節、持續幾分鐘，按「確認」</div><div class="see">視窗關閉；那一列的按鈕變成「區域內船速監控 1 項」，下方出現未儲存變更</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">出現「已套用變更」；那一列維持顯示「區域內船速監控 1 項」</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-10">
+  <header>
+    <p class="kicker"><span class="no">8-10</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>替自己的船隊停用圍籬</h2>
+  </header>
+  <div class="when"><p>某個圍籬和您負責的船都無關時，可以替自己整個船隊關掉，其他監管人員的船不受影響。</p></div>
+  <p class="walk-cap">替自己的船隊停用圍籬</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-x_01.png" data-hot="16.70 54.20 2.10 4.00">在圍籬清單，把那個圍籬的 <b>啟用開關</b> 關掉。</li>
+      <li data-img="assets/img/w8-x_02.png" data-hot="84.34 77.06 4.46 3.70">那一列變灰。按右下角的 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w8-x_03.png" data-hot="37.80 50.65 24.41 3.93">跳出「套用變更」視窗，列出這次要寫入的變更。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w8-x_04.png" data-hot="57.01 62.36 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w8-x_05.png" data-mark="14.02 53.58 82.57 5.31" data-fin>出現「已套用變更」。那個圍籬的開關維持關閉。<small>只有自己的船隊被關掉，其他監管人員的船不受影響。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「分航段集體設定」→「海上航段」的圍籬清單，把那個圍籬的啟用開關關掉</div><div class="see">那一列變灰；頁尾出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">出現「已套用變更」；那個圍籬的開關維持關閉</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-11">
+  <header>
+    <p class="kicker"><span class="no">8-11</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>圍籬分組：新增分組並放入圍籬</h2>
+  </header>
+  <div class="when"><p>圍籬多了以後，可以依用途（軍演、海盜區等）分組整理。分組是全公司共用的，所有人都看得到。</p></div>
+  <p class="walk-cap">新增分組，把圍籬放進去</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-g_01.png" data-hot="44.21 10.47 3.28 3.70">在圍籬清單上方按 <b>分組</b>。</li>
+      <li data-img="assets/img/w8-g_02.png" data-hot="37.80 46.42 24.41 3.93">跳出「新增分組」視窗。點 <b>組名</b>，填分組的名稱。</li>
+      <li data-img="assets/img/w8-g_03.png" data-hot="58.09 60.28 4.11 4.00">按 <b>新增</b>。</li>
+      <li data-img="assets/img/w8-g_04.png" data-hot="14.02 66.59 82.57 5.00">圍籬清單最下面多一個分組，旁邊寫「0 個」。<small>點黃框繼續，把圍籬放進去。</small></li>
+      <li data-img="assets/img/w8-g_05.png" data-hot="91.81 54.73 4.46 3.00">回到要移動的圍籬，按那一列的 <b>設定圍籬</b>。</li>
+      <li data-img="assets/img/w8-g_06.png" data-hot="0.84 12.32 17.82 4.00">點視窗左上的 <b>組名</b>，改選剛剛新增的分組。</li>
+      <li data-img="assets/img/w8-g_07.png" data-hot="94.91 94.38 4.25 3.93">組名換好了。按視窗右下的 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-g_08.png" data-hot="46.23 55.27 3.52 4.77">填事由，按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-g_09.png" data-mark="14.02 61.28 82.57 10.31" data-fin>圍籬移到那個分組底下，分組的個數變成「1 個」。<small>分組是全公司共用的，所有人都看得到。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在圍籬清單上方按「＋分組」，填組名，按「新增」</div><div class="see">圍籬清單最下面多一個分組，旁邊寫「0 個」</div></li><li><div class="do">把圍籬放進分組：在圍籬那一列按「設定圍籬」，把視窗左上的「組名」改成那個分組，按「儲存」，填事由，再按「儲存」</div><div class="see">圍籬移到那個分組底下，分組的個數加一</div></li></ol>
+</details>
+</article>
+
+<article class="lesson" id="L8-12">
+  <header>
+    <p class="kicker"><span class="no">8-12</span><span>電子圍籬</span><span class="who">監管人員</span></p>
+    <h2>圍籬分組：改組名與刪除分組</h2>
+  </header>
+  <div class="when"><p>分組建好之後，可以改名或刪除。</p></div>
+  <p class="walk-cap">改組名、刪除分組</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w8-g_09.png" data-hot="92.75 61.95 1.53 3.62">改組名：按分組標題右邊的 <b>鉛筆圖示</b>。</li>
+      <li data-img="assets/img/w8-h_02.png" data-hot="37.80 47.50 24.41 3.93">跳出「更改組名」視窗。點 <b>組名</b>，改成新的名稱。</li>
+      <li data-img="assets/img/w8-h_03.png" data-hot="57.95 59.20 4.25 4.00">按 <b>儲存</b>。</li>
+      <li data-img="assets/img/w8-h_04.png" data-hot="94.63 61.97 1.53 3.62">分組標題變成新的名稱，裡面的圍籬不變。接著刪除分組：按標題右邊的 <b>垃圾桶圖示</b>。</li>
+      <li data-img="assets/img/w8-h_05.png" data-hot="46.23 63.43 3.52 4.77">確認訊息寫著裡面有幾個圍籬會移到「未分組」。按 <b>刪除</b>。</li>
+      <li data-img="assets/img/w8-h_06.png" data-mark="14.02 53.27 82.57 5.23" data-fin>分組從清單消失，裡面的圍籬回到「未分組」。<small>刪除分組不會刪掉圍籬，圍籬的啟用狀態與提醒設定也不會變。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">改組名：按分組標題右邊的鉛筆圖示，改好後按「儲存」</div><div class="see">分組標題變成新的名稱，裡面的圍籬不變</div></li><li><div class="do">刪除分組：按分組標題右邊的垃圾桶圖示，確認訊息會寫裡面有幾個圍籬會移到「未分組」，按「刪除」</div><div class="see">分組從清單消失，裡面的圍籬回到「未分組」</div></li></ol>
+<p>刪除分組不會刪掉圍籬，圍籬的啟用狀態與提醒設定也不會變。</p>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st9" data-no="9" data-name="代理授權" data-roles="監管人員">
+
+<article class="lesson" id="L9-1">
+  <header>
+    <p class="kicker"><span class="no">9-1</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>休假或出差前，可以把自己負責的船授權給同事代理。代理授權在「閾值設定」頁的最上方。</p></div>
+  
+  <p>授權出去後，代理人在授權期間可以替那些船調整監控設定，您自己仍然可以照常設定；授權到期或撤銷後，代理人就不能再編輯，但先前設好的內容會保留。</p>
+</article>
+
+<article class="lesson" id="L9-2">
+  <header>
+    <p class="kicker"><span class="no">9-2</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>認識代理授權的畫面</h2>
+  </header>
+  <p class="walk-cap">代理授權導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w9-0.png" data-hot="12.90 11.93 84.66 2.46">代理授權在「閾值設定」頁的最上方。<b>標題列</b> 右邊寫目前有幾筆授權生效中；點標題可以收合或展開。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w9-0.png" data-hot="12.90 28.10 84.66 4.39"><b>授權清單</b>：每一列是一筆授權，寫著狀態、授權者 → 代理人、船舶、期間與事由。「我 → 某人」是您授權出去的；「某人 → 我」是別人授權給您的。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w9-0.png" data-hot="95.82 28.79 1.32 2.93"><b>垃圾桶</b>：提前撤銷這筆授權。只有授權者自己看得到這個圖示。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w9-0.png" data-mark="93.38 16.09 4.18 3.16" data-fin><b>新增授權</b>：把自己負責的船授權給同事代理。<small>授權最長 30 天，到期後自動失效。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>位置</th><th>內容</th><th>怎麼用</th></tr></thead><tbody><tr><td>標題列</td><td>「代理授權」與目前有幾筆生效中</td><td>點標題可以收合或展開</td></tr><tr><td>新增授權</td><td>把自己負責的船授權給同事</td><td>授權最長 30 天，到期後自動失效</td></tr><tr><td>授權清單</td><td>狀態、授權者 → 代理人、船舶、期間、事由</td><td>「我 → 某人」是您授權出去的；「某人 → 我」是別人授權給您的</td></tr><tr><td>垃圾桶</td><td>提前撤銷這筆授權</td><td>只有授權者自己看得到</td></tr></tbody></table></div>
+</details>
+</article>
+
+<article class="lesson" id="L9-3">
+  <header>
+    <p class="kicker"><span class="no">9-3</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>只授權指定的船</h2>
+  </header>
+  <p class="walk-cap">把一艘船授權給同事</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w9-0.png" data-hot="93.38 16.09 4.18 3.16">在代理授權區按 <b>新增授權</b>。</li>
+      <li data-img="assets/img/w9-a_02.png" data-hot="50.28 33.49 11.92 4.39">跳出「新增代理授權」視窗，授權者是您自己。點 <b>代理人</b>，選一位同事。</li>
+      <li data-img="assets/img/w9-a_03.png" data-hot="37.80 42.96 24.41 4.39">代理人選好了。「船舶範圍」預設是「授權者全部船」。點 <b>船舶範圍</b>，改選要交出去的那艘船。</li>
+      <li data-img="assets/img/w9-a_04.png" data-hot="37.55 49.19 24.93 9.01">船舶範圍換成那艘船，「授權者全部船」消失。確認 <b>起迄時間</b>（預設是現在起一天），要改就點進去選。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w9-a_05.png" data-hot="37.80 61.43 24.41 4.00">點 <b>事由</b>，填寫原因。</li>
+      <li data-img="assets/img/w9-a_06.png" data-hot="55.96 73.21 6.24 3.93">按 <b>建立授權</b>。</li>
+      <li data-img="assets/img/w9-a_07.png" data-mark="12.90 28.10 84.66 4.39" data-fin>視窗關閉。代理授權清單多一列，狀態「生效中」，寫著授權者、代理人、船舶、期間與事由；生效中的筆數加一。</li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在代理授權區按「新增授權」</div><div class="see">跳出「新增代理授權」視窗</div></li><li><div class="do">「代理人」選一位同事；在「船舶範圍」選要交出去的船</div><div class="see">船舶範圍出現那艘船的名稱，原本預帶的「授權者全部船」消失</div></li><li><div class="do">確認起迄時間（預設是現在起一天），填事由，按「建立授權」</div><div class="see">視窗關閉；代理授權清單多一列，狀態「生效中」，寫著授權者、代理人、船舶、期間與事由</div></li></ol>
+<p>授權的期限最長 30 天，到期後自動失效。建立授權會寫入變更紀錄。</p>
+</details>
+</article>
+
+<article class="lesson" id="L9-4">
+  <header>
+    <p class="kicker"><span class="no">9-4</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>提前撤銷代理授權</h2>
+  </header>
+  <div class="when"><p>提前回來時，把授權出去的船收回來，不必等授權到期。</p></div>
+  <p class="walk-cap">提前撤銷授權</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w9-a_07.png" data-hot="95.82 28.79 1.32 2.93">在代理授權清單找到自己授權出去的那一筆（寫著「我 → 代理人」），按最右邊的 <b>垃圾桶圖示</b>。</li>
+      <li data-img="assets/img/w9-b_02.png" data-hot="57.25 56.97 4.95 4.00">跳出「撤銷代理授權」視窗，寫明授權給誰、哪艘船、到什麼時候。確認無誤後按 <b>撤銷</b>。</li>
+      <li data-img="assets/img/w9-b_03.png" data-mark="12.90 24.94 84.66 7.54" data-fin>視窗關閉，那筆授權從清單消失，生效中的筆數減一。<small>撤銷後代理人馬上不能再編輯這艘船；代理人先前設好的內容會保留。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「閾值設定」，看頁面最上方的「代理授權」清單</div><div class="see">自己授權出去的那一筆寫著「我 → 代理人」、船名、起迄時間與事由，最右邊有垃圾桶圖示</div></li><li><div class="do">按那一筆的垃圾桶圖示</div><div class="see">跳出「撤銷代理授權」視窗，寫明授權給誰、哪艘船、到什麼時候</div></li><li><div class="do">按「撤銷」</div><div class="see">視窗關閉，那筆授權從清單消失，生效中的筆數減一</div></li></ol>
+<p>撤銷後，代理人馬上看不到這艘船，也不能再編輯；代理人先前替這艘船設好的內容會保留。撤銷會寫入變更紀錄。</p>
+</details>
+</article>
+
+<article class="lesson" id="L9-5">
+  <header>
+    <p class="kicker"><span class="no">9-5</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>當代理人：替被授權的船調整設定</h2>
+  </header>
+  <div class="when"><p>同事把船授權給您之後，在授權期間您可以替那艘船調整監控設定。</p></div>
+  <p class="walk-cap">當代理人：找到被授權的船</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w9-c_01.png" data-hot="12.90 28.10 84.66 3.77">同事把船授權給您之後，「閾值設定」最上面的代理授權清單會有一筆 <b>「授權者 → 我」</b>，寫著船名與期間，狀態「生效中」。這一筆沒有垃圾桶，只有授權者能撤銷。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w9-c_01.png" data-hot="27.30 43.34 9.31 5.16">點 <b>單船設定</b> 頁籤。</li>
+      <li data-img="assets/img/w9-c_02.png" data-hot="17.40 52.10 11.35 3.98">點 <b>船舶</b> 下拉選單。在自己原本的船後面，多了被授權的那艘船，選它。</li>
+      <li data-img="assets/img/w9-c_03.png" data-mark="12.17 57.35 86.12 7.70" data-fin>選到被授權的船了。接下來照第 7 章的做法設定（門檻、通知方式、圍籬提醒、漂航圈、手動錨位等），和設定自己的船相同。<small>變更紀錄的操作者會寫您（代理人）的名字，不是授權者。授權到期或被撤銷後，這艘船會從下拉選單消失。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">點「閾值設定」，看最上面的「代理授權」清單</div><div class="see">有一筆「授權者 → 我」，寫著船名與期間，狀態「生效中」（這一筆沒有垃圾桶，只有授權者能撤銷）</div></li><li><div class="do">點「單船設定」頁籤，打開「船舶」下拉</div><div class="see">在自己原本的船後面，多了被授權的那艘船</div></li><li><div class="do">選那艘船，照第 7 章的做法設定（圍籬提醒、漂航圈、手動錨位等）</div><div class="see">和設定自己的船相同</div></li></ol>
+<p>變更紀錄的操作者會寫您（代理人）的名字，不是授權者。</p>
+</details>
+</article>
+
+<article class="lesson" id="L9-6">
+  <header>
+    <p class="kicker"><span class="no">9-6</span><span>代理授權</span><span class="who">監管人員</span></p>
+    <h2>當代理人：新增限期與圍籬船速監控</h2>
+  </header>
+  <div class="when"><p>代理期間，限期設定與圍籬的船速監控也可以替被授權的船設定，做法和設定自己的船相同。</p></div>
+  <p class="walk-cap">替被授權的船新增限期、設圍籬船速監控</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w9-p_01.png" data-hot="17.36 12.35 11.30 3.70">在「單船設定」點 <b>船舶</b> 下拉選單，選被授權的那艘船。</li>
+      <li data-img="assets/img/w9-p_02.png" data-hot="93.46 31.17 1.50 2.81">下方顯示那艘船的設定。先新增限期：點航線偏移右邊的 <b>月曆圖示</b>。</li>
+      <li data-img="assets/img/w9-p_03.png" data-hot="21.19 50.76 5.01 3.46">展開「限期設定」。點 <b>Warning 門檻</b>，填限期內要用的數值（這裡填 1.6），起迄時間用預設的一天，再填事由。</li>
+      <li data-img="assets/img/w9-p_04.png" data-hot="92.55 51.26 3.41 2.95">都填好了。按 <b>新增限期</b>。</li>
+      <li data-img="assets/img/w9-p_05.png" data-hot="12.98 29.23 84.48 40.60">限期清單多一筆「生效中」，門檻下方出現「限期設定生效中」並寫出起迄時間，項目的標籤變成「限期」。<small>點黃框繼續，往下設圍籬的船速監控。</small></li>
+      <li data-img="assets/img/w9-p_06.png" data-hot="63.01 55.80 5.53 3.24">在圍籬清單找到要設的圍籬，按那一列的 <b>設定船速監控</b>。</li>
+      <li data-img="assets/img/w9-p_07.png" data-hot="36.29 50.97 27.42 5.40">把 <b>區域內</b> 的開關打開，填 Warning 與 Critical 的限速與持續時間。</li>
+      <li data-img="assets/img/w9-p_08.png" data-hot="58.56 81.35 5.18 3.67">這裡填 Warning 12 節持續 10 分鐘、Critical 15 節持續 5 分鐘。按 <b>確認</b>。</li>
+      <li data-img="assets/img/w9-p_09.png" data-hot="84.38 67.10 4.45 3.46">那一列的按鈕變成「區域內船速監控 1 項」。按右下角的 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w9-p_10.png" data-hot="37.82 51.55 24.36 3.67">視窗寫明這次改的是哪艘船、哪個圍籬。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w9-p_11.png" data-hot="56.99 62.49 5.18 3.74">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w9-p_12.png" data-mark="13.99 55.00 82.60 4.97" data-fin>那一列維持顯示「區域內船速監控 1 項」；下方的變更紀錄多了兩筆，操作者是您（代理人）的名字。<small>授權到期後，設好的限期與船速監控會保留，由原本的監管人員接手。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">在「單船設定」的船舶下拉選被授權的那艘船</div><div class="see">下方顯示那艘船的設定</div></li><li><div class="do">點航線偏移右邊的月曆圖示，填限期的門檻與事由，按「新增限期」</div><div class="see">限期清單多一筆「生效中」；項目的標籤變成「限期」</div></li><li><div class="do">在圍籬清單按那一列的「設定船速監控」，打開「區域內」，填 Warning 與 Critical 的限速，按「確認」</div><div class="see">那一列的按鈕變成「區域內船速監控 1 項」；右下角出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">出現「已套用變更」；按鈕維持「區域內船速監控 1 項」</div></li></ol>
+<p>變更紀錄的操作者會寫您（代理人）的名字。授權到期後，您設好的限期與船速監控會保留，由原本的監管人員接手。</p>
+</details>
+</article>
+
+</section>
+
+<section class="station" id="st10" data-no="10" data-name="主管：全船隊設定" data-roles="主管">
+
+<article class="lesson" id="L10-1">
+  <header>
+    <p class="kicker"><span class="no">10-1</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>這一章在做什麼</h2>
+  </header>
+  <div class="when"><p>主管除了有監管人員的所有功能，還可以設定全公司所有船共用的門檻，並查看每位監管人員替自己船隊設了什麼。</p></div>
+  
+  
+</article>
+
+<article class="lesson" id="L10-2">
+  <header>
+    <p class="kicker"><span class="no">10-2</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>認識主管的畫面</h2>
+  </header>
+  <div class="when"><p>主管登入後，「分航段集體設定」的航段頁籤下面多一排「套用對象」：</p></div>
+  <p class="walk-cap">主管畫面導覽：點黃框，一塊一塊看</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-0.png" data-hot="13.01 19.55 84.45 6.08">主管登入後，「分航段集體設定」的航段頁籤下面多一排 <b>套用對象</b>，決定現在看的、改的是誰的設定。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-0.png" data-hot="19.04 21.00 10.30 2.80"><b>全船隊預設</b>：全公司所有船共用的門檻。主管可以修改。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-0.png" data-hot="29.67 20.48 25.42 3.93"><b>依監管人員的船隊</b>：選一位監管人員，查看他替自己船隊設了什麼。只能看、不能改。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-0.png" data-hot="12.17 11.86 86.12 7.70"><b>航段頁籤</b>：和監管人員的畫面相同，海上航段、錨泊&漂航、進/出港各有自己的監控項目。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-0.png" data-mark="13.01 30.79 84.45 11.86" data-fin>每個項目名稱後面的標籤寫著目前的數值從哪裡來：「全船隊初始預設」是系統原本的數值；主管改過之後會變成「全船隊預設」。<small>監管人員沒有另外設定的船，都照全船隊的數值判斷警報。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>套用對象</th><th>用途</th></tr></thead><tbody><tr><td>全船隊預設</td><td>設定全公司所有船共用的門檻</td></tr><tr><td>依監管人員的船隊</td><td>查看某位監管人員替自己船隊設了什麼，只能看、不能改</td></tr></tbody></table></div>
+<p>每個監控項目名稱後面的標籤，寫著目前的數值從哪裡來：「全船隊初始預設」是系統原本的數值；主管改過之後會變成「全船隊預設」。</p>
+</details>
+</article>
+
+<article class="lesson" id="L10-3">
+  <header>
+    <p class="kicker"><span class="no">10-3</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>設定全船隊的門檻</h2>
+  </header>
+  <div class="when"><p>「套用對象」選「全船隊預設」，再選航段：</p></div>
+  <p class="walk-cap">修改全船隊的門檻</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-0.png" data-hot="19.04 21.00 10.30 2.80">「套用對象」維持 <b>全船隊預設</b>，航段選要改的那一個（這裡是海上航段）。</li>
+      <li data-img="assets/img/w10-b_02.png" data-hot="20.57 36.72 4.18 3.70">以航線偏移為例。點 <b>Warning 門檻</b>，改成新的數值（這裡把 1.5 改成 1.6）。</li>
+      <li data-img="assets/img/w10-b_03.png" data-hot="84.34 49.65 4.46 3.70">改好後，按右下角的 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w10-b_04.png" data-hot="37.80 52.50 24.41 3.93">「套用變更」視窗寫明這次改的是「全船隊」。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w10-b_05.png" data-hot="57.01 64.20 5.20 4.00">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w10-b_06.png" data-mark="13.01 45.88 84.45 11.86" data-fin>出現「已套用變更」後，航線偏移的標籤變成「全船隊預設」，Warning 門檻是新的數值。<small>這個數值對所有沒有另外設定的船生效。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>航段</th><th>可以設定的項目</th></tr></thead><tbody><tr><td>海上航段</td><td>航線偏移、速度異常、電子圍籬的提醒與船速監控</td></tr><tr><td>錨泊&amp;漂航</td><td>錨泊圈的半徑、漂航的判定標準（平均船速低於幾節、持續幾分鐘）、漂航圈的警示範圍</td></tr><tr><td>進/出港</td><td>到離港監控</td></tr></tbody></table></div>
+<p>操作方式和第 5 章相同：改數值，按「套用變更」，填事由，按「確定」。套用變更視窗會寫明這次改的是「全船隊」。</p>
+<p>全船隊的門檻是所有船的基本標準。監管人員沒有另外設定的船，都會照這裡的數值判斷警報。</p>
+</details>
+</article>
+
+<article class="lesson" id="L10-4">
+  <header>
+    <p class="kicker"><span class="no">10-4</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>全船隊的其他門檻在哪裡改</h2>
+  </header>
+  <div class="when"><p>航線偏移、速度異常在「海上航段」。其他項目要換航段：</p></div>
+  <p class="walk-cap">其他航段的門檻在哪裡改</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-t_01.png" data-hot="24.11 12.11 14.68 3.56">航線偏移、速度異常在「海上航段」。錨泊與漂航的門檻要換航段：點 <b>錨泊&漂航</b>。</li>
+      <li data-img="assets/img/w10-t_02.png" data-hot="12.98 21.90 84.48 21.70"><b>漂航圈</b>：上面是漂航判定標準（平均船速低於幾節、持續幾分鐘才算漂航），下面是警示範圍（離開圓心幾海浬、持續幾分鐘）。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-t_02.png" data-hot="12.98 43.60 84.48 10.47"><b>錨泊圈</b>：船離開錨位超過幾海浬、持續幾分鐘就提醒，分 Warning 與 Critical 兩層。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-t_02.png" data-hot="39.11 12.11 14.02 3.56">到離港的門檻在第三個航段：點 <b>進/出港</b>。</li>
+      <li data-img="assets/img/w10-t_03.png" data-mark="12.98 27.38 84.48 10.40" data-fin><b>到離港監控</b>：船距離港口幾海浬時提醒。<small>每個航段的改法都一樣：改數值，按「套用變更」，填事由，按「確定」。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>要改的項目</th><th>在哪個航段</th><th>可以改什麼</th></tr></thead><tbody><tr><td>漂航圈</td><td>錨泊&amp;漂航</td><td>漂航判定標準（平均船速低於幾節、持續幾分鐘才算漂航），以及警示範圍（離開圈心幾海浬、持續幾分鐘）</td></tr><tr><td>錨泊圈</td><td>錨泊&amp;漂航</td><td>船離開錨位幾海浬、持續幾分鐘就提醒</td></tr><tr><td>到離港監控</td><td>進/出港</td><td>船距離港口剩幾海浬時提醒</td></tr></tbody></table></div>
+<p>每個航段的改法都一樣：改數值，按「套用變更」，填事由，按「確定」。</p>
+</details>
+</article>
+
+<article class="lesson" id="L10-5">
+  <header>
+    <p class="kicker"><span class="no">10-5</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>調整全船隊的通知方式</h2>
+  </header>
+  <div class="when"><p>要替整個船隊統一調整警報的通知管道（Mail、LINE）時使用。</p></div>
+  <p class="walk-cap">把全船隊的通知方式改成只用 Mail</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-n_01.png" data-hot="95.27 29.23 1.36 2.67">「套用對象」維持「全船隊預設」。以航線偏移為例，按項目右邊的 <b>鈴鐺</b>。</li>
+      <li data-img="assets/img/w10-n_02.png" data-hot="25.40 37.45 3.05 2.30">下方展開「通知方式」，Mail 和 LINE 都有勾。只想留 Mail 時，取消 <b>LINE</b>。</li>
+      <li data-img="assets/img/w10-n_03.png" data-hot="84.38 83.98 4.45 3.29">LINE 的勾取消後，把頁面往下捲到最下面，右下角出現「1 筆未儲存變更」。按 <b>套用變更</b>。</li>
+      <li data-img="assets/img/w10-n_04.png" data-hot="37.82 53.05 24.36 3.49">視窗寫明這次改的是「全船隊｜航線偏移：通知 Mail」。點 <b>事由</b> 輸入框，填寫原因。</li>
+      <li data-img="assets/img/w10-n_05.png" data-hot="56.99 63.45 5.18 3.56">按 <b>確定</b>。</li>
+      <li data-img="assets/img/w10-n_06.png" data-mark="12.98 27.38 84.48 15.33" data-fin>通知方式維持 Mail 有勾、LINE 沒勾，項目的標籤變成「全船隊預設」。<small>這個設定對所有沒有另外設定通知方式的船生效。Mail 和 LINE 至少要留一種。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">「套用對象」維持「全船隊預設」，按項目右邊的鈴鐺</div><div class="see">下方展開「通知方式」，Mail 和 LINE 都有勾</div></li><li><div class="do">取消不要的那一種，例如 LINE</div><div class="see">LINE 變成沒勾；右下角出現「1 筆未儲存變更」</div></li><li><div class="do">按「套用變更」，填事由，按「確定」</div><div class="see">套用視窗寫明這次改的是「全船隊」；套用後項目的標籤變成「全船隊預設」</div></li></ol>
+<p>這個設定對所有沒有另外設定通知方式的船生效。Mail 和 LINE 至少要留一種。</p>
+</details>
+</article>
+
+<article class="lesson" id="L10-6">
+  <header>
+    <p class="kicker"><span class="no">10-6</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>替全船隊設定圍籬的提醒與船速監控</h2>
+  </header>
+  <div class="when"><p>「套用對象」選「全船隊預設」、航段選「海上航段」，在「到離區域監控」的圍籬清單操作。勾選到達與離開提醒、設定船速監控的方式，和第 8 章相同；這裡設的內容對全船隊生效。</p></div>
+  <p class="walk-cap">全船隊的圍籬提醒與船速監控在哪裡設</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-f_01.png" data-hot="48.61 19.71 23.10 4.65">「套用對象」選「全船隊預設」、航段選「海上航段」，往下捲到「到離區域監控」的圍籬清單。<b>到達提醒、離開提醒</b>：勾選後填幾海浬。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-f_01.png" data-hot="71.71 19.71 11.86 4.65"><b>船速</b>：按「設定船速監控」，設定船在圍籬內、接近時或離開後的限速。做法和第 8 章相同。<small>點黃框看下一個區塊。</small></li>
+      <li data-img="assets/img/w10-f_01.png" data-mark="84.38 64.00 4.45 3.29" data-fin>改完後按右下角的 <b>套用變更</b>，填事由，按「確定」。<small>在這裡設的內容對全船隊生效；監管人員替自己船隊或單一船舶另外設的，會以他們自己的為準。</small></li>
+    </ol>
+  </div>
+  
+</article>
+
+<article class="lesson" id="L10-7">
+  <header>
+    <p class="kicker"><span class="no">10-7</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>清除全船隊的設定</h2>
+  </header>
+  <div class="when"><p>要把全船隊在某個航段另外設的門檻整個清掉，回到系統的初始預設：</p></div>
+  <p class="walk-cap">清除全船隊在這個航段的設定</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-d_01.png" data-hot="89.33 49.65 8.12 3.70">「套用對象」維持「全船隊預設」，進要清除的航段，按右下角的 <b>清除此航段所有設定</b>。</li>
+      <li data-img="assets/img/w10-d_02.png" data-hot="38.49 62.82 23.01 5.47">確認框列出哪些項目會改成沿用「全船隊初始預設」，請先看清楚。點 <b>事由</b> 輸入框填寫原因（可不填）。</li>
+      <li data-img="assets/img/w10-d_03.png" data-hot="46.23 71.52 3.52 4.77">按 <b>清除</b>。</li>
+      <li data-img="assets/img/w10-d_04.png" data-mark="13.01 45.88 84.45 11.86" data-fin>出現「已清除設定」後，那些項目的標籤變回「全船隊初始預設」，數值變回初始值。<small>這個動作會影響所有沒有另外設定的船。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">「套用對象」維持「全船隊預設」，進那個航段，按頁尾的「清除此航段所有設定」</div><div class="see">跳出確認框，列出哪些項目會改成沿用「全船隊初始預設」</div></li><li><div class="do">填事由（可不填），按「清除」</div><div class="see">出現「已清除設定」；那些項目的標籤變成「全船隊初始預設」，數值變回初始值</div></li></ol>
+<div class="note"><b>注意</b>這個動作會影響所有沒有另外設定的船，按之前請先看確認框列出的內容。</div>
+</details>
+</article>
+
+<article class="lesson" id="L10-8">
+  <header>
+    <p class="kicker"><span class="no">10-8</span><span>主管：全船隊設定</span><span class="who">主管</span></p>
+    <h2>查看監管人員的船隊設定</h2>
+  </header>
+  <p class="walk-cap">查看某位監管人員的船隊設定</p>
+<div class="walk">
+    <ol class="steps">
+      <li data-img="assets/img/w10-e_01.png" data-hot="29.67 21.00 14.50 2.80">「套用對象」點 <b>依監管人員的船隊</b>。</li>
+      <li data-img="assets/img/w10-e_02.png" data-hot="44.63 20.48 10.46 3.93">點旁邊的 <b>下拉選單</b>，選一位監管人員。</li>
+      <li data-img="assets/img/w10-e_03.png" data-hot="13.98 36.57 82.64 3.93">顯示這位監管人員替自己船隊設的數值。輸入框是灰色的、不能輸入；頁尾的「放棄變更」「套用變更」「清除此航段所有設定」三個按鈕也不會出現。<small>點黃框，往下看圍籬清單。</small></li>
+      <li data-img="assets/img/w10-e_04.png" data-hot="13.98 5.39 82.64 8.01">圍籬清單上方的「全部啟用」「全部停用」「繪製新區域」「分組」按鈕不會出現，只剩下顯示篩選。<small>點黃框繼續。</small></li>
+      <li data-img="assets/img/w10-e_04.png" data-mark="78.03 22.17 13.53 5.31" data-fin>船速欄的按鈕變成「查看船速監控」，「設定圍籬」按鈕不會出現，啟用開關與提醒的勾選也不能切換。<small>看完後把「套用對象」切回「全船隊預設」，輸入框與按鈕就會恢復。</small></li>
+    </ol>
+  </div>
+  <details class="textver"><summary>文字版步驟與補充說明</summary>
+<ol class="tsteps"><li class="hd"><div class="do">操作</div><div class="see">畫面會出現</div></li><li><div class="do">「套用對象」選「依監管人員的船隊」，在旁邊的下拉選一位監管人員</div><div class="see">顯示這位監管人員替自己船隊設的數值；輸入框不能輸入，頁尾的「放棄變更」「套用變更」「清除此航段所有設定」三個按鈕不會出現</div></li><li><div class="do">往下看「到離區域監控」的圍籬清單</div><div class="see">「全部啟用」「全部停用」「繪製新區域」「分組」與「設定圍籬」按鈕不會出現；船速欄的按鈕是「查看船速監控」；啟用開關與提醒的勾選不能切換</div></li></ol>
+<p>看完後把「套用對象」切回「全船隊預設」，輸入框與按鈕就會恢復。</p>
+</details>
+</article>
+
+</section>
+
+</main>
+<script src="assets/manual.js"></script>
+</body>
+</html>
