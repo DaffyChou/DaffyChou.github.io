@@ -124,6 +124,7 @@ article.lesson > header, article.lesson > .takeaway, article.lesson > .analogy {
 .kicker .no { font-size: 1.5rem; font-weight: 700; color: var(--track); line-height: 1; letter-spacing: 0.02em; }
 .kicker .mins { margin-left: auto; color: var(--ink-3); }
 h1, h2, h3, h4 { line-height: 1.35; margin: 0; }
+.lesson > h4 { font-size: 1.0625rem; margin: 2rem 0 0.5rem; }    /* 一個小節裡再分的小標題（5-9 的休息時數） */
 article.lesson h2, section.view h2 { font-size: 2rem; letter-spacing: 0.01em; margin-bottom: 0.75rem; }
 .lede { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 1.5rem; }
 /* 課文的一般段落用 :where()，讓各種方塊（工程師筆記、小測驗…）自己的間距設定優先 */

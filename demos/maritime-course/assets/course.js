@@ -43,9 +43,10 @@
      第 5 版：4-2 的第二題換了題目，舊的作答清掉。
      第 6 版：第 4 站插入 4-4 AIS 的訊息類型和航行狀態，原本的 4-4 順延成 4-5。
      第 7 版：第 2 站插入 2-7 船的樓層，原本的 2-7 機艙順延成 2-8。
-     data-edition 不是 full 的版本是從第 7 版才開始有的，進度存在另一個位置，上面這些搬移對它沒有作用。
+     第 8 版：第 5 站插入 5-4 天氣怎麼看，原本的 5-4 到 5-7 順延成 5-5 到 5-8。第 5 站的課號各版本都一樣，所以這一段各版本都要做。
+     data-edition 不是 full 的版本是從第 7 版才開始有的，進度存在另一個位置，第 7 版以前的搬移對它沒有作用。
      以後再插課要加搬移時注意：各版本的課號可能不同，搬移要照版本分開寫。 */
-  var REV = 7;
+  var REV = 8;
   if ((state.rev || 0) < REV) {
     var hadData = Object.keys(state.done).length || Object.keys(state.quiz).length || Object.keys(state.myth).length;
     var mvLesson = function (from, to) {                                 // 整課搬：已讀、小測驗、常見誤解、上次讀到哪
@@ -78,6 +79,7 @@
     if (rev0 < 5) mvKey('quiz', 'L4-2-q2', null);
     if (rev0 < 6) mvLesson('L4-4', 'L4-5');
     if (rev0 < 7) mvLesson('L2-7', 'L2-8');
+    if (rev0 < 8) { mvLesson('L5-7', 'L5-8'); mvLesson('L5-6', 'L5-7'); mvLesson('L5-5', 'L5-6'); mvLesson('L5-4', 'L5-5'); }
     state.rev = REV;
     if (hadData && !PRINT) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 忽略 */ } }
   }

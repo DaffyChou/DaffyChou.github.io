@@ -300,12 +300,12 @@
       <tr><td>2　認識一艘船</td><td>船的種類、船上每個部位和樓層、船有多大、油怎麼燒</td><td class="num">55 分鐘</td></tr>
       <tr><td>3　跟著船走一趟</td><td>一個航次怎麼算、貨櫃輪的 loop、海上的一天、到港後發生的事</td><td class="num">40 分鐘</td></tr>
       <tr><td>4　資料從哪裡來</td><td>船報、AIS、感測器三種資料，還有最容易出錯的「時間」</td><td class="num">40 分鐘</td></tr>
-      <tr><td>5　岸上的人在煩惱什麼</td><td>油、準時、安全、法規、人。每個煩惱對應一組系統功能</td><td class="num">45 分鐘</td></tr>
+      <tr><td>5　岸上的人在煩惱什麼</td><td>油、準時、天氣、安全、法規、人。每個煩惱對應一組系統功能</td><td class="num">65 分鐘</td></tr>
       <tr><td>6　變成系統設計</td><td>資料骨架、十個一定會踩的坑</td><td class="num">15 分鐘</td></tr>
     </tbody>
   </table>
   </div>
-  <p>全部讀完大約三個半小時。建議分三次：第 1、2 站一次，第 3、4 站一次，第 5、6 站加結業測驗一次。</p>
+  <p>全部讀完將近四小時。建議分三次：第 1、2 站一次，第 3、4 站一次，第 5、6 站加結業測驗一次。</p>
   <p>教材跟著一艘散裝貨輪走，因為它的流程最單純。貨櫃輪的規則常常不一樣，遇到這種地方，課文裡會有一塊「換成貨櫃輪」；各種船的差別也整理在速查卡的「船種對照」。</p>
 
   <aside class="eng">
@@ -3623,7 +3623,156 @@
   <p class="takeaway">ETA 要標明來源；每次預測都留下來，才知道估得準不準。</p>
 </article>
 
-<article class="lesson" id="L5-4" data-mins="7">
+<article class="lesson" id="L5-4" data-mins="8">
+  <header>
+    <h2>天氣怎麼看？風、浪和海流</h2>
+    <p class="lede">讀完這課，你看得懂氣象畫面上的風級、浪高和海流，也知道這些數字是預報，不是船上量到的。</p>
+  </header>
+
+  <div class="scene">
+    <p>先鋒輪回程的第 9 天。戰情室跳出一則警報：「惡劣海況預警，浪高 4.2 公尺。」</p>
+    <p>船務點進去看，風只有 5 級，不算大。他皺起眉頭：風不大，浪怎麼會這麼高？</p>
+  </div>
+
+  <p>天氣會影響前面三課的每一件事：頂著風浪走，船變慢、油燒得多、到港時間往後延。風浪再大一點，就是安全問題。所以岸上的畫面幾乎都會放天氣，新人第一步是看懂上面的三樣東西：風、浪、海流。</p>
+
+  <h3>風：用「級」來說</h3>
+  <p>海上說風有多大，習慣用<strong>蒲福風級</strong>，從 0 級到 12 級。它是把風速分段，每一段給一個級數。下面幾級最常遇到：</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>風級</th><th>名稱</th><th>風速（節）</th><th>為什麼要記得它</th></tr></thead>
+    <tbody>
+      <tr><td>3 級</td><td>微風</td><td class="num">7 到 10</td><td>平常的好天氣</td></tr>
+      <tr><td>6 級</td><td>強風</td><td class="num">22 到 27</td><td>海面開始出現大浪</td></tr>
+      <tr><td>7 級</td><td>疾風</td><td class="num">28 到 33</td><td>中央氣象署用 7 級風的範圍來畫颱風的暴風圈</td></tr>
+      <tr><td>8 級</td><td>大風</td><td class="num">34 到 40</td><td>國際上從這一級開始發大風警報</td></tr>
+      <tr><td>10 級</td><td>狂風</td><td class="num">48 到 55</td><td>船長遇到卻沒收到警報時，依國際公約必須通報</td></tr>
+      <tr><td>12 級</td><td>颶風</td><td class="num">64 以上</td><td>颱風中心附近的風</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>畫面上通常有兩個風速：<strong>平均風</strong>和<strong>陣風</strong>。風級只看平均風。陣風是短時間內最大的那一下，靠碼頭、吊貨的時候，它比平均風更要緊。</p>
+
+  <h3>浪：有兩種，要分開看</h3>
+  <figure class="fig">
+    <div class="scrollx">
+    <svg viewBox="0 0 820 250" role="img" aria-label="左邊是遠方的風暴，它產生的湧浪又長又規則，一路傳到右邊的船。船所在的地方另外有當地的風，吹出又短又亂的風浪。兩種浪疊在一起，才是船實際遇到的浪。">
+      <rect width="820" height="250" fill="#fff"/>
+      <rect x="0" y="150" width="820" height="100" class="water"/>
+      <circle cx="92" cy="74" r="40" fill="none" stroke="#13233b" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path d="M92 50a24 24 0 1 1-24 24M92 62a12 12 0 1 1-12 12" class="ln"/>
+      <text x="92" y="134" class="tb mid">遠方的風暴</text>
+      <path d="M150 150q32-34 64 0t64 0t64 0t64 0t64 0t64 0" stroke="#b4136c" stroke-width="2.5" fill="none"/>
+      <path d="M170 98H470" class="arrm"/>
+      <text x="320" y="88" class="tb mid tm">湧浪：從遠方傳過來</text>
+      <text x="320" y="196" class="t mid">又長又規則，風停了它還在</text>
+      <path d="M560 150l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12l9-12l9 12" class="ln"/>
+      <path d="M636 138h76l14-18h-104z" class="hullf"/><rect x="650" y="104" width="22" height="16" class="whitef"/>
+      <path d="M786 60L716 96" class="arr"/>
+      <text x="700" y="50" class="tb mid">當地的風</text>
+      <text x="668" y="196" class="t mid">風浪：這裡的風吹出來的</text>
+      <text x="668" y="216" class="t mid">又短又亂，風停就消</text>
+    </svg>
+    </div>
+    <figcaption>船實際遇到的，是兩種浪疊在一起。場景裡風只有 5 級、浪卻有 4.2 公尺，就是因為大部分是遠方傳來的湧浪。</figcaption>
+  </figure>
+  <p>畫面上的<strong>浪高</strong>，指的是「有義波高」：把一段時間裡最高的三分之一的浪拿來平均。這個數字接近有經驗的船員用眼睛估的浪高，氣象預報說的浪高也是它。實際碰到的最大一個浪，可以到它的 1.6 到 2 倍。</p>
+  <p>浪高也可以換成 0 到 9 級的<strong>海況等級</strong>。常用的分界是：2.5 公尺以上算大浪（5 級），4 公尺以上算巨浪（6 級），6 公尺以上是 7 級。中文名稱各單位翻得不一樣，認公尺數比較保險。</p>
+  <p>當地風不大，湧浪卻一直變高，常常代表遠方有颱風或風暴正在靠近。湧浪通常比颱風本身早一兩天到。</p>
+
+  <h3>方向：風和浪說「從哪來」，海流說「往哪去」</h3>
+  <figure class="fig">
+    <div class="scrollx">
+    <svg viewBox="0 0 820 260" role="img" aria-label="一艘船的俯視圖。左上方的箭頭指向船，代表風從西北方吹過來，風向寫 315 度。船的右上方有一個從船指出去的箭頭，代表海流往東北方流過去，流向寫 45 度。">
+      <rect width="820" height="260" fill="#fff"/>
+      <path d="M410 80l22 42v84h-44v-84z" class="hullf"/>
+      <text x="410" y="230" class="ts mid">船（俯視，船頭朝上）</text>
+      <path d="M272 30L374 118" class="arr"/>
+      <text x="52" y="46" class="tb">風從西北來</text>
+      <text x="52" y="68" class="t">寫成「風向 315°」</text>
+      <text x="52" y="90" class="ts">箭頭的起點才是 315°</text>
+      <path d="M446 118L548 30" class="arrm"/>
+      <text x="600" y="46" class="tb tm">海流往東北去</text>
+      <text x="600" y="68" class="t">寫成「流向 45°」</text>
+      <text x="600" y="90" class="ts">箭頭的終點才是 45°</text>
+      <path d="M410 28V56M398 40L410 28L422 40" class="ln1"/><text x="410" y="20" class="ts mid">北</text>
+    </svg>
+    </div>
+    <figcaption>同樣是一個角度，風和浪講的是來的方向，海流講的是去的方向。兩個數字一樣時，意思剛好相反。</figcaption>
+  </figure>
+  <p>這是海上的習慣，不是哪一套系統自己定的。有些畫面不寫角度，改寫相對於船的位置，例如「左舷 40°」是風從船頭左邊 40 度吹來，「右側流」是海流從右邊推過來，船會被推向左邊。</p>
+
+  <h3>畫面上的數字是預報，不是船上量的</h3>
+  <p>第 4 站說過，同一件事可能有好幾個來源。天氣也是：</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>來源</th><th>怎麼來的</th><th>要小心什麼</th></tr></thead>
+    <tbody>
+      <tr><td>氣象預報</td><td>氣象公司的電腦模式，算出某個位置、某個時間的風和浪</td><td>外海比較準；港內、防波堤裡、狹窄水道比較不準</td></tr>
+      <tr><td>船上的儀器</td><td>風速計量到的風</td><td>裝在離海面三五十公尺高的地方，量到的還包含船自己前進帶來的風</td></tr>
+      <tr><td>船員填的</td><td>船長在船報裡寫下當時的天氣</td><td>用眼睛估的，一天一兩筆</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>岸上系統畫面上的天氣，幾乎都是第一種。它是輔助參考，不能取代船長的判斷，也不能取代官方發布的航行警告和颱風警報。</p>
+
+  <aside class="alt">
+    <h4><svg viewBox="0 0 400 96" aria-hidden="true" focusable="false"><use href="#ship-box"/></svg>換成貨櫃輪</h4>
+    <p>貨櫃疊在甲板上，疊得高，受風的面積大，船搖得厲害時綁貨櫃的器材會很吃力，嚴重時貨櫃會掉進海裡。所以貨櫃輪特別在意從側面來的湧浪。</p>
+    <p>它還有船期的壓力。為了閃颱風繞路或減速，之後就要加速追回來，多燒的油和晚到的時間都要算進去。</p>
+  </aside>
+
+  <aside class="eng">
+    <h4>工程師筆記</h4>
+    <ul>
+      <li><strong>「大於」不含等於。</strong>警報條件寫「風力 &gt; 7 級」，是 8 級才響。客戶如果想要 7 級就響，要填 6。規格和畫面上要講清楚。</li>
+      <li><strong>先用原始單位分級，再換算顯示。</strong>氣象資料給的風速多半是每秒幾公尺，畫面要顯示節（乘 1.944）。風級的分界是用每秒公尺定的，用節去對會落在兩級中間，例如 10.4 節。</li>
+      <li><strong>方向存原始值，並記下是哪一種。</strong>風和浪是來向，海流是去向。存進資料庫時不要偷偷轉成同一種，欄位說明要寫清楚。</li>
+      <li><strong>一筆預報有三個時間：</strong>氣象公司算出來的時間、預報的是哪個時間的天氣、我們去抓的時間。畫面上的「最後更新」通常是第三個。</li>
+      <li><strong>查詢是算次數的。</strong>氣象服務多半依查詢次數收費或限量。常見的規則是「查一個位置算一次，回傳未來好幾天的預報」。所以多看幾個時間不用多花次數，多查幾個位置才要。落在同一格的位置可以共用一次查詢的結果。</li>
+      <li><strong>換一家氣象公司，欄位、單位、更新頻率都不同。</strong>進系統時先轉成自己的格式，並記下資料來源，之後換廠商才不用改畫面和警報。</li>
+    </ul>
+  </aside>
+
+  <aside class="ours">
+    <h4>在我們的系統裡</h4>
+    <p>兩個客戶用的氣象資料來自不同公司，用法也不一樣。</p>
+    <p><span class="pill">中鋼運通</span>用 Windy。戰情室在地圖上疊氣象圖層，點一艘船可以看它所在位置的氣象面板，另外有「惡劣海況」警報，條件是「浪高大於幾公尺，或風力大於幾級」，兩個條件任一個成立就通知。</p>
+    <p><span class="pill">國產建材</span>用 Stormglass。船長開船報表單時，系統依船的位置把風速、風向、浪高、湧浪、海流自動帶進去，並換算成風級和海況等級，船長只要核對。岸上的風速、浪高警報讀的也是這份資料。地圖的氣象底圖則另外用 Windy。</p>
+    <figure><img src="assets/img/shots/cse_weather_panel.png" alt="中鋼運通戰情室的氣象面板，左邊是風級、風速、風向、陣風和浪級、浪高、湧浪，右邊是船位、航向和一張以船為中心的示意圖，下方是洋流、潮流和未來幾個時段的天氣" loading="lazy"><figcaption>中鋼運通的氣象面板（紅色編號是說明文件加上去的）。1 到 4 是風，5 到 8 是浪，13、14 是海流，15 是未來幾個時段的預報，16 寫著資料來源和最後更新時間。右邊示意圖裡，黃色是風的來向，藍色條紋是湧浪的來向。</figcaption></figure>
+  </aside>
+
+  <div class="myth">
+    <p class="claim">「畫面上寫浪高 0.3 公尺，就是船現在遇到的浪。」</p>
+    <div class="truth" data-verdict="不對">那是氣象模式算出來的預報值，不是船上量到的。船在外海時通常差不多，船在港內或防波堤後面時就可能差很多。另外要看「最後更新時間」，如果已經是好幾個小時前抓的，這段時間天氣可能已經變了。</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q">警報條件是「浪高 &gt; 4 公尺，或風力 &gt; 7 級」。現在浪高 3.6 公尺，平均風 7 級，陣風 9 級。會不會發警報？</p>
+    <ol class="opts">
+      <li>會，因為陣風已經 9 級</li>
+      <li>會，因為風力到 7 級了</li>
+      <li data-ok>不會，浪高沒超過 4 公尺，風力要 8 級才算大於 7 級</li>
+      <li>不會，因為兩個條件要同時成立</li>
+    </ol>
+    <p class="explain">風力看的是平均風，不看陣風。「大於 7 級」不含 7 級，要 8 級才成立。兩個條件是「或」，任一個成立就會發，這次兩個都沒成立。</p>
+  </div>
+
+  <div class="quiz">
+    <p class="q">畫面上寫「風向 50°」和「洋流流向 50°」。下面哪一句說得對？</p>
+    <ol class="opts">
+      <li>風和海流都從 50° 的方向過來</li>
+      <li>風和海流都往 50° 的方向過去</li>
+      <li data-ok>風從 50° 的方向吹來，海流往 50° 的方向流去</li>
+      <li>風往 50° 的方向吹去，海流從 50° 的方向流來</li>
+    </ol>
+    <p class="explain">風和浪說的是來向，海流說的是去向。兩個數字一樣，方向剛好相反：這時風是頂著海流吹的，浪會變得又短又陡。</p>
+  </div>
+
+  <p class="takeaway">風看平均風的級數，浪看公尺數；風和浪說來向，海流說去向；畫面上的天氣是預報。</p>
+</article>
+
+<article class="lesson" id="L5-5" data-mins="7">
   <header>
     <h2>安不安全？偏航、漂航和電子圍籬</h2>
     <p class="lede">讀完這課，你知道航行警報在看什麼，也知道為什麼每條規則都有「超過多少」和「持續多久」兩個數字。</p>
@@ -3735,7 +3884,7 @@
   <p class="takeaway">航行警報都是兩個條件：超過多少、持續多久。響了要值得看，才有人看。</p>
 </article>
 
-<article class="lesson" id="L5-5" data-mins="8">
+<article class="lesson" id="L5-6" data-mins="8">
   <header>
     <h2>合不合規？碳排評級 CII</h2>
     <p class="lede">讀完這課，你能自己算出一艘船的碳排評級，也能解釋為什麼「什麼都沒變，評級卻變差了」。</p>
@@ -3879,7 +4028,7 @@
   <p class="takeaway">CII 是排碳量除以「載重噸 × 距離」；目標每年收緊，所以不進步就等於退步。</p>
 </article>
 
-<article class="lesson" id="L5-6" data-mins="5">
+<article class="lesson" id="L5-7" data-mins="5">
   <header>
     <h2>歐盟的兩筆碳費</h2>
     <p class="lede">讀完這課，你知道船靠歐盟港口會多出哪兩種費用，以及一趟航程要算多少比例。</p>
@@ -3966,7 +4115,7 @@
   <p class="takeaway">歐盟收兩筆：排多少碳要買配額，燃料不夠乾淨要罰；航程看起訖港算 100%、50% 或不算。</p>
 </article>
 
-<article class="lesson" id="L5-7" data-mins="7">
+<article class="lesson" id="L5-8" data-mins="7">
   <header>
     <h2>人、證書和檢查</h2>
     <p class="lede">讀完這課，你知道船上有哪些人、為什麼系統一直在提醒證書到期，以及誰有權力把船扣住。</p>
@@ -4088,6 +4237,275 @@
 
   <p class="takeaway">證書和人都有有效期限；提醒要提早，因為過期的代價是船被扣住。</p>
 </article>
+
+<article class="lesson" id="L5-9" data-mins="10">
+  <header>
+    <h2>船員的規則：年齡、休息和合約</h2>
+    <p class="lede">讀完這課，你知道船員上船要符合哪些規定、休息時數怎麼算才合格，也知道系統裡「年齡、在船多久、合約到期」這些提醒是從哪裡來的。</p>
+  </header>
+
+  <div class="scene">
+    <p>先鋒輪的水手長已經在船上十個月。系統跳出提醒：「合約即將到期。」</p>
+    <p>船務問船員管理的同事：「船下個月才回高雄，讓他多做兩個月，回來再換人，可以嗎？」</p>
+    <p>同事搖頭：「不行，再兩個月就滿十二個月了。」</p>
+  </div>
+
+  <p>上一課講的是證書。這一課講人：誰可以上船、一天能工作多久、一次能在船上待多久。這些都有國際公約管，系統裡跟船員有關的提醒，大多是從這些規定來的。</p>
+
+  <h3>誰訂的規則</h3>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>規則</th><th>管什麼</th><th>白話</th></tr></thead>
+    <tbody>
+      <tr><td>STCW 公約</td><td>訓練、證書、當值</td><td>這個人「會不會」做這份工作</td></tr>
+      <tr><td>海事勞工公約（MLC）</td><td>年齡、體檢、合約、休息、休假、送回家</td><td>這個人在船上「過得合不合理」</td></tr>
+      <tr><td>船旗國的法律</td><td>把上面兩套寫成自己國家的法規</td><td>船掛哪一國的旗，就照那一國的規定。台灣是船員法和相關辦法</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>公約訂的是最低標準，各國可以訂得更嚴。所以替客戶做功能時，要先問船掛的是哪一國的旗。</p>
+
+  <h3>幾個要記得的數字</h3>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>項目</th><th>國際公約</th><th>台灣的規定</th></tr></thead>
+    <tbody>
+      <tr><td>最低年齡</td><td>16 歲。未滿 18 歲不能做夜班和危險的工作</td><td>年滿 16 歲。未滿 18 歲晚上 8 點到早上 6 點不能工作</td></tr>
+      <tr><td>體檢</td><td>體檢證書最長 2 年，未滿 18 歲是 1 年</td><td>一樣是 2 年和 1 年</td></tr>
+      <tr><td>適任證書</td><td>最長每 5 年要重新換發</td><td>有效 5 年</td></tr>
+      <tr><td>合約</td><td>船員和船東都要簽名，各留一份</td><td>要有書面的僱傭契約，送航政機關備查後才能上船</td></tr>
+      <tr><td>休息</td><td>任何 24 小時內至少 10 小時，任何 7 天內至少 77 小時</td><td>一樣</td></tr>
+      <tr><td>年假</td><td>每工作一個月至少 2.5 天</td><td>做滿一年 30 天，不滿一年照月數比例</td></tr>
+      <tr><td>在船多久</td><td>連續在船不到 12 個月，就有權利被送回家</td><td>合約結束時，雇主要負責把人送回受僱的地方</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>開頭的場景就是最後一列。水手長已經做了十個月，再兩個月就到公約的上限，所以要在那之前安排人接。</p>
+  <p>年齡沒有上限。台灣的規定是滿 65 歲雇主可以要求退休，但體檢合格的話還是可以繼續受僱。所以有些客戶會要系統在船員到某個年齡時提醒，讓管理的人提早安排體檢和接替的人。</p>
+
+  <h3>休息時數怎麼算</h3>
+  <p>先說什麼叫休息：不用替船工作的時間才算。中間喝口水、喘口氣這種短暫的休息不算在內。</p>
+  <p>規定一共四條，要<strong>同時</strong>符合。先看表，再對照下面的圖：</p>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>條件</th><th>規定</th><th>白話</th></tr></thead>
+    <tbody>
+      <tr><td>一</td><td>任何 24 小時內，休息至少 10 小時</td><td>一天最多工作 14 小時</td></tr>
+      <tr><td>二</td><td>任何 7 天內，休息至少 77 小時</td><td>平均每天要休息 11 小時</td></tr>
+      <tr><td>三</td><td>那 10 小時最多分成兩段，其中一段至少 6 小時</td><td>要有一段夠長的時間可以睡覺</td></tr>
+      <tr><td>四</td><td>相連的兩段休息，中間不能隔超過 14 小時</td><td>不能連續工作超過 14 小時</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="fig">
+    <div class="scrollx">
+    <svg viewBox="0 0 820 590" role="img" aria-label="四個條件各用一條時間軸說明。條件一：一天 24 小時裡，塗色的休息時段是 6 小時和 4 小時，加起來 10 小時。條件二：連續七天的休息時數是 10、10、12、10、12、11、12，加起來 77 小時。條件三：休息分成兩段，長的一段有 7 小時，短的 3 小時，長的那段至少要 6 小時。條件四：兩段休息中間夾著一段 14 小時的工作，這是最長的間隔。">
+      <rect width="820" height="590" fill="#fff"/>
+      <path d="M24 150H796M24 296H796M24 442H796" class="ln1" stroke-dasharray="3 5"/>
+
+      <text x="30" y="54" class="th">條件一</text>
+      <text x="30" y="80" class="t">任何 24 小時內</text>
+      <text x="30" y="102" class="tb">休息至少 10 小時</text>
+      <rect x="300" y="52" width="120" height="38" class="boxs"/><rect x="420" y="52" width="120" height="38" class="box"/>
+      <rect x="540" y="52" width="80" height="38" class="boxs"/><rect x="620" y="52" width="160" height="38" class="box"/>
+      <text x="360" y="76" class="tb mid">休息 6</text><text x="480" y="76" class="t mid">工作</text><text x="580" y="76" class="tb mid">休息 4</text><text x="700" y="76" class="t mid">工作</text>
+      <path d="M300 40V34H780V40" class="ln1"/><text x="540" y="26" class="ts mid">24 小時</text>
+      <text x="540" y="116" class="t mid">塗色的是休息：6 + 4 = <tspan class="tm">10 小時</tspan>，剛好合格</text>
+      <text x="540" y="136" class="ts mid">沒塗色的工作時間，最多就是 14 小時</text>
+
+      <text x="30" y="200" class="th">條件二</text>
+      <text x="30" y="226" class="t">任何 7 天內</text>
+      <text x="30" y="248" class="tb">休息至少 77 小時</text>
+      <g class="ts mid"><text x="332" y="186">第 1 天</text><text x="401" y="186">第 2 天</text><text x="470" y="186">第 3 天</text><text x="539" y="186">第 4 天</text><text x="608" y="186">第 5 天</text><text x="677" y="186">第 6 天</text><text x="746" y="186">第 7 天</text></g>
+      <rect x="300" y="196" width="64" height="38" class="boxs"/><rect x="369" y="196" width="64" height="38" class="boxs"/><rect x="438" y="196" width="64" height="38" class="boxs"/><rect x="507" y="196" width="64" height="38" class="boxs"/><rect x="576" y="196" width="64" height="38" class="boxs"/><rect x="645" y="196" width="64" height="38" class="boxs"/><rect x="714" y="196" width="64" height="38" class="boxs"/>
+      <g class="tb mid"><text x="332" y="220">10</text><text x="401" y="220">10</text><text x="470" y="220">12</text><text x="539" y="220">10</text><text x="608" y="220">12</text><text x="677" y="220">11</text><text x="746" y="220">12</text></g>
+      <text x="540" y="262" class="t mid">七天的休息時數加起來 = <tspan class="tm">77 小時</tspan>，剛好合格</text>
+      <text x="540" y="282" class="ts mid">如果每天都只休息 10 小時，七天只有 70 小時，不合格</text>
+
+      <text x="30" y="346" class="th">條件三</text>
+      <text x="30" y="372" class="t">最多分成兩段</text>
+      <text x="30" y="394" class="tb">其中一段至少 6 小時</text>
+      <rect x="300" y="344" width="140" height="38" class="boxs"/><rect x="440" y="344" width="120" height="38" class="box"/>
+      <rect x="560" y="344" width="60" height="38" class="boxs"/><rect x="620" y="344" width="160" height="38" class="box"/>
+      <text x="370" y="368" class="tb mid">休息 7</text><text x="500" y="368" class="t mid">工作</text><text x="590" y="368" class="tb mid">3</text><text x="700" y="368" class="t mid">工作</text>
+      <path d="M300 332V326H440V332" stroke="#b4136c" stroke-width="2" fill="none"/><text x="370" y="318" class="ts mid tm">長的這一段要 6 小時以上</text>
+      <text x="540" y="408" class="t mid">第一段、第二段，只能有這兩段</text>
+      <text x="540" y="428" class="ts mid">要有一段夠長，才能好好睡一覺</text>
+
+      <text x="30" y="492" class="th">條件四</text>
+      <text x="30" y="518" class="t">相連的兩段休息</text>
+      <text x="30" y="540" class="tb">中間不超過 14 小時</text>
+      <rect x="300" y="490" width="100" height="38" class="boxs"/><rect x="400" y="490" width="280" height="38" class="box"/><rect x="680" y="490" width="100" height="38" class="boxs"/>
+      <text x="350" y="514" class="tb mid">休息</text><text x="540" y="514" class="t mid">工作 14 小時</text><text x="730" y="514" class="tb mid">休息</text>
+      <path d="M400 478V472H680V478" stroke="#b4136c" stroke-width="2" fill="none"/><text x="540" y="464" class="ts mid tm">兩段休息之間，最長 14 小時</text>
+      <text x="540" y="554" class="t mid">連續工作到第 14 小時，一定要讓他休息</text>
+      <text x="540" y="574" class="ts mid">這一條要跨過午夜接著看，不是每天重新算</text>
+    </svg>
+    </div>
+    <figcaption>四個條件各畫成一條時間軸。塗色的是休息，沒塗色的是工作，方塊裡的數字是小時數。</figcaption>
+  </figure>
+
+  <p>公約另外有一種寫法，改成限制工作時間：任何 24 小時最多工作 14 小時、任何 7 天最多 72 小時。各國從兩種裡選一種。台灣用的是上面這種「至少休息多久」的寫法。</p>
+
+  <figure class="fig">
+    <div class="scrollx">
+    <svg viewBox="0 0 820 230" role="img" aria-label="一條 24 小時的時間軸。0 點到 6 點休息 6 小時，6 點到 12 點工作，12 點到 16 點休息 4 小時，16 點到 24 點工作。休息合計 10 小時，分成兩段，其中一段有 6 小時，兩段休息之間隔 6 小時，符合規定。">
+      <rect width="820" height="230" fill="#fff"/>
+      <rect x="50" y="80" width="180" height="46" class="boxs"/>
+      <rect x="230" y="80" width="180" height="46" class="box"/>
+      <rect x="410" y="80" width="120" height="46" class="boxs"/>
+      <rect x="530" y="80" width="240" height="46" class="box"/>
+      <text x="140" y="108" class="tb mid">休息 6 小時</text>
+      <text x="320" y="108" class="t mid">工作 6 小時</text>
+      <text x="470" y="108" class="tb mid">休息 4 小時</text>
+      <text x="650" y="108" class="t mid">工作 8 小時</text>
+      <g class="ts mid"><text x="50" y="146">0 點</text><text x="230" y="146">6 點</text><text x="410" y="146">12 點</text><text x="530" y="146">16 點</text><text x="770" y="146">24 點</text></g>
+      <path d="M50 60V52H230V60" class="ln1"/><text x="140" y="42" class="ts mid">條件三：有一段滿 6 小時</text>
+      <path d="M230 60V52H410V60" class="ln1"/><text x="320" y="42" class="ts mid">條件四：中間只隔 6 小時</text>
+      <text x="410" y="188" class="t mid">條件一：休息合計 6 + 4 = 10 小時，分成兩段。這一天符合規定。</text>
+      <text x="410" y="210" class="ts mid">條件二要看連續 7 天，這張圖看不出來。</text>
+    </svg>
+    </div>
+    <figcaption>一個符合規定的一天。午夜過後還要再看：16 點開始的這段工作，到下一次休息之前不能超過 14 小時。</figcaption>
+  </figure>
+
+  <h4>四種看起來沒問題、其實不合格的排法</h4>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>排法</th><th>哪裡不合格</th></tr></thead>
+    <tbody>
+      <tr><td>休息兩段，各 5 小時</td><td>合計有 10 小時，但沒有一段滿 6 小時（條件三）</td></tr>
+      <tr><td>休息三段：6 小時、2 小時、2 小時</td><td>合計有 10 小時，但分成了三段（條件三）</td></tr>
+      <tr><td>休息 6 小時後，連續工作 16 小時才再休息</td><td>兩段休息之間隔了 16 小時（條件四）</td></tr>
+      <tr><td>連續七天，每天都剛好休息 10 小時</td><td>一週只有 70 小時，不到 77 小時（條件二）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>最後一種最容易被忽略。每天都過關，不代表一週過關。一週要 77 小時，等於七天裡至少要多休息 7 小時。</p>
+
+  <h4>「任何 24 小時」不是「每天 0 點到 24 點」</h4>
+  <figure class="fig">
+    <div class="scrollx">
+    <svg viewBox="0 0 820 250" role="img" aria-label="兩天的時間軸。第一天 0 點到 10 點休息，10 點到 24 點工作。第二天 0 點到 4 點工作，4 點到 14 點休息，14 點到 24 點工作。兩天各自加總都有 10 小時休息。但是從第一天 10 點到第二天 10 點這 24 小時裡，只休息了 6 小時，而且連續工作了 18 小時，不符合規定。">
+      <rect width="820" height="250" fill="#fff"/>
+      <rect x="50" y="96" width="150" height="46" class="boxs"/>
+      <rect x="200" y="96" width="270" height="46" class="box"/>
+      <rect x="470" y="96" width="150" height="46" class="boxs"/>
+      <rect x="620" y="96" width="150" height="46" class="box"/>
+      <path d="M410 86V152" stroke="#13233b" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="125" y="124" class="tb mid">休息 10 小時</text>
+      <text x="335" y="124" class="t mid">連續工作 18 小時</text>
+      <text x="545" y="124" class="tb mid">休息 10 小時</text>
+      <text x="695" y="124" class="t mid">工作</text>
+      <g class="ts mid"><text x="50" y="162">0 點</text><text x="200" y="162">10 點</text><text x="410" y="162">午夜</text><text x="470" y="162">4 點</text><text x="620" y="162">14 點</text><text x="770" y="162">24 點</text></g>
+      <text x="230" y="80" class="tb mid">第一天</text><text x="590" y="80" class="tb mid">第二天</text>
+      <text x="230" y="60" class="ts mid">這一天休息 10 小時</text><text x="590" y="60" class="ts mid">這一天休息 10 小時</text>
+      <path d="M200 186V196H560V186" stroke="#b4136c" stroke-width="2" fill="none"/>
+      <text x="380" y="218" class="tb mid tm">第一天 10 點到第二天 10 點：只休息了 6 小時</text>
+      <text x="380" y="238" class="ts mid">而且連續工作 18 小時，超過 14 小時</text>
+    </svg>
+    </div>
+    <figcaption>照日曆一天一天算，兩天都有 10 小時休息，看起來沒問題。換一個起算的時間點，就不合格了。</figcaption>
+  </figure>
+  <p>所以檢查的時候，要從任何一個時間點往回看 24 小時，都得有 10 小時的休息。7 天的 77 小時也是同樣的看法。</p>
+
+  <h4>什麼時候可以例外</h4>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>情況</th><th>可以怎麼做</th><th>之後要怎樣</th></tr></thead>
+    <tbody>
+      <tr><td>緊急狀況</td><td>為了船、人或貨的安全，或是去救別人，船長可以要求船員工作到狀況解除</td><td>狀況解除後，要盡快讓這些人補休</td></tr>
+      <tr><td>演習</td><td>救生、消防演習一定要做</td><td>安排時要盡量不打斷休息，不能把人弄到太累</td></tr>
+      <tr><td>待命時被叫起來</td><td>例如機艙沒人值班的時段，警報響了要去處理</td><td>休息被打斷的部分要補休</td></tr>
+      <tr><td>短期調整</td><td>台灣的規定：那 10 小時可以改成至少一次連續 6 小時</td><td>最多兩天</td></tr>
+      <tr><td>一週的時數</td><td>另一套公約 STCW 允許船旗國開放：一週最少 70 小時</td><td>最多連續兩週</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>例外是讓船在真的有狀況時可以處理，不是讓排班的人平常拿來用。用了例外，通常也要在休息時間紀錄上註明原因。</p>
+
+  <h4>船上要有兩份文件</h4>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>文件</th><th>內容</th><th>規定</th></tr></thead>
+    <tbody>
+      <tr><td>工作安排表</td><td>每個職務在海上、在港時的班表，以及規定的時數</td><td>用統一的格式，貼在船員容易看到的地方。要有船上的工作語言和英文（台灣的船是中英文）</td></tr>
+      <tr><td>休息時間紀錄</td><td>每個人每天實際的工作和休息時間</td><td>用統一的格式。船員本人拿一份，上面有船長（或船長指定的人）和本人的簽名</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>第一份是「計畫怎麼排」，第二份是「實際怎麼過」。港口的檢查官上船會拿這兩份來對，對不起來就是缺失。</p>
+
+  <h3>一艘船最少要幾個人</h3>
+  <p>船旗國會替每艘船發一張<strong>最低安全配額證書</strong>，寫明這艘船最少要有幾個甲板幹部、幾個輪機幹部、幾個乙級船員。人數不夠不能開船。上一課說的儲備率，就是為了確保隨時補得上這些位置。</p>
+
+  <aside class="alt">
+    <h4><svg viewBox="0 0 400 96" aria-hidden="true" focusable="false"><use href="#ship-box"/></svg>換成貨櫃輪</h4>
+    <p>規則本身不分船種，都一樣。差別在作息：貨櫃輪幾天就靠一個港，進出港和裝卸時要加派人手，休息時數比較難排；散裝貨輪一趟在海上走十幾天，作息相對固定。</p>
+  </aside>
+
+  <aside class="eng">
+    <h4>工程師筆記</h4>
+    <ul>
+      <li><strong>要存的是「時段」，不是「每天幾小時」。</strong>每個人每一段工作的開始和結束時間都要有。只存每天的總時數，就沒辦法檢查「分幾段」「隔多久」和跨過午夜的情況。</li>
+      <li><strong>「任何 24 小時」是會移動的範圍。</strong>實作上不用每一秒都算，在每一段工作結束的時間點往回看 24 小時和 7 天就夠了。船在海上會調整船鐘，同一天可能是 23 或 25 小時，時間要用同一個基準存。</li>
+      <li><strong>四個條件分開回報。</strong>告訴使用者是哪一條沒過、差多少，不要只給一個「不合格」。例外也要能登記，並留下原因。</li>
+      <li><strong>數字放在設定裡，並寫上依據。</strong>公約會修訂，各船旗國也可能訂得更嚴。把 10、77、12 這些數字寫死在程式裡，之後就要改程式。</li>
+      <li><strong>算月數不要用天數除以 30。</strong>「上船滿 10 個月」要用日曆去算，1 月 15 日上船，就是 11 月 15 日。用天數除以 30，時間一長就會差好幾天。</li>
+      <li><strong>年齡是算到哪一天？</strong>要約定清楚是今天、查詢的那一天，還是合約結束的那一天。同一個人，不同算法可能差一歲。</li>
+      <li><strong>提醒要提早。</strong>換一個船員要找人、訂機票、辦簽證，還要等船靠港。合約到期當天才提醒就來不及了。</li>
+      <li><strong>船員資料是個人資料。</strong>生日、證件號碼、體檢結果都很敏感。誰能看、匯出時要不要遮，規格裡要寫。</li>
+    </ul>
+  </aside>
+
+  <aside class="ours">
+    <h4>在我們的系統裡</h4>
+    <p><span class="pill">中鋼運通</span>船員資料由客戶的人事系統送過來，戰情室只負責顯示和提醒。船員的提醒有四種：證書到期、合約到期（上船滿 10 個月）、年齡到幾歲、累計在船滿幾天。</p>
+    <p><span class="pill">國產建材</span>也有四種：年齡、證書到期、服務時間、上下船異動。通知可以寄信，也可以發到微信。</p>
+    <p>休息時數目前不在這兩套系統裡，是船上自己記錄和管理的。</p>
+    <figure><img src="assets/img/shots/gbmc_crew_alert.jpg" alt="國產建材戰情室的船員警報設定視窗，警報欄位選的是服務時間，觸發條件可以填大於幾年幾月幾日，下方可以設定檢查的頻率和通知的對象" loading="lazy"><figcaption><span class="pill">國產建材</span>船員警報的設定畫面。這裡選的是「服務時間」，條件填「大於幾年幾月幾日」，再選多久檢查一次、通知誰。</figcaption></figure>
+  </aside>
+
+  <div class="myth">
+    <p class="claim">「合約寫九個月，船還沒回到港，多做幾個月沒關係。」</p>
+    <div class="truth" data-verdict="不對">公約規定船員連續在船不到 12 個月，就有權利被送回家。超過了，到外國港口被查到會被記缺失，情節嚴重時船可能被扣住。所以合約到期的提醒要抓在上限之前，留時間安排接替的人。</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q">一位船員今天休息了兩段，各 5 小時，合計 10 小時。符不符合休息時數的規定？</p>
+    <ol class="opts">
+      <li>符合，因為合計滿 10 小時</li>
+      <li>符合，因為沒有超過兩段</li>
+      <li data-ok>不符合，其中一段要有 6 小時以上</li>
+      <li>不符合，一定要連續休息 10 小時</li>
+    </ol>
+    <p class="explain">合計 10 小時、最多兩段，這兩項都過了。但規定還要求其中一段至少 6 小時，兩段各 5 小時不行。</p>
+  </div>
+
+  <div class="quiz">
+    <p class="q">客戶要系統檢查「任何 24 小時內至少休息 10 小時」。下面哪一種做法才對？</p>
+    <ol class="opts">
+      <li>每天 0 點到 24 點加總一次休息時數</li>
+      <li>每天中午 12 點到隔天中午 12 點加總一次</li>
+      <li data-ok>從每一段工作結束的時間點往回看 24 小時，都要有 10 小時休息</li>
+      <li>一週加總一次，除以 7</li>
+    </ol>
+    <p class="explain">「任何 24 小時」是會移動的範圍。只切固定的一天，會漏掉跨過午夜的情況，例如前一天晚上和當天清晨連著工作。</p>
+  </div>
+
+  <div class="quiz">
+    <p class="q">一位船員連續七天，每天都休息剛好 10 小時，而且都分成 6 小時和 4 小時兩段。這一週合不合格？</p>
+    <ol class="opts">
+      <li>合格，每天都滿 10 小時</li>
+      <li>合格，每天都有一段滿 6 小時</li>
+      <li data-ok>不合格，七天只休息了 70 小時，不到 77 小時</li>
+      <li>不合格，一天不能分成兩段</li>
+    </ol>
+    <p class="explain">每天 10 小時、分兩段、一段滿 6 小時，這些都過了。但七天加起來只有 70 小時，還差 7 小時。四個條件要同時符合。</p>
+  </div>
+
+  <p class="takeaway">船員的年齡、體檢、休息、在船時間都有公約訂的最低標準；船掛哪一國的旗，就照那一國的規定。</p>
+</article>
 </section>
 
 
@@ -4156,8 +4574,8 @@
       <tr><td>貨櫃</td><td>貨櫃輪上載的每一個櫃子</td><td>位置是貝、排、層。櫃號、櫃型、溫度跟著櫃子走，不跟著船</td><td>2-4、2-5</td></tr>
       <tr><td>船報</td><td>船長交的各種報告</td><td>人填的，要驗證、要留版本。狀態和存油從這裡來</td><td>4-2、5-1</td></tr>
       <tr><td>船位</td><td>船在某個時間的位置</td><td>量很大。存兩個時間，記來源，要去重複</td><td>4-3、4-4、4-5</td></tr>
-      <tr><td>證書</td><td>船或船員的各種證明</td><td>到期日、可辦理期間、提醒日三個日期分開</td><td>5-7</td></tr>
-      <tr><td>規則、事件、通知</td><td>警報的三層</td><td>一個事件可以有多次通知，分表存</td><td>5-1、5-4</td></tr>
+      <tr><td>證書</td><td>船或船員的各種證明</td><td>到期日、可辦理期間、提醒日三個日期分開</td><td>5-8</td></tr>
+      <tr><td>規則、事件、通知</td><td>警報的三層</td><td>一個事件可以有多次通知，分表存</td><td>5-1、5-5</td></tr>
     </tbody>
   </table>
   </div>
@@ -4478,34 +4896,54 @@
       <p class="explain">預測會一直更新。只留最後一筆，就沒辦法回頭看「提前一天時估得準不準」。</p>
     </div>
     <div class="quiz" data-st="5" data-ref="L5-4">
+      <p class="q">氣象畫面上，風向和海流流向都寫 90°。這代表什麼？</p>
+      <ol class="opts"><li>風和海流都從東邊過來</li><li>風和海流都往東邊過去</li><li data-ok>風從東邊吹來，海流往東邊流去</li><li>風往東邊吹去，海流從東邊流來</li></ol>
+      <p class="explain">風和浪說的是來的方向，海流說的是去的方向。同一個角度，意思相反。</p>
+    </div>
+    <div class="quiz" data-st="5" data-ref="L5-4">
+      <p class="q">戰情室氣象面板上的浪高，通常是怎麼來的？</p>
+      <ol class="opts"><li>船上的儀器即時量到的</li><li>船長在船報裡填的</li><li data-ok>氣象公司的模式，對船所在位置算出來的預報</li><li>從 AIS 訊號裡讀出來的</li></ol>
+      <p class="explain">岸上畫面的天氣幾乎都是預報。外海比較準，港內比較不準，而且要看是什麼時候抓的。</p>
+    </div>
+    <div class="quiz" data-st="5" data-ref="L5-5">
       <p class="q">偏航警報的規則為什麼要有「持續多久」這個條件？</p>
       <ol class="opts"><li>為了讓規則看起來比較專業</li><li>因為船不可能偏航超過 30 分鐘</li><li data-ok>船位訊號偶爾會跳一下，不加持續時間就會一直誤報</li><li>為了節省伺服器的運算</li></ol>
       <p class="explain">只看「超過多少」，訊號跳一次就響一次。加上「持續多久」才能濾掉瞬間的誤差。</p>
     </div>
-    <div class="quiz" data-st="5" data-ref="L5-5">
+    <div class="quiz" data-st="5" data-ref="L5-6">
       <p class="q">同樣算碳排評級，貨櫃輪和散裝貨輪哪裡不一樣？</p>
       <ol class="opts"><li>貨櫃輪的分母改用 TEU</li><li>貨櫃輪不用算</li><li data-ok>公式一樣，但基準值和分級界線是另一組數字</li><li>完全一樣，沒有差別</li></ol>
       <p class="explain">每種船型有自己的基準值公式和分級界線，所以船舶主檔的船型填錯，評級就會算錯。貨櫃輪的分母一樣是載重噸。</p>
     </div>
-    <div class="quiz" data-st="5" data-ref="L5-5">
+    <div class="quiz" data-st="5" data-ref="L5-6">
       <p class="q">碳強度指標 CII 的分母是什麼？</p>
       <ol class="opts"><li>全年耗油量</li><li>船員人數</li><li data-ok>載重噸 × 全年航行距離</li><li>船齡</li></ol>
       <p class="explain">CII = 全年二氧化碳排放量 ÷（載重噸 × 航行距離）。所以主檔的載重噸和航行距離的來源，都會影響評級。</p>
     </div>
-    <div class="quiz" data-st="5" data-ref="L5-5">
+    <div class="quiz" data-st="5" data-ref="L5-6">
       <p class="q">下面哪一種情況，船公司必須提出改善計畫？</p>
       <ol class="opts"><li>有一年拿到 C</li><li>連續兩年拿到 B</li><li data-ok>連續三年拿到 D，或有一年拿到 E</li><li>每一年都要</li></ol>
       <p class="explain">規則是連續三年 D 或任一年 E。所以系統會特別標出「哪一年可能降級」。</p>
     </div>
-    <div class="quiz" data-st="5" data-ref="L5-6">
+    <div class="quiz" data-st="5" data-ref="L5-7">
       <p class="q">一艘船從德國漢堡開到荷蘭鹿特丹，兩個都是歐盟港口。這段航程的排放，歐盟碳交易算多少比例？</p>
       <ol class="opts"><li>0%</li><li>40%</li><li>50%</li><li data-ok>100%</li></ol>
       <p class="explain">兩端都在歐盟，算 100%。只有一端在歐盟才是 50%。</p>
     </div>
-    <div class="quiz" data-st="5" data-ref="L5-7">
+    <div class="quiz" data-st="5" data-ref="L5-8">
       <p class="q">證書到期提醒，最合理的設計是？</p>
       <ol class="opts"><li>到期當天通知</li><li>過期之後每天通知</li><li data-ok>到期前一段時間就開始提醒，留時間安排檢驗和換證</li><li>不用通知，讓負責的人自己記</li></ol>
       <p class="explain">換證需要時間安排。到期當天才通知已經來不及，過期被查到船可能被扣。</p>
+    </div>
+    <div class="quiz" data-st="5" data-ref="L5-9">
+      <p class="q">船員的休息時數規定是「任何 24 小時內至少 10 小時」。這裡的「任何 24 小時」是什麼意思？</p>
+      <ol class="opts"><li>每天 0 點到 24 點</li><li>每一個班次</li><li data-ok>從任何一個時間點往回看的 24 小時</li><li>一週平均下來的每一天</li></ol>
+      <p class="explain">它是會移動的範圍，不是日曆上的一天。只切固定的一天，會漏掉跨過午夜連著工作的情況。</p>
+    </div>
+    <div class="quiz" data-st="5" data-ref="L5-9">
+      <p class="q">替客戶做船員相關的功能時，「要照哪一國的規定」主要看什麼？</p>
+      <ol class="opts"><li>船員的國籍</li><li>船現在停靠的港口</li><li data-ok>船掛的是哪一國的旗</li><li>船公司的總部在哪裡</li></ol>
+      <p class="explain">國際公約訂的是最低標準，由船旗國寫成自己的法規。船掛哪一國的旗，就照那一國的規定。</p>
     </div>
 
 
@@ -4636,6 +5074,11 @@
     <div class="gi" data-k="速遣費" data-cat="航行與港口"><dt>速遣費<span class="en">Despatch</span></dt><dd>裝卸提早完成時，船東退給租船人的獎勵，通常是滯期費的一半。</dd></div>
     <div class="gi" data-k="船期表|Proforma" data-cat="航行與港口"><dt>船期表<span class="en">Schedule, Proforma</span></dt><dd>事先排好的時刻表：哪一天到哪個港、幾點走。貨櫃航線的長期船期表，行話叫 Proforma。用來看有沒有準班。</dd></div>
     <div class="gi" data-k="計畫航線" data-cat="航行與港口"><dt>計畫航線<span class="en">Planned Route</span></dt><dd>出發前規劃好要走的路線。偏航警報就是拿實際軌跡跟它比。</dd></div>
+    <div class="gi" data-k="蒲福風級" data-cat="航行與港口"><dt>蒲福風級<span class="en">Beaufort Scale</span></dt><dd>把風速分成 0 到 12 級的說法。只看平均風，不看陣風。7 級是颱風暴風圈的門檻，8 級以上國際上發大風警報。</dd></div>
+    <div class="gi" data-k="陣風" data-cat="航行與港口"><dt>陣風<span class="en">Gust</span></dt><dd>短時間內最大的風速。不用來算風級，但靠碼頭和吊貨時比平均風更要緊。</dd></div>
+    <div class="gi" data-k="有義波高" data-cat="航行與港口"><dt>有義波高<span class="en">Significant Wave Height</span></dt><dd>一段時間裡最高的三分之一的浪的平均高度。氣象預報和系統畫面說的「浪高」就是它。最大的單一個浪可到它的 1.6 到 2 倍。</dd></div>
+    <div class="gi" data-k="湧浪" data-cat="航行與港口"><dt>湧浪<span class="en">Swell</span></dt><dd>遠方的風暴產生、一路傳過來的浪，又長又規則，方向可能和當地的風完全不同。當地的風吹出來的叫風浪。</dd></div>
+    <div class="gi" data-k="海況等級" data-cat="航行與港口"><dt>海況等級<span class="en">Sea State</span></dt><dd>把浪高分成 0 到 9 級。2.5 公尺以上是 5 級，4 公尺以上是 6 級，6 公尺以上是 7 級。也有人叫道格拉斯浪級。</dd></div>
 
     <div class="gi" data-k="船報" data-cat="資料與時間"><dt>船報<span class="en">Vessel Report</span></dt><dd>船長定期報回岸上的各種報告的總稱，也有人叫電報。是油耗、存油、作業狀態的主要來源。</dd></div>
     <div class="gi" data-k="航行狀態" data-cat="資料與時間"><dt>航行狀態<span class="en">Navigational Status</span></dt><dd>AIS 位置報告裡的一個代碼，0 到 15，例如 0 航行中、1 錨泊、5 靠泊、15 不明。船員手動設定，常常沒更新，要和航速一起看。</dd></div>
@@ -4684,6 +5127,11 @@
     <div class="gi" data-k="港口國管制|PSC" data-cat="法規與檢查"><dt>港口國管制<span class="en">PSC, Port State Control</span></dt><dd>船到外國港口時，當地官員上船抽查。問題嚴重的話可以把船扣留。</dd></div>
     <div class="gi" data-k="" data-cat="法規與檢查"><dt>缺失<span class="en">Deficiency</span></dt><dd>港口國管制檢查時發現的不合格項目。每一項有處理代碼，代表目前的處理狀態。</dd></div>
     <div class="gi" data-k="扣留" data-cat="法規與檢查"><dt>扣留<span class="en">Detention</span></dt><dd>船被港口國管制留置、不准離港，要改善完才能走。</dd></div>
+    <div class="gi" data-k="STCW" data-cat="法規與檢查"><dt>STCW 公約<span class="en">Standards of Training, Certification and Watchkeeping</span></dt><dd>管船員訓練、發證和當值的國際公約。船員的適任證書就是照它的標準發的。</dd></div>
+    <div class="gi" data-k="海事勞工公約|MLC" data-cat="法規與檢查"><dt>海事勞工公約<span class="en">MLC, Maritime Labour Convention</span></dt><dd>管船員工作和生活條件的國際公約：最低年齡、體檢、合約、休息時數、年假、送回家。</dd></div>
+    <div class="gi" data-k="適任證書" data-cat="法規與檢查"><dt>適任證書<span class="en">Certificate of Competency</span></dt><dd>證明船員有資格擔任某個職務的證書，例如船長、輪機長。有效 5 年，到期要換發。</dd></div>
+    <div class="gi" data-k="休息時數" data-cat="法規與檢查"><dt>休息時數<span class="en">Hours of Rest</span></dt><dd>船員任何 24 小時內至少要休息 10 小時，任何 7 天內至少 77 小時。最多分兩段，其中一段至少 6 小時。</dd></div>
+    <div class="gi" data-k="最低安全配額" data-cat="法規與檢查"><dt>最低安全配額<span class="en">Minimum Safe Manning</span></dt><dd>船旗國規定一艘船最少要有幾個、哪些職務的船員，寫在最低安全配額證書上。人數不夠不能開船。</dd></div>
     <div class="gi" data-k="進塢" data-cat="法規與檢查"><dt>進塢<span class="en">Dry Docking</span></dt><dd>把船開進船塢、離開水面，檢查並整修水面下的船身。這段期間船不營運，油耗會大幅下降。</dd></div>
 
     <div class="gi" data-k="偏航" data-cat="警報"><dt>偏航<span class="en">Route Deviation</span></dt><dd>船的實際軌跡離開計畫航線太遠。</dd></div>
@@ -4746,6 +5194,44 @@
           <tr><td>AIS 航行狀態</td><td>0 航行中（U/W ENG）、1 錨泊（ANC）、5 靠泊（MOOR）、15 不明（UNK）。人切的；沒有「漂航」</td></tr>
           <tr><td>1 噸重油</td><td>排 3.114 噸二氧化碳</td></tr>
           <tr><td>1 噸輕油</td><td>排 3.206 噸二氧化碳</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>風、浪和海流</h3>
+      <table class="tbl plain">
+        <tbody>
+          <tr><td>風級</td><td>蒲福風級 0 到 12 級，只看平均風</td></tr>
+          <tr><td>6 級</td><td>22 到 27 節，海面開始有大浪</td></tr>
+          <tr><td>7 級</td><td>28 到 33 節，颱風暴風圈的門檻</td></tr>
+          <tr><td>8 級</td><td>34 到 40 節，國際上發大風警報</td></tr>
+          <tr><td>10 級</td><td>48 到 55 節，船長沒收到警報時必須通報</td></tr>
+          <tr><td>浪高</td><td>指有義波高。最大的一個浪可到 1.6 到 2 倍</td></tr>
+          <tr><td>海況 5、6、7 級</td><td>浪高 2.5、4、6 公尺以上</td></tr>
+          <tr><td>風向、浪向</td><td>從哪裡來</td></tr>
+          <tr><td>海流流向</td><td>往哪裡去</td></tr>
+          <tr><td>每秒 1 公尺</td><td>1.944 節</td></tr>
+          <tr><td>警報的「大於」</td><td>不含等於。「大於 7 級」是 8 級才算</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>船員的規則</h3>
+      <table class="tbl plain">
+        <tbody>
+          <tr><td>最低年齡</td><td>16 歲。未滿 18 歲不做夜班和危險工作</td></tr>
+          <tr><td>體檢證書</td><td>最長 2 年，未滿 18 歲 1 年</td></tr>
+          <tr><td>適任證書</td><td>5 年</td></tr>
+          <tr><td>休息</td><td>任何 24 小時至少 10 小時，任何 7 天至少 77 小時</td></tr>
+          <tr><td>休息怎麼分</td><td>最多兩段，一段至少 6 小時，兩段之間不超過 14 小時</td></tr>
+          <tr><td>容易漏掉的</td><td>每天剛好 10 小時，一週只有 70 小時，不合格。「任何 24 小時」不是日曆上的一天</td></tr>
+          <tr><td>緊急狀況</td><td>船長可以要求工作，事後要補休</td></tr>
+          <tr><td>年假</td><td>每工作一個月至少 2.5 天</td></tr>
+          <tr><td>連續在船</td><td>不到 12 個月就有權利被送回家</td></tr>
+          <tr><td>最少要幾個人</td><td>看這艘船的最低安全配額證書</td></tr>
+          <tr><td>照誰的規定</td><td>船掛哪一國的旗，就照那一國</td></tr>
         </tbody>
       </table>
     </section>
@@ -4874,7 +5360,7 @@
   <h2>關於這份教材</h2>
 
   <h3>給誰看、怎麼來的</h3>
-  <p>這份教材給剛加入摯陞數位科技、沒有海運背景的工程師自學用。目標是不用講師在旁邊，也能在大約三個半小時內建立海運的整體概念，並且知道這些概念在系統裡會變成什麼。</p>
+  <p>這份教材給剛加入摯陞數位科技、沒有海運背景的工程師自學用。目標是不用講師在旁邊，也能在大約將近四小時內建立海運的整體概念，並且知道這些概念在系統裡會變成什麼。</p>
   <p>內容以公司的《海運產業與智慧航運新人教育訓練》V3.0 四週實戰手冊和先前各版為底稿，重新排順序、重畫圖、改寫成一課一個概念的形式。版本：互動版，2026 年 12 月。</p>
 
   <h3>使用限制</h3>
