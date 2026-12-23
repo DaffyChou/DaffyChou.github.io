@@ -89501,7 +89501,7 @@ var mymap, etaLayer, currentRouteLayer, computedRouteLayer;
     }
     setInterval(addBadges, 400);
 
-    /* ---------- 氣壓圖示意（正式版做在 Windy 地圖版，等壓線由 Windy 提供） ---------- */
+    /* ---------- 氣壓圖示意（現有的 Windy 地圖版已經可以看氣壓圖，這裡只示意外觀，不是新功能） ---------- */
     var isoLayer = null;
     var SYSTEMS = [
         { type: 'low', lat: 18.6, lng: 116.3, hpa: 996, rot: 35, rings: [[996, 0.7, 0.5], [1000, 1.5, 1.1], [1004, 2.5, 1.9], [1008, 3.8, 3.0], [1012, 5.6, 4.6]] },
@@ -89531,13 +89531,13 @@ var mymap, etaLayer, currentRouteLayer, computedRouteLayer;
             L.marker([sys.lat, sys.lng], { pane: 'analysisPane', interactive: false, icon: L.divIcon({ className: 'demo-isobar-label', iconSize: [0, 0], html: '<b class="' + sys.type + '">' + (sys.type === 'low' ? 'L' : 'H') + '<small>' + sys.hpa + '</small></b>' }) }).addTo(isoLayer);
         });
         $('.FleetManagement-Map').append('<div id="demoPressureNote"><b>氣壓圖（示意）</b>　白線是等壓線，每 4 hPa 一條；L 是低氣壓中心、H 是高氣壓中心。線越密風越強，颱風會是一圈一圈很密的 L。' +
-            '<br>正式版做在「Windy 地圖版」，等壓線由 Windy 提供；能不能開，要先確認中運的 Windy 地圖金鑰有沒有這個權限。</div>');
+            '<br>現有的「Windy 地圖」已經可以看氣壓圖，這一項不用另外開發；這裡只是示意等壓線看起來的樣子。</div>');
     }
     var PressureCtl = L.Control.extend({
         options: { position: 'topright' },
         onAdd: function () {
             var box = L.DomUtil.create('div', 'leaflet-bar demo-pressure-ctl');
-            box.innerHTML = '<a href="#" role="button" title="氣壓圖（等壓線）：看低氣壓、颱風的位置"><i class="fa-solid fa-gauge-high"></i> 氣壓圖' + BADGE + '</a>';
+            box.innerHTML = '<a href="#" role="button" title="氣壓圖示意：現有的 Windy 地圖已經可以看，這裡只示意等壓線的樣子"><i class="fa-solid fa-gauge-high"></i> 氣壓圖示意</a>';
             L.DomEvent.disableClickPropagation(box);
             L.DomEvent.on(box, 'click', function (e) { L.DomEvent.preventDefault(e); showPressure(!isoLayer); });
             return box;
